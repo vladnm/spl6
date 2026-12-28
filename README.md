@@ -22,7 +22,8 @@ which decision) and checks whether the vocabulary has a property for it.
 
 ## Requirements
 
-- SWI-Prolog 10.x (`brew install swi-prolog`, or `apt-get install swi-prolog`).
+- SWI-Prolog (`brew install swi-prolog`, or `apt-get install swi-prolog`). The full suite was run on
+  this copy with version 11.0.4.
 - Optional: Python 3.11 with [uv](https://docs.astral.sh/uv/), for the comparison with the existing
   tools (HermiT, SHACL, OOPS!) and the second routes written in Python. HermiT also needs Java.
 - Optional: Graphviz, to draw figures again.
@@ -40,6 +41,13 @@ tests/run_all.sh --quick    # the aggregate suite and the benchmark guardrails o
 The known failure is `live_generator_eval`: a held-out set of an earlier phase went stale after
 later changes to the library, and refreshing it needs new live model calls. The paper reports no
 number from it.
+
+**The registry audit.** `scripts/registry_hygiene_audit.pl` is a separate housekeeping check, not
+part of `tests/run_all.sh`. It exits with an error at the reported state because it lists three
+declarations as unused: the verb `terminate`, which is used only on a branch arm that the audit did
+not read, and two step-to-step signatures (modify to record, record to generate) that no process
+uses. They were cleaned up later in the development repository. They are left here so that the
+state is the reported one, and the automatic check on GitHub shows this step without stopping on it.
 
 Each script below writes its result file again. To check it, run the script and compare with
 `git diff`.
@@ -88,6 +96,7 @@ The pre-registrations and the log of each run, with the runs that were flawed an
   people's texts and contact details. Titles, years and links of all 1,560 hits are kept.
 - **Two files** named a folder on the author's computer; the path is shortened
   (`src/kernel/process_model/knowledge_trace.pl`, `tests/test_process_visualizer.pl`).
+- **Automatic check:** the GitHub workflow no longer stops at the registry audit (see above).
 - **Added:** this README, `LICENSE`, `CITATION.cff`, and a new `.gitignore`.
 
 Nothing else is changed.
