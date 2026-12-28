@@ -1,0 +1,1 @@
+outcomes([outcome(approved_unsynced, downstream_sync_failure, escalate), outcome(approved_wrong_vendor, vendor_id_mismatch, correct), outcome(compliance_hold, missing_tax_documents, notify), outcome(stale_approval, concurrent_modification, retry), outcome(approval_timeout, erp_session_expired, retry), outcome(budget_override_required, budget_threshold_exceeded, escalate)])

@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly models the standard organizational hierarchy where a cost center manager returns a rejected expense to the finance clerk (the process owner) to be forwarded to the employee, rather than the direct, non-hierarchical communication from manager to employee seen in Description B.

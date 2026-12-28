@@ -1,0 +1,8 @@
+outcomes([
+  outcome(delayed_review, employee_unavailable, retry),
+  outcome(misattributed, wrong_employee_selected, correct),
+  outcome(partially_verified, missing_hours_entries, notify),
+  outcome(locked_record, concurrent_edit_conflict, retry),
+  outcome(disputed, employee_objection_raised, escalate),
+  outcome(unauthorized_review, clerk_lacks_permission, abort)
+]).

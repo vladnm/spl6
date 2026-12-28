@@ -1,0 +1,1 @@
+outcomes([outcome(sent_to_wrong_recipient,recipient_identity_correct,correct),outcome(duplicate_sent,idempotency_check,correct),outcome(sent_incomplete,document_completeness,correct),outcome(sent_unauthorized,sender_authorization,escalate),outcome(delayed_delivery,system_availability,retry),outcome(corrupted_in_transit,data_integrity,retry)])

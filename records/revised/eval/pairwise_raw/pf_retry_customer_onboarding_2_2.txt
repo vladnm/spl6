@@ -1,0 +1,3 @@
+**B**
+
+Description B sends formal decision notices back to the AR clerk after each approval and keeps the AR clerk as the customer's single point of contact during KYC corrections, which better reflects typical communication and record-keeping in onboarding.

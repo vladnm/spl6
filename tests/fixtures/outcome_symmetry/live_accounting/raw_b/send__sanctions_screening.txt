@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_recipient, recipient_identity_unverified, escalate),
+  outcome(sent_with_stale_data, screening_results_outdated, correct),
+  outcome(sent_incomplete, attachment_missing, correct),
+  outcome(sent_unencrypted, encryption_policy_not_applied, escalate),
+  outcome(sent_without_approval, prior_signoff_missing, abort),
+  outcome(sent_but_unacknowledged, recipient_confirmation_absent, notify)
+]).

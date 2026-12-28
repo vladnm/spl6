@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes conditional branches for rejection and correction loops, which are standard in actual business processes to handle errors or discrepancies before final approval and payment.

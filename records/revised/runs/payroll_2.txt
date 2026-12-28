@@ -1,0 +1,43 @@
+chain([
+  action(pay1,authenticate,employee,payroll_system,credentials,payroll_system,'credentials:authenticated'),
+  action(pay2,generate,employee,payroll_system,timesheet,manager,'timesheet:generated'),
+  action(pay3,send,employee,payroll_system,timesheet,manager,'timesheet:sent'),
+  action(pay4,receive,manager,payroll_system,timesheet,employee,'timesheet:received'),
+  action(pay5,review,manager,payroll_system,timesheet,employee,'timesheet:reviewed'),
+  action(pay6,approve,manager,payroll_system,timesheet,employee,'timesheet:approved'),
+  action(pay7,send,manager,payroll_system,timesheet,payroll_officer,'timesheet:sent'),
+  action(pay8,receive,payroll_officer,payroll_system,timesheet,manager,'timesheet:received'),
+  action(pay9,generate,payroll_officer,payroll_system,payroll_run,timesheet,'payroll_run:generated'),
+  action(pay10,send,payroll_officer,payroll_system,payroll_run,finance_manager,'payroll_run:sent'),
+  action(pay11,receive,finance_manager,payroll_system,payroll_run,payroll_officer,'payroll_run:received'),
+  action(pay12,review,finance_manager,payroll_system,payroll_run,payroll_officer,'payroll_run:reviewed'),
+  action(pay13,approve,finance_manager,payroll_system,payroll_run,payroll_officer,'payroll_run:approved'),
+  action(pay14,send,finance_manager,payroll_system,payroll_run,payroll_system,'payroll_run:sent'),
+  action(pay15,receive,payroll_system,payroll_system,payroll_run,finance_manager,'payroll_run:received'),
+  action(pay16,generate,payroll_system,payroll_system,salary_payment,payroll_run,'salary_payment:generated'),
+  action(pay17,send,payroll_system,payroll_system,salary_payment,bank_system,'salary_payment:sent'),
+  action(pay18,receive,bank_system,payroll_system,salary_payment,payroll_system,'salary_payment:received'),
+  action(pay19,transfer,bank_system,payroll_system,salary_payment,employee,'salary_payment:transferred'),
+  action(pay20,receive,employee,payroll_system,salary_payment,bank_system,'salary_payment:received'),
+  action(pay21,confirm,employee,payroll_system,salary_payment,payroll_officer,'salary_payment:confirmed'),
+  action(pay22,generate,payroll_system,payroll_system,journal_entry,salary_payment,'journal_entry:generated'),
+  action(pay23,send,payroll_system,payroll_system,journal_entry,ledger_system,'journal_entry:sent'),
+  action(pay24,receive,ledger_system,payroll_system,journal_entry,payroll_system,'journal_entry:received'),
+  action(pay25,record,ledger_system,payroll_system,journal_entry,payroll_system,'journal_entry:recorded'),
+  action(pay26,archive,payroll_officer,payroll_system,payroll_run,finance_manager,'payroll_run:archived')
+]).
+
+entities([
+  employee-individual_person,
+  manager-individual_person,
+  payroll_officer-individual_person,
+  finance_manager-individual_person,
+  bank_system-system_component,
+  payroll_system-system_component,
+  ledger_system-system_component,
+  timesheet-artifact,
+  payroll_run-artifact,
+  salary_payment-artifact,
+  journal_entry-artifact,
+  credentials-artifact
+]).

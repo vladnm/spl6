@@ -1,0 +1,508 @@
+You are an experienced ontology engineer reviewing whether a published vocabulary is fit
+to describe a set of business processes.
+
+Below are (1) the terms of the vocabulary W3C ODRL 2.2, each as kind, name, domain, range and
+definition, and (2) twenty accounting processes, each step written as
+"id: actor verb object (tool; counterpart or input) -> result".
+
+Task: identify what these processes need to state about their steps that this vocabulary
+CANNOT express with its own terms (no extensions, no free text, no external
+vocabularies). Consider what an auditor would need to record about each step. List at
+most 15 findings, most important first, one per line, in the form:
+<what cannot be expressed><TAB><two or three example step ids><TAB><why the vocabulary's terms do not cover it>
+Then a line containing only END.
+
+(1) VOCABULARY TERMS
+class	Action			An operation on an Asset.
+class	Agreement			A Policy that grants the assignee a Rule over an Asset from an assigner.
+class	Assertion			A Policy that asserts a Rule over an Asset from parties.
+class	Asset			A resource or a collection of resources that are the subject of a Rule.
+class	AssetCollection			An Asset that is collection of individual resources
+class	AssetScope			Scopes for Asset Scope expressions.
+class	ConflictTerm			Used to establish strategies to resolve conflicts that arise from the merging of Policies or conflicts between Permissions and Prohibitions in the same Policy.
+class	Constraint			A boolean expression that refines the semantics of an Action and Party/Asset Collection or declare the conditions applicable to a Rule.
+class	Duty			The obligation to perform an Action
+class	LeftOperand			Left operand for a constraint expression.
+class	LogicalConstraint			A logical expression that refines the semantics of an Action and Party/Asset Collection or declare the conditions applicable to a Rule.
+class	Offer			A Policy that proposes a Rule over an Asset from an assigner.
+class	Operator			Operator for constraint expression.
+class	Party			An entity or a collection of entities that undertake Roles in a Rule.
+class	PartyCollection			A Party that is a group of individual entities
+class	PartyScope			Scopes for Party Scope expressions.
+class	Permission			The ability to perform an Action over an Asset.
+class	Policy			A non-empty group of Permissions and/or Prohibitions.
+class	Privacy			A Policy that expresses a Rule over an Asset containing personal information.
+class	Prohibition			The inability to perform an Action over an Asset.
+class	Request			A Policy that proposes a Rule over an Asset from an assignee.
+class	RightOperand			Right operand for constraint expression.
+class	Rule			An abstract concept that represents the common characteristics of Permissions, Prohibitions, and Duties.
+class	Set			A Policy that expresses a Rule over an Asset.
+class	Ticket			A Policy that grants the holder a Rule over an Asset from an assigner.
+class	UndefinedTerm			Is used to indicate how to support Actions that are not part of any vocabulary or profile in the policy expression system.
+property	action		Action	The operation relating to the Asset for which the Rule is being subjected.
+property	and			The relation is satisfied when all of the Constraints are satisfied.
+property	andSequence			The relation is satisfied when each of the Constraints are satisfied in the order specified.
+property	assignee		Party	The Party is the recipient of the Rule.
+property	assigneeOf	Party	Policy	Identifies an ODRL Policy for which the identified Party undertakes the assignee functional role.
+property	assigner		Party	The Party is the issuer of the Rule.
+property	assignerOf	Party	Policy	Identifies an ODRL Policy for which the identified Party undertakes the assigner functional role.
+property	attributedParty			The Party to be attributed.
+property	attributingParty			The Party who undertakes the attribution.
+property	compensatedParty			The Party is the recipient of the compensation.
+property	compensatingParty			The Party that is the provider of the compensation.
+property	conflict	Policy	ConflictTerm	The conflict-resolution strategy for a Policy.
+property	consentedParty			The Party who obtains the consent.
+property	consentingParty			The Party to obtain consent from.
+property	consequence	Duty	Duty	Relates a Duty to another Duty, the latter being a consequence of not fulfilling the former.
+property	constraint			Constraint applied to a Rule
+property	contractedParty			The Party who is being contracted.
+property	contractingParty			The Party who is offering the contract.
+property	dataType	Constraint	Datatype	The datatype of the value of the rightOperand or rightOperandReference of a Constraint.
+property	duty	Permission	Duty	Relates an individual Duty to a Permission.
+property	failure	Rule	Rule	Failure is an abstract property that defines the violation (or unmet) relationship between Rules.
+property	function		Party	Function is an abstract property whose sub-properties define the functional roles which may be fulfilled by a party in relation to a Rule.
+property	hasPolicy	Asset	Policy	Identifies an ODRL Policy for which the identified Asset is the target Asset to all the Rules.
+property	implies	Action	Action	An Action asserts that another Action is not prohibited to enable its operational semantics.
+property	includedIn	Action	Action	An Action transitively asserts that another Action that encompasses its operational semantics.
+property	informedParty			The Party to be informed of all uses.
+property	informingParty			The Party who provides the inform use data.
+property	inheritAllowed			Indicates if the Policy entity can be inherited.
+property	inheritFrom	Policy	Policy	Relates a (child) policy to another (parent) policy from which terms are inherited.
+property	inheritRelation			Indentifies the type of inheritance.
+property	leftOperand	Constraint	LeftOperand	The left operand in a constraint expression.
+property	obligation	Policy	Duty	Relates an individual Duty to a Policy.
+property	operand	LogicalConstraint		Operand is an abstract property for a logical relationship.
+property	operator	Constraint	Operator	The operator function applied to operands of a Constraint
+property	or			The relation is satisfied when at least one of the Constraints is satisfied.
+property	output	Rule	Asset	The output property specifies the Asset which is created from the output of the Action.
+property	partOf			Identifies an Asset/PartyCollection that the Asset/Party is a member of.
+property	payeeParty			The Party is the recipient of the payment.
+property	permission	Policy	Permission	Relates an individual Permission to a Policy.
+property	profile	Policy		The identifier(s) of an ODRL Profile that the Policy conforms to.
+property	prohibition	Policy	Prohibition	Relates an individual Prohibition to a Policy.
+property	proximity			An value indicating the closeness or nearness.
+property	refinement			Constraint used to refine the semantics of an Action, or Party/Asset Collection
+property	relation		Asset	Relation is an abstract property which creates an explicit link between an Action and an Asset.
+property	remedy	Prohibition	Duty	Relates an individual remedy Duty to a Prohibition.
+property	rightOperand	Constraint		The value of the right operand in a constraint expression.
+property	rightOperandReference	Constraint		A reference to a web resource providing the value for the right operand of a Constraint.
+property	scope			The identifier of a scope that provides context to the extent of the entity.
+property	source			Reference to a Asset/PartyCollection
+property	status	Constraint		the value generated from the leftOperand action or a value related to the leftOperand set as the reference for the comparison.
+property	target		Asset	The target property indicates the Asset that is the primary subject to which the Rule action directly applies.
+property	timedCount		Literal	The number of seconds after which timed metering use of the asset begins.
+property	trackedParty			The Party whose usage is being tracked.
+property	trackingParty			The Party who is tracking usage.
+property	uid			An unambiguous identifier
+property	undefined		UndefinedTerm	Relates the strategy used for handling undefined actions to a Policy.
+property	unit	Constraint		The unit of measurement of the value of the rightOperand or rightOperandReference of a Constraint.
+property	xone			The relation is satisfied when only one, and not more, of the Constaints is satisfied
+
+(2) PROCESSES
+PROCESS bank_reconciliation
+  br1: banking_system generate bank_statement (tool banking_system; counterpart or input accountant) -> bank_statement:generated
+  br2: banking_system send bank_statement (tool banking_system; counterpart or input accountant) -> bank_statement:sent
+  br3: accountant receive bank_statement (tool banking_system; counterpart or input banking_system) -> bank_statement:received
+  br4: accountant generate ledger_record (tool ledger_system; counterpart or input accountant) -> ledger_record:generated
+  br5: accountant compare bank_statement (tool ledger_system; counterpart or input ledger_record) -> bank_statement:compared_to_ledger
+  br6: accountant generate reconciliation (tool ledger_system; counterpart or input bank_statement) -> reconciliation:generated
+  br7: accountant send reconciliation (tool ledger_system; counterpart or input treasurer) -> reconciliation:sent
+  br8: treasurer receive reconciliation (tool ledger_system; counterpart or input accountant) -> reconciliation:received
+  br9: treasurer review reconciliation (tool ledger_system; counterpart or input accountant) -> reconciliation:reviewed
+  br10: treasurer approve reconciliation (tool ledger_system; counterpart or input accountant) -> reconciliation:approved
+PROCESS bank_reconciliation_2
+  br1: banking_system generate bank_statement (tool banking_system; counterpart or input reconciliation_analyst) -> bank_statement:generated
+  br2: banking_system send bank_statement (tool banking_system; counterpart or input reconciliation_analyst) -> bank_statement:sent
+  br3: reconciliation_analyst receive bank_statement (tool banking_system; counterpart or input banking_system) -> bank_statement:received
+  br4: reconciliation_analyst generate ledger_record (tool ledger_system; counterpart or input bank_statement) -> ledger_record:generated
+  br5: reconciliation_analyst compare bank_statement (tool ledger_system; counterpart or input ledger_record) -> bank_statement:compared_to_ledger
+  br6: reconciliation_analyst generate reconciling_item (tool ledger_system; counterpart or input bank_statement) -> reconciling_item:generated
+  br7: reconciliation_analyst compare reconciling_item (tool ledger_system; counterpart or input ledger_record) -> reconciling_item:investigated
+  br8: reconciliation_analyst generate reconciliation (tool ledger_system; counterpart or input reconciling_item) -> reconciliation:generated
+  br9: reconciliation_analyst send reconciliation (tool ledger_system; counterpart or input treasurer) -> reconciliation:sent
+  br10: treasurer receive reconciliation (tool ledger_system; counterpart or input reconciliation_analyst) -> reconciliation:received
+  br11: treasurer review reconciliation (tool ledger_system; counterpart or input reconciliation_analyst) -> reconciliation:reviewed
+  br12: treasurer send reconciliation (tool ledger_system; counterpart or input controller) -> reconciliation:sent_for_signoff
+  br13: controller receive reconciliation (tool ledger_system; counterpart or input treasurer) -> reconciliation:received
+  br14: controller approve reconciliation (tool ledger_system; counterpart or input treasurer) -> reconciliation:approved
+PROCESS customer_onboarding
+  cu1: customer generate customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:generated
+  cu2: customer send customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:sent
+  cu3: ar_clerk receive customer_application (tool ar_system; counterpart or input customer) -> customer_application:received
+  cu4: ar_clerk generate credit_assessment (tool ar_system; counterpart or input customer_application) -> credit_assessment:generated
+  cu5: ar_clerk compare customer_application (tool ar_system; counterpart or input credit_assessment) -> customer_application:assessed
+  cu6: ar_clerk send customer_application (tool ar_system; counterpart or input finance_manager) -> customer_application:sent_for_approval
+  cu7: finance_manager receive customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:received_for_approval
+  cu8: finance_manager approve customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:approved
+  cu9: finance_manager generate customer_master (tool ar_system; counterpart or input customer_application) -> customer_master:generated
+  cu10: finance_manager generate credit_limit (tool ar_system; counterpart or input customer_master) -> credit_limit:generated
+  cu11: finance_manager activate customer_master (tool ar_system; counterpart or input credit_limit) -> customer_master:activated
+PROCESS customer_onboarding_2
+  co1: customer generate customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:generated
+  co2: customer send customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:sent
+  co3: ar_clerk receive customer_application (tool ar_system; counterpart or input customer) -> customer_application:received
+  co4: ar_clerk send customer_application (tool ar_system; counterpart or input compliance_officer) -> customer_application:sent_for_screening
+  co5: compliance_officer receive customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:received_for_screening
+  co6: compliance_officer generate kyc_check (tool ar_system; counterpart or input customer_application) -> kyc_check:generated
+  co7: compliance_officer compare kyc_check (tool ar_system; counterpart or input customer_application) -> kyc_check:screened
+  co8: compliance_officer approve kyc_check (tool ar_system; counterpart or input customer_application) -> kyc_check:cleared
+  co9: compliance_officer send kyc_check (tool ar_system; counterpart or input ar_clerk) -> kyc_check:sent
+  co10: ar_clerk receive kyc_check (tool ar_system; counterpart or input compliance_officer) -> kyc_check:received
+  co11: ar_clerk generate credit_assessment (tool ar_system; counterpart or input customer_application) -> credit_assessment:generated
+  co12: ar_clerk compare credit_assessment (tool ar_system; counterpart or input customer_application) -> credit_assessment:assessed
+  co13: ar_clerk send credit_assessment (tool ar_system; counterpart or input credit_analyst) -> credit_assessment:sent_for_approval
+  co14: credit_analyst receive credit_assessment (tool ar_system; counterpart or input ar_clerk) -> credit_assessment:received
+  co15: credit_analyst approve credit_assessment (tool ar_system; counterpart or input customer_application) -> credit_assessment:approved
+  co16: credit_analyst send credit_assessment (tool ar_system; counterpart or input ar_clerk) -> credit_assessment:returned
+  co17: ar_clerk receive credit_assessment (tool ar_system; counterpart or input credit_analyst) -> credit_assessment:received_back
+  co18: ar_clerk generate customer_verification (tool ar_system; counterpart or input customer_application) -> customer_verification:generated
+  co19: ar_clerk compare customer_verification (tool ar_system; counterpart or input kyc_check) -> customer_verification:kyc_checked
+  co20: ar_clerk compare customer_verification (tool ar_system; counterpart or input credit_assessment) -> customer_verification:credit_checked
+  co21: ar_clerk send customer_verification (tool ar_system; counterpart or input finance_manager) -> customer_verification:sent_for_approval
+  co22: finance_manager receive customer_verification (tool ar_system; counterpart or input ar_clerk) -> customer_verification:received
+  co23: finance_manager approve customer_verification (tool ar_system; counterpart or input ar_clerk) -> customer_verification:approved
+  co24: finance_manager generate customer_master_record (tool ar_system; counterpart or input customer_verification) -> customer_master_record:generated
+  co25: finance_manager generate credit_limit (tool ar_system; counterpart or input customer_master_record) -> credit_limit:generated
+  co26: finance_manager activate customer_master_record (tool ar_system; counterpart or input credit_limit) -> customer_master_record:activated
+PROCESS expense_reimbursement
+  ex1: employee generate expense_claim (tool expense_system; counterpart or input expense_system) -> expense_claim:generated
+  ex2: employee send expense_claim (tool expense_system; counterpart or input expense_system) -> expense_claim:sent
+  ex3: expense_system receive expense_claim (tool expense_system; counterpart or input employee) -> expense_claim:received
+  ex4: expense_system generate expense_payment (tool expense_system; counterpart or input expense_claim) -> expense_payment:generated
+  ex5: expense_system send expense_payment (tool expense_system; counterpart or input employee) -> expense_payment:sent
+  ex6: employee receive expense_payment (tool expense_system; counterpart or input expense_system) -> expense_payment:received
+  ex7: expense_system generate journal_entry (tool expense_system; counterpart or input expense_payment) -> journal_entry:generated
+  ex8: expense_system send journal_entry (tool expense_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS expense_reimbursement_2
+  et1: employee generate expense_report (tool portal; counterpart or input finance_clerk) -> expense_report:generated
+  et2: employee generate expense_receipt (tool portal; counterpart or input expense_report) -> expense_receipt:generated
+  et3: employee send expense_report (tool portal; counterpart or input finance_clerk) -> expense_report:sent
+  et4: finance_clerk receive expense_report (tool erp_system; counterpart or input employee) -> expense_report:received
+  et5: employee send expense_receipt (tool portal; counterpart or input finance_clerk) -> expense_receipt:sent
+  et6: finance_clerk receive expense_receipt (tool erp_system; counterpart or input employee) -> expense_receipt:received
+  et7: finance_clerk compare expense_report (tool erp_system; counterpart or input expense_receipt) -> expense_report:receipts_validated
+  et8: finance_clerk review expense_report (tool erp_system; counterpart or input expense_receipt) -> expense_report:policy_checked
+  et9: finance_clerk compare expense_receipt (tool erp_system; counterpart or input expense_report) -> expense_receipt:duplicate_checked
+  et10: finance_clerk send expense_report (tool erp_system; counterpart or input cost_center_manager) -> expense_report:sent_for_approval
+  et11: cost_center_manager receive expense_report (tool erp_system; counterpart or input finance_clerk) -> expense_report:received_by_manager
+  et12: cost_center_manager approve expense_report (tool erp_system; counterpart or input finance_clerk) -> expense_report:approved
+  et13: cost_center_manager send expense_report (tool erp_system; counterpart or input finance_manager) -> expense_report:sent_to_finance
+  et14: finance_manager receive expense_report (tool erp_system; counterpart or input cost_center_manager) -> expense_report:received_by_finance
+  et15: finance_manager approve expense_report (tool erp_system; counterpart or input cost_center_manager) -> expense_report:authorised_for_payment
+  et16: finance_manager send expense_report (tool erp_system; counterpart or input ap_clerk) -> expense_report:sent_to_ap
+  et17: ap_clerk receive expense_report (tool ap_system; counterpart or input finance_manager) -> expense_report:received_by_ap
+  et18: ap_clerk generate expense_payment (tool banking_system; counterpart or input expense_report) -> expense_payment:generated
+  et19: ap_clerk send expense_payment (tool banking_system; counterpart or input employee) -> expense_payment:disbursed
+  et20: employee receive expense_payment (tool banking_system; counterpart or input ap_clerk) -> expense_payment:received
+  et21: ap_clerk generate journal_entry (tool ledger_system; counterpart or input expense_payment) -> journal_entry:generated
+  et22: ap_clerk send journal_entry (tool ledger_system; counterpart or input controller) -> journal_entry:sent_for_review
+  et23: controller receive journal_entry (tool ledger_system; counterpart or input ap_clerk) -> journal_entry:received
+  et24: controller review journal_entry (tool ledger_system; counterpart or input ap_clerk) -> journal_entry:reviewed
+  et25: controller send journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS general_ledger_posting
+  gl1: ledger_system generate journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:generated
+  gl2: ledger_system send journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:sent
+  gl3: accountant receive journal_entry (tool gl_system; counterpart or input ledger_system) -> journal_entry:received
+  gl4: accountant generate ledger_account (tool gl_system; counterpart or input journal_entry) -> ledger_account:generated
+  gl5: accountant compare journal_entry (tool gl_system; counterpart or input ledger_account) -> journal_entry:posted
+  gl6: accountant generate trial_balance (tool gl_system; counterpart or input ledger_account) -> trial_balance:generated
+  gl7: accountant send trial_balance (tool gl_system; counterpart or input finance_manager) -> trial_balance:sent
+  gl8: finance_manager receive trial_balance (tool gl_system; counterpart or input accountant) -> trial_balance:received
+  gl9: finance_manager review trial_balance (tool gl_system; counterpart or input ledger_account) -> trial_balance:reviewed
+PROCESS general_ledger_posting_2
+  gl1: ledger_system generate journal_entry (tool ledger_system; counterpart or input gl_accountant) -> journal_entry:posted_by_subledger
+  gl2: ledger_system send journal_entry (tool ledger_system; counterpart or input gl_accountant) -> journal_entry:sent_for_consolidation
+  gl3: gl_accountant receive journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:consolidated
+  gl4: gl_accountant generate ledger_account (tool ledger_system; counterpart or input journal_entry) -> ledger_account:posted
+  gl5: gl_accountant compare ledger_account (tool ledger_system; counterpart or input journal_entry) -> ledger_account:posting_matched
+  gl6: gl_accountant generate trial_balance (tool ledger_system; counterpart or input ledger_account) -> trial_balance:generated
+  gl7: gl_accountant compare trial_balance (tool ledger_system; counterpart or input ledger_account) -> trial_balance:tied_out
+  gl8: gl_accountant send trial_balance (tool ledger_system; counterpart or input controller) -> trial_balance:sent_for_review
+  gl9: controller receive trial_balance (tool ledger_system; counterpart or input gl_accountant) -> trial_balance:received
+  gl10: controller review trial_balance (tool ledger_system; counterpart or input gl_accountant) -> trial_balance:reviewed
+  gl11: controller send trial_balance (tool ledger_system; counterpart or input cfo) -> trial_balance:sent_for_approval
+  gl12: cfo receive trial_balance (tool ledger_system; counterpart or input controller) -> trial_balance:received_by_cfo
+  gl13: cfo approve trial_balance (tool ledger_system; counterpart or input controller) -> trial_balance:approved
+  gl14: cfo send trial_balance (tool ledger_system; counterpart or input gl_accountant) -> trial_balance:closed
+PROCESS internal_controls_audit
+  ia1: erp_system generate control_sample (tool erp_system; counterpart or input auditor) -> control_sample:generated
+  ia2: erp_system send control_sample (tool erp_system; counterpart or input auditor) -> control_sample:sent
+  ia3: auditor receive control_sample (tool erp_system; counterpart or input erp_system) -> control_sample:received
+  ia4: auditor generate control_test (tool erp_system; counterpart or input control_sample) -> control_test:generated
+  ia5: auditor compare control_sample (tool erp_system; counterpart or input control_test) -> control_sample:tested
+  ia6: auditor generate control_finding (tool erp_system; counterpart or input control_test) -> control_finding:generated
+  ia7: auditor generate audit_report (tool erp_system; counterpart or input control_finding) -> audit_report:generated
+  ia8: auditor send audit_report (tool erp_system; counterpart or input finance_manager) -> audit_report:sent
+  ia9: finance_manager receive audit_report (tool erp_system; counterpart or input auditor) -> audit_report:received
+  ia10: finance_manager review audit_report (tool erp_system; counterpart or input auditor) -> audit_report:reviewed
+  ia11: finance_manager approve audit_report (tool erp_system; counterpart or input auditor) -> audit_report:approved
+PROCESS internal_controls_audit_2
+  ia1: erp_system generate control_sample (tool erp_system; counterpart or input auditor) -> control_sample:generated
+  ia2: erp_system send control_sample (tool erp_system; counterpart or input auditor) -> control_sample:sent
+  ia3: auditor receive control_sample (tool erp_system; counterpart or input erp_system) -> control_sample:received
+  ia4: auditor generate control_test (tool erp_system; counterpart or input control_sample) -> control_test:generated
+  ia5: auditor compare control_sample (tool erp_system; counterpart or input control_test) -> control_sample:tested
+  ia6: auditor generate control_finding (tool erp_system; counterpart or input control_test) -> control_finding:generated
+  ia7: auditor send control_finding (tool erp_system; counterpart or input audit_manager) -> control_finding:sent_for_qa
+  ia8: audit_manager receive control_finding (tool erp_system; counterpart or input auditor) -> control_finding:received
+  ia9: audit_manager review control_finding (tool erp_system; counterpart or input auditor) -> control_finding:qa_reviewed
+  ia10: audit_manager send control_finding (tool erp_system; counterpart or input auditor) -> control_finding:cleared
+  ia11: auditor receive control_finding (tool erp_system; counterpart or input audit_manager) -> control_finding:received_back
+  ia12: auditor generate audit_report (tool erp_system; counterpart or input control_finding) -> audit_report:generated
+  ia13: auditor send audit_report (tool erp_system; counterpart or input finance_manager) -> audit_report:sent
+  ia14: finance_manager receive audit_report (tool erp_system; counterpart or input auditor) -> audit_report:received
+  ia15: finance_manager review audit_report (tool erp_system; counterpart or input auditor) -> audit_report:management_response_recorded
+  ia16: finance_manager send audit_report (tool erp_system; counterpart or input audit_committee) -> audit_report:sent_for_approval
+  ia17: audit_committee receive audit_report (tool erp_system; counterpart or input finance_manager) -> audit_report:received
+  ia18: audit_committee approve audit_report (tool erp_system; counterpart or input finance_manager) -> audit_report:approved
+PROCESS month_end_close
+  mc1: ledger_system generate journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:generated
+  mc2: ledger_system send journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:sent
+  mc3: accountant receive journal_entry (tool gl_system; counterpart or input ledger_system) -> journal_entry:received
+  mc4: ledger_system generate reconciliation (tool gl_system; counterpart or input accountant) -> reconciliation:generated
+  mc5: ledger_system send reconciliation (tool gl_system; counterpart or input accountant) -> reconciliation:sent
+  mc6: accountant receive reconciliation (tool gl_system; counterpart or input ledger_system) -> reconciliation:received
+  mc7: accountant generate trial_balance (tool gl_system; counterpart or input journal_entry) -> trial_balance:generated
+  mc8: accountant compare trial_balance (tool gl_system; counterpart or input reconciliation) -> trial_balance:reconciled
+  mc9: accountant generate adjusting_entry (tool gl_system; counterpart or input trial_balance) -> adjusting_entry:generated
+  mc10: accountant compare trial_balance (tool gl_system; counterpart or input adjusting_entry) -> trial_balance:adjusted
+  mc11: accountant generate financial_statement (tool gl_system; counterpart or input trial_balance) -> financial_statement:generated
+  mc12: accountant send financial_statement (tool gl_system; counterpart or input finance_manager) -> financial_statement:sent
+  mc13: finance_manager receive financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:received
+  mc14: finance_manager review financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:reviewed
+  mc15: finance_manager approve financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:approved
+PROCESS month_end_close_2
+  mc1: ledger_system generate journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:generated
+  mc2: ledger_system send journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:sent
+  mc3: accountant receive journal_entry (tool gl_system; counterpart or input ledger_system) -> journal_entry:received
+  mc4: ledger_system generate reconciliation (tool gl_system; counterpart or input accountant) -> reconciliation:generated
+  mc5: ledger_system send reconciliation (tool gl_system; counterpart or input accountant) -> reconciliation:sent
+  mc6: accountant receive reconciliation (tool gl_system; counterpart or input ledger_system) -> reconciliation:received
+  mc7: accountant generate trial_balance (tool gl_system; counterpart or input journal_entry) -> trial_balance:generated
+  mc8: accountant compare trial_balance (tool gl_system; counterpart or input reconciliation) -> trial_balance:tied_out
+  mc9: accountant send trial_balance (tool gl_system; counterpart or input controller) -> trial_balance:sent_for_review
+  mc10: controller receive trial_balance (tool gl_system; counterpart or input accountant) -> trial_balance:received
+  mc11: controller review trial_balance (tool gl_system; counterpart or input accountant) -> trial_balance:reviewed
+  mc12: controller send trial_balance (tool gl_system; counterpart or input accountant) -> trial_balance:returned
+  mc13: accountant receive trial_balance (tool gl_system; counterpart or input controller) -> trial_balance:received_back
+  mc14: accountant generate adjusting_entry (tool gl_system; counterpart or input trial_balance) -> adjusting_entry:generated
+  mc15: accountant compare trial_balance (tool gl_system; counterpart or input adjusting_entry) -> trial_balance:adjusted
+  mc16: accountant generate financial_statement (tool gl_system; counterpart or input trial_balance) -> financial_statement:generated
+  mc17: accountant send financial_statement (tool gl_system; counterpart or input finance_manager) -> financial_statement:sent
+  mc18: finance_manager receive financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:received
+  mc19: finance_manager review financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:reviewed
+  mc20: finance_manager send financial_statement (tool gl_system; counterpart or input cfo) -> financial_statement:sent_for_approval
+  mc21: cfo receive financial_statement (tool gl_system; counterpart or input finance_manager) -> financial_statement:received
+  mc22: cfo approve financial_statement (tool gl_system; counterpart or input finance_manager) -> financial_statement:approved
+PROCESS order_to_cash
+  oc1: customer generate sales_order (tool ar_system; counterpart or input ar_clerk) -> sales_order:generated
+  oc2: customer send sales_order (tool ar_system; counterpart or input ar_clerk) -> sales_order:sent
+  oc3: ar_clerk receive sales_order (tool ar_system; counterpart or input customer) -> sales_order:received
+  oc4: ar_clerk generate credit_check (tool ar_system; counterpart or input sales_order) -> credit_check:generated
+  oc5: ar_clerk approve sales_order (tool ar_system; counterpart or input credit_check) -> sales_order:credit_approved
+  oc6: ar_clerk generate delivery_note (tool ar_system; counterpart or input sales_order) -> delivery_note:generated
+  oc7: ar_clerk send delivery_note (tool ar_system; counterpart or input customer) -> delivery_note:sent
+  oc8: customer receive delivery_note (tool ar_system; counterpart or input ar_clerk) -> delivery_note:received
+  oc9: ar_clerk generate ar_invoice (tool ar_system; counterpart or input sales_order) -> ar_invoice:generated
+  oc10: ar_clerk send ar_invoice (tool ar_system; counterpart or input customer) -> ar_invoice:sent
+  oc11: customer receive ar_invoice (tool ar_system; counterpart or input ar_clerk) -> ar_invoice:received
+  oc12: customer generate customer_receipt (tool ar_system; counterpart or input ar_invoice) -> customer_receipt:generated
+  oc13: customer send customer_receipt (tool ar_system; counterpart or input ar_clerk) -> customer_receipt:sent
+  oc14: ar_clerk receive customer_receipt (tool ar_system; counterpart or input customer) -> customer_receipt:received
+  oc15: ar_clerk compare customer_receipt (tool ar_system; counterpart or input sales_order) -> customer_receipt:reconciled
+  oc16: ar_clerk generate journal_entry (tool ar_system; counterpart or input customer_receipt) -> journal_entry:generated
+  oc17: ar_clerk send journal_entry (tool ar_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS order_to_cash_2
+  ot1: customer generate sales_order (tool portal; counterpart or input sales_clerk) -> sales_order:generated
+  ot2: customer send sales_order (tool portal; counterpart or input sales_clerk) -> sales_order:sent
+  ot3: sales_clerk receive sales_order (tool crm; counterpart or input customer) -> sales_order:received
+  ot4: sales_clerk generate credit_check (tool crm; counterpart or input sales_order) -> credit_check:generated
+  ot5: sales_clerk send credit_check (tool crm; counterpart or input credit_analyst) -> credit_check:sent
+  ot6: credit_analyst receive credit_check (tool erp_system; counterpart or input sales_clerk) -> credit_check:received
+  ot7: credit_analyst compare credit_check (tool erp_system; counterpart or input customer) -> credit_check:assessed
+  ot8: credit_analyst approve credit_check (tool erp_system; counterpart or input sales_clerk) -> credit_check:approved
+  ot9: sales_clerk send sales_order (tool crm; counterpart or input sales_manager) -> sales_order:sent_for_approval
+  ot10: sales_manager receive sales_order (tool crm; counterpart or input sales_clerk) -> sales_order:received_by_manager
+  ot11: sales_manager approve sales_order (tool crm; counterpart or input credit_analyst) -> sales_order:approved
+  ot12: warehouse_clerk generate delivery_note (tool wms; counterpart or input sales_order) -> delivery_note:generated
+  ot13: warehouse_clerk send delivery_note (tool wms; counterpart or input shipping_clerk) -> delivery_note:sent
+  ot14: shipping_clerk receive delivery_note (tool wms; counterpart or input warehouse_clerk) -> delivery_note:received
+  ot15: shipping_clerk review delivery_note (tool wms; counterpart or input sales_order) -> delivery_note:shipment_verified
+  ot16: shipping_clerk send delivery_note (tool wms; counterpart or input customer) -> delivery_note:sent_to_customer
+  ot17: customer receive delivery_note (tool wms; counterpart or input shipping_clerk) -> delivery_note:received_by_customer
+  ot18: ar_clerk generate sales_invoice (tool erp_system; counterpart or input sales_order) -> sales_invoice:generated
+  ot19: ar_clerk compare sales_invoice (tool erp_system; counterpart or input delivery_note) -> sales_invoice:matched_to_delivery
+  ot20: ar_clerk send sales_invoice (tool erp_system; counterpart or input customer) -> sales_invoice:sent
+  ot21: customer receive sales_invoice (tool erp_system; counterpart or input ar_clerk) -> sales_invoice:received
+  ot22: customer generate customer_remittance (tool bank; counterpart or input sales_invoice) -> customer_remittance:generated
+  ot23: customer send customer_remittance (tool bank; counterpart or input ar_clerk) -> customer_remittance:sent
+  ot24: ar_clerk receive customer_remittance (tool erp_system; counterpart or input customer) -> customer_remittance:received
+  ot25: ar_clerk generate customer_receipt (tool erp_system; counterpart or input customer_remittance) -> customer_receipt:generated
+  ot26: ar_clerk send customer_receipt (tool erp_system; counterpart or input ar_manager) -> customer_receipt:sent_for_review
+  ot27: ar_manager receive customer_receipt (tool erp_system; counterpart or input ar_clerk) -> customer_receipt:received
+  ot28: ar_manager review customer_receipt (tool erp_system; counterpart or input ar_clerk) -> customer_receipt:cash_application_reviewed
+  ot29: ar_clerk generate journal_entry (tool ledger_system; counterpart or input customer_receipt) -> journal_entry:generated
+  ot30: ar_clerk send journal_entry (tool ledger_system; counterpart or input controller) -> journal_entry:sent_for_review
+  ot31: controller receive journal_entry (tool ledger_system; counterpart or input ar_clerk) -> journal_entry:received
+  ot32: controller review journal_entry (tool ledger_system; counterpart or input ar_clerk) -> journal_entry:reviewed
+  ot33: controller send journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS payroll
+  pay1: employee generate timesheet (tool payroll_system; counterpart or input payroll_officer) -> timesheet:generated
+  pay2: employee send timesheet (tool payroll_system; counterpart or input payroll_officer) -> timesheet:sent
+  pay3: payroll_officer receive timesheet (tool payroll_system; counterpart or input employee) -> timesheet:received
+  pay4: payroll_officer generate payroll_run (tool payroll_system; counterpart or input timesheet) -> payroll_run:generated
+  pay5: payroll_officer send payroll_run (tool payroll_system; counterpart or input finance_manager) -> payroll_run:sent
+  pay6: finance_manager receive payroll_run (tool payroll_system; counterpart or input payroll_officer) -> payroll_run:received
+  pay7: finance_manager approve payroll_run (tool payroll_system; counterpart or input payroll_system) -> payroll_run:approved
+  pay8: finance_manager send payroll_run (tool payroll_system; counterpart or input payroll_system) -> payroll_run:sent_to_payroll
+  pay9: payroll_system receive payroll_run (tool payroll_system; counterpart or input finance_manager) -> payroll_run:received_for_disbursement
+  pay10: payroll_system generate salary_payment (tool payroll_system; counterpart or input payroll_run) -> salary_payment:generated
+  pay11: payroll_system send salary_payment (tool payroll_system; counterpart or input employee) -> salary_payment:sent
+  pay12: employee receive salary_payment (tool payroll_system; counterpart or input payroll_system) -> salary_payment:received
+  pay13: payroll_system generate journal_entry (tool payroll_system; counterpart or input salary_payment) -> journal_entry:generated
+  pay14: payroll_system send journal_entry (tool payroll_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS payroll_2
+  pt1: employee generate timesheet (tool hr_system; counterpart or input payroll_officer) -> timesheet:generated
+  pt2: employee send timesheet (tool hr_system; counterpart or input hr_clerk) -> timesheet:sent
+  pt3: hr_clerk receive timesheet (tool hr_system; counterpart or input employee) -> timesheet:received
+  pt4: hr_clerk review timesheet (tool hr_system; counterpart or input employee) -> timesheet:hours_verified
+  pt5: hr_clerk send timesheet (tool hr_system; counterpart or input hr_manager) -> timesheet:sent_for_approval
+  pt6: hr_manager receive timesheet (tool hr_system; counterpart or input hr_clerk) -> timesheet:received_by_manager
+  pt7: hr_manager approve timesheet (tool hr_system; counterpart or input hr_clerk) -> timesheet:approved
+  pt8: hr_manager send timesheet (tool hr_system; counterpart or input payroll_officer) -> timesheet:sent_to_payroll
+  pt9: payroll_officer receive timesheet (tool payroll_system; counterpart or input hr_manager) -> timesheet:received_by_payroll
+  pt10: payroll_officer generate payroll_register (tool payroll_system; counterpart or input timesheet) -> payroll_register:generated
+  pt11: payroll_officer compare payroll_register (tool payroll_system; counterpart or input timesheet) -> payroll_register:reconciled
+  pt12: payroll_officer send payroll_register (tool payroll_system; counterpart or input finance_manager) -> payroll_register:sent_for_approval
+  pt13: finance_manager receive payroll_register (tool payroll_system; counterpart or input payroll_officer) -> payroll_register:received
+  pt14: finance_manager approve payroll_register (tool payroll_system; counterpart or input payroll_officer) -> payroll_register:approved
+  pt15: payroll_officer generate payroll_run (tool payroll_system; counterpart or input payroll_register) -> payroll_run:generated
+  pt16: payroll_officer send payroll_run (tool payroll_system; counterpart or input treasurer) -> payroll_run:sent_for_authorisation
+  pt17: treasurer receive payroll_run (tool banking_system; counterpart or input payroll_officer) -> payroll_run:received
+  pt18: treasurer authorize payroll_run (tool banking_system; counterpart or input payroll_officer) -> payroll_run:authorised
+  pt19: treasurer send payroll_run (tool banking_system; counterpart or input treasury_analyst) -> payroll_run:authorisation_returned
+  pt20: treasury_analyst receive payroll_run (tool banking_system; counterpart or input treasurer) -> payroll_run:received_authorised
+  pt21: treasury_analyst generate salary_payment (tool banking_system; counterpart or input payroll_run) -> salary_payment:generated
+  pt22: treasury_analyst send salary_payment (tool banking_system; counterpart or input employee) -> salary_payment:disbursed
+  pt23: employee receive salary_payment (tool banking_system; counterpart or input treasury_analyst) -> salary_payment:received
+  pt24: payroll_officer generate journal_entry (tool ledger_system; counterpart or input salary_payment) -> journal_entry:generated
+  pt25: payroll_officer send journal_entry (tool ledger_system; counterpart or input controller) -> journal_entry:sent_for_review
+  pt26: controller receive journal_entry (tool ledger_system; counterpart or input payroll_officer) -> journal_entry:received
+  pt27: controller review journal_entry (tool ledger_system; counterpart or input payroll_officer) -> journal_entry:reviewed
+  pt28: controller send journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS procure_to_pay
+  pr1: procurement_officer generate purchase_requisition (tool procurement_system; counterpart or input finance_manager) -> purchase_requisition:generated
+  pr2: procurement_officer send purchase_requisition (tool procurement_system; counterpart or input finance_manager) -> purchase_requisition:sent
+  pr3: finance_manager receive purchase_requisition (tool erp_system; counterpart or input procurement_officer) -> purchase_requisition:received
+  pr4: finance_manager approve purchase_requisition (tool erp_system; counterpart or input procurement_officer) -> purchase_requisition:approved
+  pr5: procurement_officer generate purchase_order (tool procurement_system; counterpart or input purchase_requisition) -> purchase_order:generated
+  pr6: procurement_officer send purchase_order (tool procurement_system; counterpart or input ap_clerk) -> purchase_order:sent
+  pr7: ap_clerk receive purchase_order (tool ap_system; counterpart or input procurement_officer) -> purchase_order:received
+  pr8: vendor generate vendor_invoice (tool vendor; counterpart or input vendor) -> vendor_invoice:generated
+  pr9: vendor send vendor_invoice (tool vendor; counterpart or input ap_clerk) -> vendor_invoice:sent
+  pr10: ap_clerk receive vendor_invoice (tool ap_system; counterpart or input vendor) -> vendor_invoice:received
+  pr11: receiving_clerk generate goods_receipt (tool erp_system; counterpart or input vendor) -> goods_receipt:generated
+  pr12: receiving_clerk send goods_receipt (tool erp_system; counterpart or input ap_clerk) -> goods_receipt:sent
+  pr13: ap_clerk receive goods_receipt (tool ap_system; counterpart or input receiving_clerk) -> goods_receipt:received
+  pr14: ap_clerk compare purchase_order (tool ap_system; counterpart or input goods_receipt) -> purchase_order:compared_to_receipt
+  pr15: ap_clerk compare vendor_invoice (tool ap_system; counterpart or input purchase_order) -> vendor_invoice:compared_to_order
+  pr16: ap_clerk generate three_way_match (tool ap_system; counterpart or input vendor_invoice) -> three_way_match:generated
+  pr17: ap_clerk send three_way_match (tool ap_system; counterpart or input finance_manager) -> three_way_match:sent
+  pr18: finance_manager receive three_way_match (tool erp_system; counterpart or input ap_clerk) -> three_way_match:received
+  pr19: finance_manager approve three_way_match (tool erp_system; counterpart or input ap_system) -> three_way_match:approved_for_payment
+  pr20: finance_manager send three_way_match (tool erp_system; counterpart or input ap_system) -> three_way_match:sent_to_ap
+  pr21: ap_system receive three_way_match (tool ap_system; counterpart or input finance_manager) -> three_way_match:received_by_ap
+  pr22: ap_system generate payment (tool ap_system; counterpart or input three_way_match) -> payment:generated
+  pr23: ap_system send payment (tool ap_system; counterpart or input vendor) -> payment:sent
+  pr24: vendor receive payment (tool vendor; counterpart or input ap_system) -> payment:received
+  pr25: ap_system generate journal_entry (tool ap_system; counterpart or input payment) -> journal_entry:generated
+  pr26: ap_system send journal_entry (tool ap_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS procure_to_pay_2
+  tb1: vendor_master_analyst generate vendor_master_record (tool erp_system; counterpart or input vendor) -> vendor_master_record:generated
+  tb2: vendor_master_analyst compare vendor_master_record (tool erp_system; counterpart or input vendor) -> vendor_master_record:validated
+  tb3: vendor_master_analyst send vendor_master_record (tool erp_system; counterpart or input finance_manager) -> vendor_master_record:sent
+  tb4: finance_manager receive vendor_master_record (tool erp_system; counterpart or input vendor_master_analyst) -> vendor_master_record:received
+  tb5: finance_manager approve vendor_master_record (tool erp_system; counterpart or input vendor_master_analyst) -> vendor_master_record:approved
+  tb6: cost_center_manager generate purchase_requisition (tool erp_system; counterpart or input finance_manager) -> purchase_requisition:generated
+  tb7: cost_center_manager send purchase_requisition (tool erp_system; counterpart or input finance_manager) -> purchase_requisition:sent
+  tb8: finance_manager receive purchase_requisition (tool erp_system; counterpart or input cost_center_manager) -> purchase_requisition:received
+  tb9: finance_manager approve purchase_requisition (tool erp_system; counterpart or input cost_center_manager) -> purchase_requisition:approved
+  tb10: procurement_officer generate purchase_order (tool procurement_system; counterpart or input purchase_requisition) -> purchase_order:generated
+  tb11: procurement_officer send purchase_order (tool procurement_system; counterpart or input finance_manager) -> purchase_order:sent_for_approval
+  tb12: finance_manager receive purchase_order (tool erp_system; counterpart or input procurement_officer) -> purchase_order:received
+  tb13: finance_manager approve purchase_order (tool erp_system; counterpart or input procurement_officer) -> purchase_order:approved
+  tb14: procurement_officer send purchase_order (tool procurement_system; counterpart or input vendor) -> purchase_order:issued_to_vendor
+  tb15: vendor receive purchase_order (tool vendor; counterpart or input procurement_officer) -> purchase_order:received_by_vendor
+  tb16: procurement_officer send purchase_order (tool procurement_system; counterpart or input ap_clerk) -> purchase_order:sent_to_ap
+  tb17: ap_clerk receive purchase_order (tool ap_system; counterpart or input procurement_officer) -> purchase_order:received_by_ap
+  tb18: receiving_clerk generate goods_receipt_note (tool erp_system; counterpart or input vendor) -> goods_receipt_note:generated
+  tb19: receiving_clerk send goods_receipt_note (tool erp_system; counterpart or input ap_clerk) -> goods_receipt_note:sent
+  tb20: ap_clerk receive goods_receipt_note (tool ap_system; counterpart or input receiving_clerk) -> goods_receipt_note:received
+  tb21: vendor generate vendor_invoice (tool vendor; counterpart or input vendor) -> vendor_invoice:generated
+  tb22: vendor send vendor_invoice (tool vendor; counterpart or input ap_clerk) -> vendor_invoice:sent
+  tb23: ap_clerk receive vendor_invoice (tool ap_system; counterpart or input vendor) -> vendor_invoice:received
+  tb24: ap_clerk generate invoice_coding (tool ap_system; counterpart or input vendor_invoice) -> invoice_coding:generated
+  tb25: ap_clerk review invoice_coding (tool ap_system; counterpart or input vendor_invoice) -> invoice_coding:reviewed
+  tb26: ap_clerk compare vendor_invoice (tool ap_system; counterpart or input vendor_master_record) -> vendor_invoice:duplicate_checked
+  tb27: ap_clerk compare purchase_order (tool ap_system; counterpart or input goods_receipt_note) -> purchase_order:matched_to_receipt
+  tb28: ap_clerk compare vendor_invoice (tool ap_system; counterpart or input purchase_order) -> vendor_invoice:matched_to_order
+  tb29: ap_clerk generate three_way_match (tool ap_system; counterpart or input vendor_invoice) -> three_way_match:generated
+  tb30: ap_clerk send three_way_match (tool ap_system; counterpart or input finance_manager) -> three_way_match:sent_for_approval
+  tb31: finance_manager receive three_way_match (tool erp_system; counterpart or input ap_clerk) -> three_way_match:received
+  tb32: finance_manager approve three_way_match (tool erp_system; counterpart or input ap_clerk) -> three_way_match:approved_for_payment
+  tb33: finance_manager send three_way_match (tool erp_system; counterpart or input treasury_analyst) -> three_way_match:sent_to_treasury
+  tb34: treasury_analyst receive three_way_match (tool banking_system; counterpart or input finance_manager) -> three_way_match:received_by_treasury
+  tb35: treasury_analyst generate payment_run (tool banking_system; counterpart or input three_way_match) -> payment_run:generated
+  tb36: treasury_analyst send payment_run (tool banking_system; counterpart or input treasurer) -> payment_run:sent_for_authorisation
+  tb37: treasurer receive payment_run (tool banking_system; counterpart or input treasury_analyst) -> payment_run:received
+  tb38: treasurer authorize payment_run (tool banking_system; counterpart or input treasury_analyst) -> payment_run:authorised
+  tb39: treasurer send payment_run (tool banking_system; counterpart or input treasury_analyst) -> payment_run:authorisation_returned
+  tb40: treasury_analyst receive payment_run (tool banking_system; counterpart or input treasurer) -> payment_run:received_authorised
+  tb41: treasury_analyst generate payment (tool banking_system; counterpart or input payment_run) -> payment:generated
+  tb42: treasury_analyst send payment (tool banking_system; counterpart or input vendor) -> payment:disbursed
+  tb43: vendor receive payment (tool vendor; counterpart or input treasury_analyst) -> payment:received
+  tb44: treasury_analyst generate remittance_advice (tool banking_system; counterpart or input payment) -> remittance_advice:generated
+  tb45: treasury_analyst send remittance_advice (tool banking_system; counterpart or input vendor) -> remittance_advice:sent
+  tb46: treasury_analyst generate cash_disbursement_journal (tool banking_system; counterpart or input payment) -> cash_disbursement_journal:generated
+  tb47: ap_clerk generate journal_entry (tool ledger_system; counterpart or input payment) -> journal_entry:generated
+  tb48: ap_clerk send journal_entry (tool ledger_system; counterpart or input controller) -> journal_entry:sent_for_review
+  tb49: controller receive journal_entry (tool ledger_system; counterpart or input ap_clerk) -> journal_entry:received
+  tb50: controller review journal_entry (tool ledger_system; counterpart or input ap_clerk) -> journal_entry:reviewed
+  tb51: controller send journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS vendor_onboarding
+  vo1: vendor generate vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:generated
+  vo2: vendor send vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:sent
+  vo3: procurement_officer receive vendor_application (tool erp_system; counterpart or input vendor) -> vendor_application:received
+  vo4: procurement_officer generate vendor_verification (tool erp_system; counterpart or input vendor_application) -> vendor_verification:generated
+  vo5: procurement_officer compare vendor_application (tool erp_system; counterpart or input vendor_verification) -> vendor_application:verified
+  vo6: procurement_officer send vendor_application (tool erp_system; counterpart or input finance_manager) -> vendor_application:sent_for_approval
+  vo7: finance_manager receive vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:received_for_approval
+  vo8: finance_manager approve vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:approved
+  vo9: finance_manager generate vendor_master (tool erp_system; counterpart or input vendor_application) -> vendor_master:generated
+  vo10: finance_manager activate vendor_master (tool erp_system; counterpart or input vendor_application) -> vendor_master:activated
+PROCESS vendor_onboarding_2
+  va1: vendor generate vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:generated
+  va2: vendor send vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:sent
+  va3: procurement_officer receive vendor_application (tool erp_system; counterpart or input vendor) -> vendor_application:received
+  va4: procurement_officer send vendor_application (tool erp_system; counterpart or input compliance_officer) -> vendor_application:sent_for_screening
+  va5: compliance_officer receive vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:received_for_screening
+  va6: compliance_officer generate sanctions_screening (tool erp_system; counterpart or input vendor_application) -> sanctions_screening:generated
+  va7: compliance_officer compare sanctions_screening (tool erp_system; counterpart or input vendor_application) -> sanctions_screening:checked
+  va8: compliance_officer approve sanctions_screening (tool erp_system; counterpart or input vendor_application) -> sanctions_screening:cleared
+  va9: compliance_officer send sanctions_screening (tool erp_system; counterpart or input procurement_officer) -> sanctions_screening:sent
+  va10: procurement_officer receive sanctions_screening (tool erp_system; counterpart or input compliance_officer) -> sanctions_screening:received
+  va11: vendor generate vendor_tax_form (tool erp_system; counterpart or input procurement_officer) -> vendor_tax_form:generated
+  va12: vendor send vendor_tax_form (tool erp_system; counterpart or input procurement_officer) -> vendor_tax_form:sent
+  va13: procurement_officer receive vendor_tax_form (tool erp_system; counterpart or input vendor) -> vendor_tax_form:received
+  va14: vendor generate vendor_bank_details (tool erp_system; counterpart or input procurement_officer) -> vendor_bank_details:generated
+  va15: vendor send vendor_bank_details (tool erp_system; counterpart or input procurement_officer) -> vendor_bank_details:sent
+  va16: procurement_officer receive vendor_bank_details (tool erp_system; counterpart or input vendor) -> vendor_bank_details:received
+  va17: procurement_officer generate vendor_verification (tool erp_system; counterpart or input vendor_application) -> vendor_verification:generated
+  va18: procurement_officer compare vendor_verification (tool erp_system; counterpart or input vendor_tax_form) -> vendor_verification:tax_form_checked
+  va19: procurement_officer compare vendor_verification (tool erp_system; counterpart or input vendor_bank_details) -> vendor_verification:bank_details_checked
+  va20: procurement_officer send vendor_verification (tool erp_system; counterpart or input finance_manager) -> vendor_verification:sent_for_approval
+  va21: finance_manager receive vendor_verification (tool erp_system; counterpart or input procurement_officer) -> vendor_verification:received
+  va22: finance_manager approve vendor_verification (tool erp_system; counterpart or input procurement_officer) -> vendor_verification:approved
+  va23: finance_manager generate vendor_master_record (tool erp_system; counterpart or input vendor_verification) -> vendor_master_record:generated
+  va24: finance_manager activate vendor_master_record (tool erp_system; counterpart or input vendor_verification) -> vendor_master_record:activated
+

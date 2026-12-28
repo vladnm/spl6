@@ -1,0 +1,33 @@
+digraph control_discovery {
+  rankdir=TB;
+  graph [fontname="Helvetica", labelloc=t, fontsize=15,
+         label="Discovery by cross-process analogy: name the missing control, then verify a repair"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#6b7a90"];
+
+  subgraph cluster_sib {
+    label="Controlled siblings — an independent approval gates the payment";
+    style="rounded,dashed"; color="#4a8f63"; fontname="Helvetica"; fontsize=11;
+    p2p   [label="procure_to_pay\n… approve(three_way_match) → payment", fillcolor="#dfeee2", color="#4a8f63"];
+    pay   [label="payroll\n… approve(payroll_run) → payment",           fillcolor="#dfeee2", color="#4a8f63"];
+    tax   [label="tax_payment\n… approve(tax_return) → payment",        fillcolor="#dfeee2", color="#4a8f63"];
+    grant [label="grant_disbursement\n… approve(grant_award) → payment",fillcolor="#dfeee2", color="#4a8f63"];
+  }
+
+  target [label="expense_reimbursement\nexpense_claim → payment  (NO approval)",
+          fillcolor="#f8d7da", color="#c0392b"];
+
+  diag [shape=note, fillcolor="#fff9e6", color="#d4a017",
+        label="Leave-one-out majority (never sees the answer):\nall sibling disbursements approve before paying;\nexpense_reimbursement does not\n⇒ named gap:  missing approve(expense_claim)"];
+
+  fix  [label="Synthesised control — repairs bridge-free & re-gates:\nsend → receive → approve(expense_claim)\nrouted to an INDEPENDENT approver, before payment",
+        fillcolor="#dfe8fb", color="#3b5bdb"];
+
+  verdict [shape=box, style="rounded,filled", fillcolor="#e8f5e9", color="#2e7d32",
+        label="sandbox verdict: verified\n(bridge-free, approval now precedes payment)\nproposed as a human-gated amendment — nothing mutated live"];
+
+  p2p -> diag [style=invis];
+  grant -> diag [style=invis];
+  target -> diag [label="anomaly vs siblings", color="#c0392b", fontcolor="#c0392b"];
+  diag -> fix -> verdict;
+}

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, recipient_address_valid, correct),
+  outcome(rejected_incomplete, application_fields_complete, correct),
+  outcome(delayed_in_transit, system_throughput_normal, retry),
+  outcome(corrupted, data_integrity_preserved, retry),
+  outcome(unauthorized_submission, customer_identity_verified, escalate),
+  outcome(received_unacknowledged, clerk_confirmation_received, notify)
+]).

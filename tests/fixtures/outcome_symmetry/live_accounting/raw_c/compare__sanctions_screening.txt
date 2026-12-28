@@ -1,0 +1,8 @@
+outcomes([
+outcome(false_positive_match, name_similarity_overmatch, correct),
+outcome(false_negative_match, incomplete_vendor_data, escalate),
+outcome(stale_sanctions_list, list_not_updated, retry),
+outcome(system_timeout, erp_system_unavailable, retry),
+outcome(access_denied, insufficient_permissions, abort),
+outcome(unresolved_partial_match, ambiguous_entity_data, notify)
+])

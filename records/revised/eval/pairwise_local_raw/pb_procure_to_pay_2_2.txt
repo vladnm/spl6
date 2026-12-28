@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes decision points with rejection or correction loops (such as a finance manager declining a purchase requisition or a treasurer rejecting a payment run), which are standard controls in actual procurement processes, whereas Description A depicts a linear, error-free flow that ignores the possibility of errors or rejections.

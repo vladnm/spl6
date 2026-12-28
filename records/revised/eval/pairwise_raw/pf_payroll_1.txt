@@ -1,0 +1,2 @@
+A
+Description A keeps the approval feedback with the approvers, who notify the employee and payroll officer of their decisions. Description B has oddities: the bank sends a "payroll run outcome notice" after the run is already archived, and the payroll system modifies payments "using the banking system".

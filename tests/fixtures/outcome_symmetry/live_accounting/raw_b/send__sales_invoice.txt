@@ -1,0 +1,8 @@
+outcomes([
+outcome(bounced, recipient_mailbox_valid, retry),
+outcome(misrouted, customer_contact_correct, correct),
+outcome(rejected_by_portal, einvoice_format_valid, correct),
+outcome(blocked_by_credit_hold, credit_status_clear, escalate),
+outcome(attachment_corrupted, document_generation_valid, retry),
+outcome(flagged_as_spam, sender_domain_trusted, notify)
+])

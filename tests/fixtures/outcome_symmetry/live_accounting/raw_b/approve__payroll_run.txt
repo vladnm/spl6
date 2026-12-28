@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_approved, batch_validation_incomplete, correct),
+  outcome(approved_with_errors, employee_data_mismatch, escalate),
+  outcome(stale_approval_rejected, payroll_data_changed_after_review, retry),
+  outcome(approval_timeout, payroll_system_unresponsive, retry),
+  outcome(unauthorized_approval, approver_permission_revoked, abort),
+  outcome(frozen_pending_audit, compliance_hold_active, notify)
+]).

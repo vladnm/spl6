@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misapplied_cash, correct_customer_match, correct),
+  outcome(partial_application, full_amount_allocated, retry),
+  outcome(system_access_denied, system_available, retry),
+  outcome(missing_remittance_advice, remittance_advice_attached, notify),
+  outcome(currency_mismatch, currency_match, correct),
+  outcome(unauthorized_override, approval_authority_valid, escalate)
+]).

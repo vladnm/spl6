@@ -1,0 +1,1 @@
+outcomes([outcome(incomplete,control_finding_data_complete,correct),outcome(mismatched,control_finding_mapping_valid,correct),outcome(stale_data,source_data_current,retry),outcome(unauthorized,actor_has_permission,escalate),outcome(orphaned,erp_system_transaction_committed,notify),outcome(misclassified,severity_classification_valid,correct)]).

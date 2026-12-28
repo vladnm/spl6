@@ -1,0 +1,8 @@
+outcomes([
+  outcome(data_mismatch, source_data_inconsistent, escalate),
+  outcome(partial_match, incomplete_kyc_fields, correct),
+  outcome(stale_reference, kyc_check_outdated, retry),
+  outcome(duplicate_identity, customer_record_ambiguous, escalate),
+  outcome(system_timeout, ar_system_unavailable, retry),
+  outcome(unauthorized_access, clerk_permissions_invalid, abort)
+])

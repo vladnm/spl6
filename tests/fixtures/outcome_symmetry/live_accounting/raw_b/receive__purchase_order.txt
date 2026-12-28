@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, recipient_mismatch, notify),
+outcome(incomplete, missing_fields, correct),
+outcome(mismatched, po_number_invalid, correct),
+outcome(unauthorized, approval_pending, escalate),
+outcome(expired, validity_expired, abort),
+outcome(miscoded, account_code_invalid, correct)
+])

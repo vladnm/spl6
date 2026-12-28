@@ -1,0 +1,8 @@
+outcomes([
+  outcome(biased_sample, sampling_algorithm_correct, correct),
+  outcome(incomplete_sample, population_data_complete, retry),
+  outcome(stale_sample, data_snapshot_current, retry),
+  outcome(wrong_sample_size, sample_size_parameter_correct, correct),
+  outcome(duplicate_entries, deduplication_applied, correct),
+  outcome(unauthorized_sample, auditor_access_authorized, escalate)
+])

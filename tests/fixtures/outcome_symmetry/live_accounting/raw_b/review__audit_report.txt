@@ -1,0 +1,8 @@
+outcomes([
+  outcome(access_denied, erp_permission_valid, escalate),
+  outcome(locked_by_other_user, record_unlocked, retry),
+  outcome(data_sync_failure, erp_connection_stable, retry),
+  outcome(incomplete_review, required_fields_populated, correct),
+  outcome(unauthorized_modification, reviewer_identity_verified, abort),
+  outcome(version_conflict, audit_report_version_current, notify)
+]).

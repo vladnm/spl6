@@ -1,0 +1,1 @@
+outcomes([outcome(mismatched, identifier_mismatch, escalate), outcome(stale_assessment, assessment_current, correct), outcome(incomplete_data, required_fields_present, correct), outcome(access_denied, authorization_valid, escalate), outcome(timeout, system_responsive, retry), outcome(conflicting_criteria, thresholds_consistent, notify)])

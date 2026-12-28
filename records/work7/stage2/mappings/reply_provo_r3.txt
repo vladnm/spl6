@@ -1,0 +1,19 @@
+% model: claude-sonnet-5  stop: end_turn  tokens_in: 6396  tokens_out: 6846  prompt_sha1: 1f05f58175c77d5983e9f0662a580a8f237a7b87
+CLASS	generate	Activity
+CLASS	send	Activity
+CLASS	receive	Activity
+CLASS	compare	Activity
+CLASS	review	Activity
+CLASS	approve	Activity
+CLASS	authorize	Activity
+CLASS	activate	Activity
+ROLE	agent	wasAssociatedWith
+ROLE	object	used
+ROLE	result	generated
+ROLE	instrument	used
+ROLE	recipient	wasAssociatedWith
+ROLE	sender	wasAssociatedWith
+ROLE	input	used
+ROLE	reference	used
+ROLE	authorization	wasGeneratedBy, wasAttributedTo
+END

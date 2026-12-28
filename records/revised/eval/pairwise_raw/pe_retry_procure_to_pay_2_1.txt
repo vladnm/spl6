@@ -1,0 +1,2 @@
+A
+Description A notifies the requester after each approval (purchase requisition, purchase order, three-way match, payment run), much as ERP approval workflows do, whereas in B the procurement officer and others carry on without being told the item was approved.

@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_incomplete, completeness_check_passed, correct),
+outcome(received_wrong_period, period_matches, correct),
+outcome(received_unauthorized, sender_authorized, escalate),
+outcome(received_unreconciled, balances_reconcile, retry),
+outcome(received_wrong_format, format_compatible, correct),
+outcome(received_late, submitted_on_time, notify)
+])

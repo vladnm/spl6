@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_amount, salary_calculation_correct, correct),
+  outcome(partial_batch, all_employees_included, correct),
+  outcome(stale_data, employee_master_data_current, retry),
+  outcome(unauthorized, payroll_run_approved, escalate),
+  outcome(frozen, payroll_period_locked, abort),
+  outcome(misrouted, bank_account_details_valid, notify)
+]).

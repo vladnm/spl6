@@ -1,0 +1,1 @@
+outcomes([outcome(sent_to_wrong_account, account_details_valid, correct), outcome(underpaid, amount_correct, correct), outcome(overpaid, amount_correct, correct), outcome(rejected_by_bank, account_details_valid, retry), outcome(delayed, processing_deadline_met, notify), outcome(blocked_by_compliance, compliance_check_passed, escalate)])

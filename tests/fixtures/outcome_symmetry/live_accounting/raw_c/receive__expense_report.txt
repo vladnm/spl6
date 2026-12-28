@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misattributed, employee_identity_verified, correct),
+  outcome(incomplete, supporting_documents_attached, notify),
+  outcome(miscoded, cost_center_valid, correct),
+  outcome(policy_violation, expense_policy_compliant, escalate),
+  outcome(amount_mismatch, amount_matches_receipts, notify),
+  outcome(late_submission, submission_deadline_met, escalate)
+])

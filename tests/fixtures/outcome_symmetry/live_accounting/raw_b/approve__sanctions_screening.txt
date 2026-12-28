@@ -1,0 +1,1 @@
+outcomes([outcome(false_positive,match_misidentified,correct),outcome(stale_reference_list,sanctions_list_outdated,escalate),outcome(timeout,external_api_unresponsive,retry),outcome(ambiguous_match,fuzzy_score_inconclusive,escalate),outcome(unauthorized_approval,segregation_of_duties_violated,abort),outcome(data_mismatch,entity_name_inconsistent,correct)])

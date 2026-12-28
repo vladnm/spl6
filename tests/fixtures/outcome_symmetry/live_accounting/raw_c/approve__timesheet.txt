@@ -1,0 +1,1 @@
+outcomes([outcome(approved_with_discrepancy,hours_mismatch,correct),outcome(stale_submission,data_changed_since_review,retry),outcome(locked_for_audit,audit_hold_active,escalate),outcome(partially_approved,line_items_split,correct),outcome(sync_failed,payroll_integration_down,retry),outcome(authorization_expired,manager_permission_revoked,escalate)]).

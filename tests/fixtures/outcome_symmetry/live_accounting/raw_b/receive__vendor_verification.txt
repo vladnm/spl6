@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_incomplete, document_set_completeness, correct),
+outcome(received_unauthorized_sender, sender_authorization, escalate),
+outcome(received_wrong_vendor, vendor_identity_match, correct),
+outcome(received_outdated, document_currency_validity, notify),
+outcome(received_unreadable, file_format_integrity, retry),
+outcome(received_mismatched_reference, procurement_reference_match, abort)
+]).

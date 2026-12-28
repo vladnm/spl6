@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, wrong_approver_selected, correct),
+outcome(duplicate_submission, idempotency_check_failed, notify),
+outcome(rejected_limit_exceeded, approver_authority_limit, escalate),
+outcome(validation_failed, payment_run_integrity_check, correct),
+outcome(rejected_recipient_inactive, treasurer_account_active, escalate),
+outcome(send_timeout, network_connectivity, retry)
+]).

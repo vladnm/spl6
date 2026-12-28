@@ -1,0 +1,42 @@
+Process: payroll
+
+1. The employee generates the timesheet (based on the payroll officer), using the payroll system.
+2. The employee sends the timesheet to the payroll officer, using the payroll system.
+3. The payroll officer receives the timesheet from the employee, using the payroll system.
+   - Control on this step (by the payroll officer): idempotency check passed. If the timesheet is duplicate posted instead, the timesheet is corrected and the step is repeated.
+   - Control on this step (by the payroll officer): transaction atomicity maintained. If the timesheet is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The payroll officer generates the payroll run (based on the timesheet), using the payroll system.
+   - Control on this step (by the payroll officer): correct engagement mapping. If the payroll run is misrouted finding instead, the payroll run is corrected and the step is repeated.
+   - Control on this step (by the payroll officer): journal entry balanced. If the payroll run is unbalanced entry instead, the case is closed.
+5. The payroll officer sends the payroll run to the finance manager, using the payroll system.
+   - Control on this step (by the payroll officer): auditor permission insufficient. If the payroll run is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll officer): balance check passed. If the payroll run is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The finance manager receives the payroll run from the payroll officer, using the payroll system.
+   - Control on this step (by the finance manager): transaction atomicity maintained. If the payroll run is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): already sent. If the payroll run is duplicate submission instead, the case is closed.
+7. The finance manager approves the payroll run, using the payroll system.
+   - Control on this step (by the finance manager): wrong recipient selected. If the payroll run is misrouted instead, the payroll run is corrected and the step is repeated.
+   - Control on this step (by the finance manager): insufficient permissions. If the payroll run is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The finance manager sends the payroll run to the payroll system, using the payroll system.
+   - Control on this step (by the finance manager): period mismatch. If the payroll run is generated wrong period instead, the payroll run is corrected and the step is repeated.
+   - Control on this step (by the finance manager): accounting period closed. If the payroll run is wrong period posted instead, the payroll run is corrected and the step is repeated.
+9. The payroll system receives the payroll run from the finance manager.
+   - Control on this step (by the payroll system): transaction atomicity maintained. If the payroll run is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): funds cleared. If the payroll run is payment reversed instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The payroll system generates the salary payment (based on the payroll run).
+   - Control on this step (by the payroll system): correct period reference. If the salary payment is wrong period instead, the salary payment is corrected and the step is repeated.
+11. The payroll system sends the salary payment to the employee.
+   - Control on this step (by the payroll system): name similarity threshold too low. If the salary payment is false positive match instead, the case is escalated to a decision-maker and waits until it is resolved.
+12. The employee receives the salary payment from the payroll system, using the payroll system.
+   - Control on this step (by the employee): clerk permissions invalid. If the salary payment is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): treasurer authorised. If the salary payment is rejected authoriser invalid instead, the salary payment is corrected and the step is repeated.
+   - Control on this step (by the employee): treasurer authorised. If the salary payment is rejected authoriser invalid instead, the salary payment is corrected and the step is repeated.
+13. The payroll system generates the journal entry (based on the salary payment).
+   - Control on this step (by the payroll system): full amount matched. If the journal entry is partial amount received instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the payroll system): workflow not invoked. If the journal entry is pending approval not triggered instead, the step is repeated.
+   - Control on this step (by the payroll system): vendor account valid. If the journal entry is misdirected instead, the case is escalated to a decision-maker and waits until it is resolved.
+14. The payroll system sends the journal entry to the ledger system.
+   - Control on this step (by the payroll system): currency conversion error. If the journal entry is currency mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): period open for posting. If the journal entry is locked period violation instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the payroll system): erp access permissions insufficient. If the journal entry is comparison blocked instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): amount matches po. If the journal entry is mismatched amount instead, the case is escalated to a decision-maker and waits until it is resolved.

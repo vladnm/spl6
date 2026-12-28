@@ -1,0 +1,8 @@
+outcomes([
+  outcome(activated_with_incorrect_credit_limit, credit_limit_value_valid, correct),
+  outcome(partially_activated, all_mandatory_fields_populated, correct),
+  outcome(activation_blocked_by_hold, no_active_compliance_hold, escalate),
+  outcome(duplicate_record_created, unique_customer_key_enforced, correct),
+  outcome(stale_data_activated, credit_limit_data_current, retry),
+  outcome(activated_without_approval, approval_workflow_completed, escalate)
+])

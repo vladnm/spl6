@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_payment, claim_not_already_paid, escalate),
+  outcome(wrong_amount, amount_matches_claim, correct),
+  outcome(wrong_payee, payee_matches_claimant, correct),
+  outcome(generated_unapproved, claim_approved, abort),
+  outcome(payment_delayed, funds_available, retry),
+  outcome(duplicate_generation, idempotent_generation, notify)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misapplied_pricing, price_master_mismatch, correct),
+  outcome(tax_miscalculated, tax_code_invalid, correct),
+  outcome(over_invoiced, order_quantity_exceeded, escalate),
+  outcome(orphaned_invoice, sales_order_reference_missing, abort),
+  outcome(posted_wrong_period, accounting_period_closed, correct),
+  outcome(credit_blocked, customer_credit_hold, escalate)
+])

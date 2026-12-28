@@ -1,0 +1,47 @@
+Process: vendor onboarding
+
+1. The vendor generates the vendor application (based on the procurement officer), using the erp system.
+2. The vendor sends the vendor application to the procurement officer, using the erp system.
+3. The procurement officer receives the vendor application from the vendor, using the erp system.
+   - Control on this step (by the procurement officer): vendor registered. If the vendor application is vendor unverified instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The procurement officer sends the vendor application to the compliance officer, using the erp system.
+5. The compliance officer receives the vendor application from the procurement officer, using the erp system.
+   - Control on this step (by the compliance officer): vendor registered. If the vendor application is vendor unverified instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The compliance officer generates the sanctions screening (based on the vendor application), using the erp system.
+   - Control on this step (by the compliance officer): sanctions list update overdue. If the sanctions screening is stale watchlist data instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The compliance officer compares the sanctions screening (based on the vendor application), using the erp system.
+   - Control on this step (by the compliance officer): name similarity threshold too low. If the sanctions screening is false positive match instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the compliance officer): vendor alias not captured. If the sanctions screening is false negative match instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The compliance officer approves the sanctions screening (based on the vendor application), using the erp system.
+   - Control on this step (by the compliance officer): concurrent review session. If the sanctions screening is duplicate approval instead, the case is closed.
+   - Control on this step (by the compliance officer): fuzzy name match ambiguous. If the sanctions screening is partial match unresolved instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The compliance officer sends the sanctions screening to the procurement officer, using the erp system.
+   - Control on this step (by the compliance officer): screening outdated. If the sanctions screening is stale data instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The procurement officer receives the sanctions screening from the compliance officer, using the erp system.
+   - Control on this step (by the procurement officer): entity identity verified. If the sanctions screening is mismatched entity instead, the case is escalated to a decision-maker and waits until it is resolved.
+11. The vendor generates the vendor tax form (based on the procurement officer), using the erp system.
+12. The vendor sends the vendor tax form to the procurement officer, using the erp system.
+   - Control on this step (by the vendor): compliance check failed. If the vendor tax form is flagged for review instead, the case is escalated to a decision-maker and waits until it is resolved.
+13. The procurement officer receives the vendor tax form from the vendor, using the erp system.
+   - Control on this step (by the procurement officer): tin matches vendor record. If the vendor tax form is tin mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+14. The vendor generates the vendor bank details (based on the procurement officer), using the erp system.
+15. The vendor sends the vendor bank details to the procurement officer, using the erp system.
+   - Control on this step (by the vendor): secure channel used. If the vendor bank details is intercepted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the vendor): recipient identity verified. If the vendor bank details is misdirected instead, the case is escalated to a decision-maker and waits until it is resolved.
+16. The procurement officer receives the vendor bank details from the vendor, using the erp system.
+   - Control on this step (by the procurement officer): request authenticated. If the vendor bank details is unauthorized change request instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the procurement officer): vendor identity verified. If the vendor bank details is fraudulent details submitted instead, the case is escalated to a decision-maker and waits until it is resolved.
+17. The procurement officer generates the vendor verification (based on the vendor application), using the erp system.
+18. The procurement officer compares the vendor verification (based on the vendor tax form), using the erp system.
+   - Control on this step (by the procurement officer): erp access permissions insufficient. If the vendor verification is comparison blocked instead, the case is escalated to a decision-maker and waits until it is resolved.
+19. The procurement officer compares the vendor verification (based on the vendor bank details), using the erp system.
+   - Control on this step (by the procurement officer): erp access permissions insufficient. If the vendor verification is comparison blocked instead, the case is escalated to a decision-maker and waits until it is resolved.
+20. The procurement officer sends the vendor verification to the finance manager, using the erp system.
+21. The finance manager receives the vendor verification from the procurement officer, using the erp system.
+22. The finance manager approves the vendor verification (based on the procurement officer), using the erp system.
+   - Control on this step (by the finance manager): approver authority level. If the vendor verification is unauthorized approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+23. The finance manager generates the vendor master record (based on the vendor verification), using the erp system.
+   - Control on this step (by the finance manager): approval workflow bypassed. If the vendor master record is created unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): approval workflow required. If the vendor master record is pending approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+24. The finance manager activates the vendor master record (based on the vendor verification), using the erp system.
+   - Control on this step (by the finance manager): compliance check failed. If the vendor master record is activation rejected instead, the case is escalated to a decision-maker and waits until it is resolved.

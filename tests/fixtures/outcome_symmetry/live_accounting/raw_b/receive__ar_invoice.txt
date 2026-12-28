@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, recipient_address_correct, correct),
+  outcome(incomplete, all_fields_populated, correct),
+  outcome(delayed, timely_delivery, notify),
+  outcome(rejected, customer_acceptance, escalate),
+  outcome(mismatched, invoice_matches_order, correct),
+  outcome(unauthorized, customer_authorized, abort)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(misdirected, wrong_recipient_selected, correct),
+outcome(duplicated, idempotency_check_failed, correct),
+outcome(corrupted, file_integrity_preserved, retry),
+outcome(rejected, format_valid, correct),
+outcome(delayed, portal_responsive, retry),
+outcome(incomplete, attachment_complete, notify)
+])

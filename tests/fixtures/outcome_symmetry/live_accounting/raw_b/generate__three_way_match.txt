@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched, po_invoice_amounts_equal, correct),
+  outcome(incomplete, receipt_data_available, notify),
+  outcome(held_for_review, tolerance_within_limit, escalate),
+  outcome(misrouted, vendor_mapping_correct, correct),
+  outcome(stale, po_still_open, abort),
+  outcome(unauthorized, approval_rights_valid, escalate)
+])

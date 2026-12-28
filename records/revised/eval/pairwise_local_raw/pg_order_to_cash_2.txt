@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes the generation and transmission of a formal "credit check decision notice" (steps 9-11) to communicate the approval status to the AR clerk, which is a standard administrative practice in real-world Order-to-Cash processes to ensure clear documentation and handoff, whereas Description A omits this explicit notification step.

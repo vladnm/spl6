@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_recipient, counterpart_identity_mismatch, escalate),
+  outcome(incomplete_screening_data, source_data_validation_failed, correct),
+  outcome(sent_unencrypted, secure_channel_unavailable, abort),
+  outcome(false_positive_flagged, screening_match_threshold_misconfigured, notify),
+  outcome(stale_screening_result, screening_data_outdated, retry),
+  outcome(access_denied, procurement_officer_permissions_revoked, escalate)
+]).

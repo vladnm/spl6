@@ -1,0 +1,8 @@
+outcomes([
+  outcome(activated_invalid_limit, credit_limit_out_of_range, correct),
+  outcome(partially_activated, incomplete_customer_data, correct),
+  outcome(activation_rejected, approval_not_granted, escalate),
+  outcome(duplicate_activation_error, already_active_record, notify),
+  outcome(activation_conflict, concurrent_modification_detected, retry),
+  outcome(activated_pending_sync, downstream_system_unavailable, retry)
+])

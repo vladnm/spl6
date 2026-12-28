@@ -1,0 +1,13 @@
+Process: customer onboarding
+
+1. The customer generates the customer application (based on the ar clerk), using the ar system.
+2. The customer sends the customer application to the ar clerk, using the ar system.
+3. The ar clerk receives the customer application from the customer, using the ar system.
+4. The ar clerk generates the credit assessment (based on the customer application), using the ar system.
+5. The ar clerk compares the customer application (based on the credit assessment), using the ar system.
+6. The ar clerk sends the customer application to the finance manager, using the ar system.
+7. The finance manager receives the customer application from the ar clerk, using the ar system.
+8. The finance manager approves the customer application (based on the ar clerk), using the ar system.
+9. The finance manager generates the customer master (based on the customer application), using the ar system.
+10. The finance manager generates the credit limit (based on the customer master), using the ar system.
+11. The finance manager activates the customer master (based on the credit limit), using the ar system.

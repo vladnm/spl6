@@ -1,0 +1,1 @@
+chain([action(a1, compare, system, analogy_engine, earth, unknown, 'source_case:earth'), action(a2, generate, system, analogy_engine, earth_source_case, a1, 'status:generated'), action(a3, show, system, display, earth_source_case, a2, 'result:ready')])

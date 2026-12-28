@@ -1,0 +1,8 @@
+outcomes([
+outcome(misapplied_to_wrong_invoice, invoice_match_correct, correct),
+outcome(incorrect_amount_recorded, amount_matches_invoice, correct),
+outcome(generated_without_invoice_link, invoice_reference_linked, correct),
+outcome(delayed_generation, timely_processing, retry),
+outcome(unauthorized_generation, customer_authorized, escalate),
+outcome(generated_for_closed_invoice, invoice_still_open, abort)
+]).

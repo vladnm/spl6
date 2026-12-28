@@ -1,0 +1,3 @@
+A
+
+Description A describes a logical and coherent correction loop involving the relevant parties (finance manager and accountant) using the appropriate system (GL), whereas Description B introduces unrelated roles (auditor, sales clerk, credit analyst) and systems (CRM, expense system) that have no place in a standard month-end close process.

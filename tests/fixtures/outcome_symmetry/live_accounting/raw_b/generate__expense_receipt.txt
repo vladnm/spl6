@@ -1,0 +1,8 @@
+outcomes([
+outcome(incomplete, expense_report_complete, correct),
+outcome(mismatched, data_consistency_check, correct),
+outcome(misattributed, correct_report_association, escalate),
+outcome(corrupted, template_rendering_valid, retry),
+outcome(stuck_in_draft, submission_trigger_fired, retry),
+outcome(policy_violation, policy_compliance_check, abort)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched, data_consistency, correct),
+  outcome(unverifiable, verification_record_exists, escalate),
+  outcome(comparison_failed, erp_system_available, retry),
+  outcome(partially_verified, completeness_threshold_met, notify),
+  outcome(outdated, verification_currency, correct),
+  outcome(access_denied, authorization_granted, escalate)
+])

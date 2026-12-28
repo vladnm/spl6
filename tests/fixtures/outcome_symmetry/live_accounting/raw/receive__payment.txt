@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_amount, amount_matches, correct),
+  outcome(duplicate_payment, not_already_received, escalate),
+  outcome(misapplied, correct_account, correct),
+  outcome(received_late, within_due_date, notify),
+  outcome(currency_mismatch, currency_matches, correct),
+  outcome(payment_reversed, funds_cleared, escalate)
+])

@@ -1,0 +1,46 @@
+digraph control_network {
+  rankdir=LR;
+  graph [fontname="Helvetica", labelloc=t, fontsize=15,
+         label="The inter-referable accounting network — 14 processes sharing a general-ledger backbone"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+         fillcolor="#eef3fb", color="#7a97c9"];
+  edge  [fontname="Helvetica", fontsize=9, color="#6b7a90"];
+
+  subgraph cluster_disb {
+    label="Disbursement class — pay money out (control: approve before payment)";
+    style="rounded,dashed"; color="#c98a8a"; fontname="Helvetica"; fontsize=11;
+    procure_to_pay; payroll; tax_payment; grant_disbursement;
+    expense_reimbursement [fillcolor="#f8d7da", color="#c0392b",
+      label="expense_reimbursement\n(no approval — the GAP)"];
+  }
+
+  subgraph cluster_master {
+    label="Master-data class (control: verify + approve before the master record)";
+    style="rounded,dashed"; color="#8ac9a0"; fontname="Helvetica"; fontsize=11;
+    vendor_onboarding; customer_onboarding; employee_onboarding; gl_account_onboarding;
+  }
+
+  subgraph cluster_ledger {
+    label="Ledger, reconciliation & close";
+    style="rounded,dashed"; color="#b0b0b0"; fontname="Helvetica"; fontsize=11;
+    order_to_cash; bank_reconciliation;
+    general_ledger_posting [fillcolor="#fff4d6", color="#d4a017"];
+    month_end_close        [fillcolor="#fff4d6", color="#d4a017"];
+    internal_controls_audit;
+  }
+
+  je [shape=ellipse, fillcolor="#dfeee2", color="#4a8f63",
+      label="journal_entry\n(shared object backbone)"];
+
+  procure_to_pay       -> je;
+  payroll              -> je;
+  tax_payment          -> je;
+  grant_disbursement   -> je;
+  expense_reimbursement-> je;
+  order_to_cash        -> je;
+  je -> general_ledger_posting -> month_end_close;
+  bank_reconciliation  -> month_end_close;
+
+  vendor_onboarding   -> procure_to_pay [style=dotted, label="vendor_master"];
+  customer_onboarding -> order_to_cash  [style=dotted, label="customer_master"];
+}

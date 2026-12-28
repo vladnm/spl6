@@ -1,0 +1,8 @@
+outcomes([
+outcome(wrong_customer, customer_identity_mismatch, correct),
+outcome(incomplete_verification, required_fields_present, correct),
+outcome(duplicate_received, uniqueness_check, notify),
+outcome(unauthorized_sender, sender_authorization, escalate),
+outcome(expired_verification, validity_period, abort),
+outcome(misrouted, correct_recipient, retry)
+])

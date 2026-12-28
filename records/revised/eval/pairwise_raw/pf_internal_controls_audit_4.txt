@@ -1,0 +1,2 @@
+B
+In B, the finance manager's corrections go back through the audit manager, and each approval is formally communicated with a decision notice, which matches how real audit functions keep the chain of command and an audit trail.

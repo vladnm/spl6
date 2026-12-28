@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it depicts a direct communication loop between the finance department and the employee for corrections, whereas Description A introduces an unnecessary and inefficient detour through the manager for every correction, which is not standard practice in expense reimbursement workflows.

@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, incorrect_recipient_mapping, correct),
+outcome(incomplete_data, mandatory_fields_populated, notify),
+outcome(unauthorized_submission, auditor_credentials_valid, escalate),
+outcome(version_conflict, finding_version_current, correct),
+outcome(delayed_receipt, submission_within_deadline, notify),
+outcome(system_rejected, erp_schema_validation_passed, retry)
+])

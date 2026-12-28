@@ -1,0 +1,64 @@
+Process: month end close
+
+1. The ledger system generates the journal entry, using the gl system.
+2. The ledger system sends the journal entry to the accountant, using the gl system.
+   - Control on this step (by the ledger system): balance check passed. If the journal entry is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): transaction atomicity maintained. If the journal entry is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): idempotency check passed. If the journal entry is duplicate posted instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ledger system): account code valid. If the journal entry is rejected by gl instead, the journal entry is corrected and the step is repeated.
+3. The accountant receives the journal entry from the ledger system, using the gl system.
+   - Control on this step (by the accountant): sender authorized. If the journal entry is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): debits equal credits. If the journal entry is received unbalanced instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the accountant): posting period open. If the journal entry is received wrong period instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the accountant): required fields present. If the journal entry is received incomplete instead, the problem is recorded and the people concerned are notified; the case stops here.
+   - Control on this step (by the accountant): within deadline. If the journal entry is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+4. The ledger system generates the reconciliation, using the gl system.
+5. The ledger system sends the reconciliation to the accountant, using the gl system.
+   - Control on this step (by the ledger system): recipient acceptance. If the reconciliation is rejected by treasurer instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the ledger system): timely delivery. If the reconciliation is delayed instead, the step is repeated.
+   - Control on this step (by the ledger system): data integrity. If the reconciliation is corrupted on send instead, the step is repeated.
+6. The accountant receives the reconciliation from the ledger system, using the gl system.
+   - Control on this step (by the accountant): sender authorization. If the reconciliation is received unauthorized instead, the case is closed.
+   - Control on this step (by the accountant): data completeness. If the reconciliation is received incomplete instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the accountant): amount consistency. If the reconciliation is received mismatched instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): period alignment. If the reconciliation is received wrong period instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the accountant): timeliness. If the reconciliation is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+7. The accountant generates the trial balance (based on the journal entry), using the gl system.
+   - Control on this step (by the accountant): all accounts included. If the trial balance is incomplete coverage instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): period open for posting. If the trial balance is locked period violation instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): period parameter valid. If the trial balance is wrong period selected instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): debits equal credits. If the trial balance is out of balance instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): ledger fully posted. If the trial balance is stale data used instead, the step is repeated.
+8. The accountant compares the trial balance (based on the reconciliation), using the gl system.
+   - Control on this step (by the accountant): insufficient permissions. If the trial balance is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): subset accounts matched. If the trial balance is partially tied out instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): debit credit mismatch. If the trial balance is out of balance instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): ledger not synced. If the trial balance is stale comparison instead, the step is repeated.
+   - Control on this step (by the accountant): ledger system connection failed. If the trial balance is tool unavailable instead, the step is repeated.
+9. The accountant generates the adjusting entry (based on the trial balance), using the gl system.
+   - Control on this step (by the accountant): trial balance out of balance. If the adjusting entry is unbalanced entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The accountant compares the trial balance (based on the adjusting entry), using the gl system.
+   - Control on this step (by the accountant): insufficient permissions. If the trial balance is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): subset accounts matched. If the trial balance is partially tied out instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): debit credit mismatch. If the trial balance is out of balance instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): ledger not synced. If the trial balance is stale comparison instead, the step is repeated.
+   - Control on this step (by the accountant): ledger system connection failed. If the trial balance is tool unavailable instead, the step is repeated.
+11. The accountant generates the financial statement (based on the trial balance), using the gl system.
+   - Control on this step (by the accountant): trial balance not balanced. If the financial statement is generated unbalanced instead, the case is closed.
+   - Control on this step (by the accountant): period mismatch. If the financial statement is generated wrong period instead, the financial statement is corrected and the step is repeated.
+12. The accountant sends the financial statement to the finance manager, using the gl system.
+   - Control on this step (by the accountant): permission validation failed. If the financial statement is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): attachment missing. If the financial statement is incomplete instead, the financial statement is corrected and the step is repeated.
+13. The finance manager receives the financial statement from the accountant, using the gl system.
+   - Control on this step (by the finance manager): all sections present. If the financial statement is received incomplete instead, the financial statement is corrected and the step is repeated.
+   - Control on this step (by the finance manager): figures reconciled. If the financial statement is received unreconciled instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): format compatible. If the financial statement is received wrong format instead, the financial statement is corrected and the step is repeated.
+   - Control on this step (by the finance manager): correct period matched. If the financial statement is received wrong period instead, the financial statement is corrected and the step is repeated.
+14. The finance manager reviews the financial statement, using the gl system.
+   - Control on this step (by the finance manager): suspicious entries detected. If the financial statement is flagged for fraud instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): non compliance with gaap. If the financial statement is rejected instead, the case is closed.
+15. The finance manager approves the financial statement, using the gl system.
+   - If declined instead: the finance manager generates the financial statement decline notice (based on the financial statement), using the gl system; then the finance manager sends the financial statement decline notice to the accountant, using the gl system; then the accountant receives the financial statement decline notice from the finance manager, using the gl system; the case ends here.
+16. The finance manager generates the financial statement outcome notice, using the gl system.
+17. The finance manager sends the financial statement outcome notice to the accountant, using the gl system.
+18. The accountant receives the financial statement outcome notice from the finance manager, using the gl system.

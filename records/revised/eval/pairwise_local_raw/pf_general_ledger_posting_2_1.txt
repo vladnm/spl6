@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly depicts the CFO sending the final outcome notice directly to the GL accountant (the person responsible for the work) rather than routing it through the Controller, and it simplifies the correction loop by having the CFO return the item directly to the GL accountant for modification rather than sending it back through the Controller first.

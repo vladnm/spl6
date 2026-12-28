@@ -1,0 +1,8 @@
+outcomes([
+outcome(wrong_recipient, recipient_correct, escalate),
+outcome(incomplete_report, completeness_verified, correct),
+outcome(wrong_version, version_correct, correct),
+outcome(unreadable_format, format_compatible, correct),
+outcome(late_submission, timeliness_met, notify),
+outcome(logging_failed, system_available, retry)
+]).

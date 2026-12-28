@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes essential steps such as managerial approval of timesheets before payroll processing, the involvement of a bank for actual fund transfer and authorization, and the recording of the transaction in the general ledger, all of which are standard components of a real-world payroll cycle.

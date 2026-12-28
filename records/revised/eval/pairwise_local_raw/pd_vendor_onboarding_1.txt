@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly assigns the vendor the use of the vendor portal for their actions (such as modifying applications and receiving notices), whereas Description B incorrectly has the vendor interacting with the internal ERP system, which is typically restricted to internal staff.

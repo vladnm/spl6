@@ -1,0 +1,3 @@
+B
+
+In a real organizational hierarchy, a CFO typically returns work to their direct report (the Controller) rather than bypassing them to contact the GL Accountant directly, and the Controller is responsible for managing the correction loop with the GL Accountant before resubmitting to the CFO.

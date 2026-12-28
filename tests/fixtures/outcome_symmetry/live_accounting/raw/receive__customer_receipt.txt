@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misidentified, correct_customer_match, correct),
+  outcome(duplicate_receipt, uniqueness_check, notify),
+  outcome(incomplete_data, required_fields_present, correct),
+  outcome(wrong_item, receipt_matches_order, escalate),
+  outcome(delayed_receipt, timely_submission, notify),
+  outcome(unauthorized_submission, customer_identity_verified, abort)
+])

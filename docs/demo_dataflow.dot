@@ -1,0 +1,42 @@
+digraph engine_execution {
+  rankdir=TB; fontname="Helvetica"; labelloc="t";
+  ranksep=0.35; nodesep=0.55;
+  label="SEMPL self-model: the engine recovers its OWN dataflow pipeline";
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, color="#888888"];
+  ee1 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee1\nreceive(input_actions)"];
+  ee2 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee2\ngenerate(knowledge_trace)"];
+  ee3 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee3\ndetect(gap_set)"];
+  ee4 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee4\ngenerate(edge_set)"];
+  ee5 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee5\ngenerate(causal_graph)"];
+  ee6 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee6\nprune(causal_graph)"];
+  ee7 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee7\nsort(ordered_actions)"];
+  ee8 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee8\ngenerate(bridge_actions)"];
+  ee9 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee9\ngenerate(repaired_actions)"];
+  ee10 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee10\nresolve(repaired_actions)"];
+  ee11 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee11\ngenerate(session_views)"];
+  ee12 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee12\nsend(session_views)"];
+  ee13 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="ee13\nreceive(session_views)"];
+  { rank=same; ee1; ee2; }
+  ee1 -> ee2;
+  { rank=same; ee3; ee4; }
+  ee4 -> ee3 [style=invis];
+  ee3 -> ee4 [constraint=false];
+  { rank=same; ee5; ee6; }
+  ee5 -> ee6;
+  { rank=same; ee7; ee8; }
+  ee8 -> ee7 [style=invis];
+  ee7 -> ee8 [constraint=false];
+  { rank=same; ee9; ee10; }
+  ee9 -> ee10;
+  { rank=same; ee11; ee12; }
+  ee12 -> ee11 [style=invis];
+  ee11 -> ee12 [constraint=false];
+  { rank=same; ee13; }
+  ee2 -> ee3;
+  ee4 -> ee5;
+  ee6 -> ee7;
+  ee8 -> ee9;
+  ee10 -> ee11;
+  ee12 -> ee13;
+}

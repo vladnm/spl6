@@ -1,0 +1,8 @@
+outcomes([
+  outcome(received_wrong_item, item_identity_match, correct),
+  outcome(received_duplicate, deduplication_check, notify),
+  outcome(received_unlogged, erp_system_sync, retry),
+  outcome(received_partial, quantity_completeness, correct),
+  outcome(received_unauthorized, chain_of_custody_valid, escalate),
+  outcome(received_mislabeled, metadata_accuracy, correct)
+])

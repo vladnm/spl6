@@ -1,0 +1,8 @@
+outcomes([
+outcome(wrong_report_received, document_identity_mismatch, correct),
+outcome(partially_received, complete_transmission, retry),
+outcome(duplicate_received, deduplication_check, notify),
+outcome(unauthorized_sender, sender_verified, escalate),
+outcome(received_late, deadline_met, notify),
+outcome(misfiled_in_system, correct_indexing, correct)
+])

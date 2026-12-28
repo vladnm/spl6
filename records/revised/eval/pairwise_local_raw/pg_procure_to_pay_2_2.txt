@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes explicit "decision notice" steps (e.g., steps 10-12, 17-19) that formally communicate the approval or rejection outcome to the requester, a standard requirement in real-world procurement workflows to close the loop with stakeholders, whereas Description A omits these notifications for the purchase requisition and purchase order stages.

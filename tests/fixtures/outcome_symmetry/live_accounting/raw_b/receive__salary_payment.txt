@@ -1,0 +1,1 @@
+outcomes([outcome(partial_received, sufficient_funds, correct), outcome(delayed, timely_processing, notify), outcome(misdirected, correct_account, escalate), outcome(incorrect_amount, correct_salary_calculation, correct), outcome(currency_mismatch, correct_currency, correct), outcome(withheld_for_tax, correct_tax_withholding, notify)])

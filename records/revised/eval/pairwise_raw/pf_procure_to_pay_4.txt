@@ -1,0 +1,2 @@
+B
+Description B keeps each role on its own system consistently (the procurement officer on the procurement system, the AP clerk on the AP system), and it sends a three-way match corrected at the treasurer's request back through the finance manager for re-approval, preserving the approval control that A bypasses.

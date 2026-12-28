@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_unbalanced, debits_equal_credits, abort),
+  outcome(sent_wrong_period, correct_period_selected, correct),
+  outcome(sent_incomplete, all_accounts_included, correct),
+  outcome(sent_wrong_recipient, recipient_correct, escalate),
+  outcome(sent_stale_data, data_refreshed, retry),
+  outcome(sent_unauthorized, approval_obtained, escalate)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(rejected_by_gl, account_code_valid, correct),
+  outcome(duplicate_posted, idempotency_check_passed, correct),
+  outcome(partially_posted, transaction_atomicity_maintained, escalate),
+  outcome(mismatched_totals, balance_check_passed, escalate),
+  outcome(queued_pending, gl_system_available, retry),
+  outcome(unacknowledged, acknowledgment_received, notify)
+])

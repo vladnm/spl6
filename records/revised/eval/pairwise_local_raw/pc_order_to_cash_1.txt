@@ -1,0 +1,3 @@
+A
+
+Description A describes a coherent and logical business process where the actors, documents, and systems involved in the exception handling (such as the credit manager returning a credit check to the AR clerk) are consistent with the main workflow, whereas Description B contains nonsensical steps involving unrelated roles (like treasurers and payroll managers) and systems (like HR and payroll) that have no place in an order-to-cash process.

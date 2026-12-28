@@ -1,0 +1,201 @@
+vocab	term	kind	label	domain	range	definition
+dpv	Access	class	Access			to access data
+dpv	Acquire	class	Acquire			to come into possession or control of the data
+dpv	Adapt	class	Adapt			to modify the data, often rewritten into a new form for a new use
+dpv	Aggregate	class	Aggregate			to aggregate data
+dpv	Align	class	Align			to adjust the data to be in relation to another data
+dpv	Alter	class	Alter			to change the data without changing it into something else
+dpv	Analyse	class	Analyse			to study or examine the data in detail
+dpv	Anonymise	class	Anonymise			to irreversibly alter personal data in such a way that an unique data subject can no longer be identified directly or indirectly or in combination with other data
+dpv	Assess	class	Assess			to assess data for some criteria
+dpv	Collect	class	Collect			to gather data from someone
+dpv	Combine	class	Combine			to join or merge data
+dpv	Consult	class	Consult			to consult or query data
+dpv	Copy	class	Copy			to produce an exact reproduction of the data
+dpv	CrossBorderTransfer	class	Cross-Border Transfer			to move data from one jurisdiction (border) to another
+dpv	Delete	class	Delete			to remove data in a logical fashion i.e. with the possibility of retrieval
+dpv	Derive	class	Derive			to create new derivative data from the original data
+dpv	Destruct	class	Destruct			to process data in a way it no longer exists or cannot be repaired
+dpv	Disclose	class	Disclose			to make data known
+dpv	DiscloseByTransmission	class	Disclose by Transmission			to disclose data by means of transmission
+dpv	Display	class	Display			to present or show data
+dpv	Disseminate	class	Disseminate			to spread data throughout
+dpv	Download	class	Download			to provide a copy or to receive a copy of data over a network or internet
+dpv	Erase	class	Erase			to remove data from existence i.e. without the possibility of retrieval
+dpv	Export	class	Export			to provide a copy of data from one system to another
+dpv	Filter	class	Filter			to filter or keep data for some criteria
+dpv	Format	class	Format			to arrange or structure data in a specific form
+dpv	Generate	class	Generate			to generate or create data
+dpv	Infer	class	Infer			to infer data from existing data
+dpv	MakeAvailable	class	Make Available			to transform or publish data to be used
+dpv	Match	class	Match			to combine, compare, or match data from different sources
+dpv	Modify	class	Modify			to modify or change data
+dpv	Monitor	class	Monitor			to monitor data for some criteria
+dpv	Move	class	Move			to move data from one location to another including deleting the original copy
+dpv	Observe	class	Observe			to obtain data through observation
+dpv	Obtain	class	Obtain			to solicit or gather data from someone
+dpv	Organise	class	Organise			to organize data for arranging or classifying
+dpv	Processing	class	Processing			Operations or 'processing' performed on data
+dpv	Profiling	class	Profiling			to create a profile that describes or represents a person
+dpv	Pseudonymise	class	Pseudonymise			to replace personal identifiable information by artificial identifiers
+dpv	Query	class	Query			to query or make enquiries over data
+dpv	Record	class	Record			to make a record (especially media)
+dpv	Reformat	class	Reformat			to rearrange or restructure data to change its form
+dpv	Remove	class	Remove			to destruct or erase data
+dpv	Restrict	class	Restrict			to apply a restriction on the processing of specific records
+dpv	Retrieve	class	Retrieve			to retrieve data, often in an automated manner
+dpv	Screen	class	Screen			to remove data for some criteria
+dpv	Share	class	Share			to give data (or a portion of it) to others
+dpv	Store	class	Store			to keep data for future use
+dpv	Structure	class	Structure			to arrange data according to a structure
+dpv	Tracking	class	Tracking			to use data to track a specific factor (e.g. a human or their activities) across multiple distinct contexts
+dpv	TrackingByFirstParty	class	Tracking by First Party			to perform tracking where the performing entity is a first party within the context
+dpv	TrackingByThirdParty	class	Tracking by Third Party			to perform tracking where the performing entity is a third party within the context
+dpv	Transfer	class	Transfer			to move data from one place to another
+dpv	Transform	class	Transform			to change the form or nature of data
+dpv	Transmit	class	Transmit			to send out data
+dpv	Use	class	Use			to use data
+dpv	hasActiveEntity	property	has active entity		Entity	indicates the entity is actively involved in specified context
+dpv	hasActivityStatus	property	has activity status		ActivityStatus	Indicates the status of activity of specified concept
+dpv	hasAddress	property	has address	Entity		Specifies address of a legal entity such as street address or pin code
+dpv	hasAlgorithmicLogic	property	has algorithmic logic		AlgorithmicLogic	Indicates the logic used in processing such as for automated decision making
+dpv	hasApplicability	property	has applicability		Applicability	Indicates situations where the context is not applicable, information is not available, or this is unknown. An appropriate instance of dpv:Applicability should be used with this relation to express the situation
+dpv	hasApplicableLaw	property	has applicable law		Law	Indicates applicability of a Law
+dpv	hasAssessment	property	has assessment		Assessment	Indicates a relevant assessment associated with the specific context
+dpv	hasAuditStatus	property	has audit status		AuditStatus	Indicates the status of audit associated with specified concept
+dpv	hasAuthority	property	has authority		Authority	Indicates applicability of authority for a jurisdiction
+dpv	hasAutomationLevel	property	has automation level		AutomationLevel	Indicates the level of automation involved in implementation of the specified context
+dpv	hasComplianceStatus	property	has compliance status		ComplianceStatus	Indicates the status of compliance of specified concept
+dpv	hasConformanceStatus	property	has conformance status		ConformanceStatus	Indicates the status of being conformant or non-conformant
+dpv	hasConsentControl	property	has consent control		ConsentControl	Specific a control associated with consent
+dpv	hasConsentStatus	property	has consent status		ConsentStatus	Specifies the state or status of consent
+dpv	hasConsequence	property	has consequence		Consequence	Indicates consequence(s) possible or arising from specified concept
+dpv	hasConsequenceOn	property	has consequence on	Consequence		Indicates the thing (e.g. plan, process, or entity) affected by a consequence
+dpv	hasContact	property	has contact	Entity		Specifies contact details of a legal entity such as phone or email
+dpv	hasContext	property	has context		Context	Indicates a purpose is restricted to the specified context(s)
+dpv	hasContractControl	property	has contract control	Contract	ContractControl	Indicates the contract to be used with a contract
+dpv	hasContractStatus	property	has contract status	Contract	ContractStatus	Indicates the status of the contract
+dpv	hasContractualClause	property	has contractual clause	Contract,ContractualClause	ContractualClause	Indicates the association or involvement of specified contractual clause
+dpv	hasContractualFulfilmentStatus	property	has contractual fulfilment status	Contract,ContractualClause	ContractStatus	Indicates the fulfilment status of a contract or a contractual clause
+dpv	hasCountry	property	has country		Country	Indicates applicability of specified country
+dpv	hasData	property	has data		Data	Indicates associated with Data (may or may not be personal)
+dpv	hasDataController	property	has data controller		DataController	Indicates association with Data Controller
+dpv	hasDataExporter	property	has data exporter		DataExporter	Indicates inclusion or applicability of a LegalEntity in the role of Data Exporter
+dpv	hasDataImporter	property	has data importer		DataImporter	Indicates inclusion or applicability of a LegalEntity in the role of Data Importer
+dpv	hasDataProcessor	property	has data processor		DataProcessor	Indicates inclusion or applicability of a Data Processor
+dpv	hasDataProtectionOfficer	property	has data protection officer		DataProtectionOfficer	Specifies an associated data protection officer
+dpv	hasDataSource	property	has data source		DataSource	Indicates the source or origin of data being processed
+dpv	hasDataSubject	property	has data subject		DataSubject	Indicates association with Data Subject
+dpv	hasDataSubjectScale	property	has data subject scale		DataSubjectScale	Indicates the scale of data subjects
+dpv	hasDataVolume	property	has data volume		DataVolume	Indicates the volume of data
+dpv	hasDeterrence	property	has deterrence	Context	Deterrence	Specifies applicability or inclusion of a deterrence rule within specified context
+dpv	hasDuration	property	has duration		Duration	Indicates information about duration
+dpv	hasEntity	property	has entity		Entity	Indicates inclusion or applicability of an entity to some concept
+dpv	hasEntityControl	property	has entity control		EntityInvolvement	Indicates a control or measure provided for an entity to perform the specified action
+dpv	hasEntityInvolvement	property	has entity involvement		EntityInvolvement	Indicates involvement of an entity in specified context
+dpv	hasExpectation	property	has expectation		ExpectationStatus	Indicates whether the specified context was expected or unexpected
+dpv	hasFee	property	has fee		FeeRequirement	Indicates whether a fee is required for the specified context
+dpv	hasFrequency	property	has frequency		Frequency	Indicates the frequency with which something takes place
+dpv	hasFulfilmentStatus	property	has fulfilment status	Context	Rule	Specifies the fulfillment status associated with a rule
+dpv	hasGeographicCoverage	property	has geographic coverage		GeographicCoverage	Indicates the geographic coverage (of specified context)
+dpv	hasHumanInvolvement	property	has human involvement		HumanInvolvement	Indicates Involvement of humans in processing such as within automated decision making process
+dpv	hasHumanSubject	property	has human subject		HumanSubject	Indicates association with Human Subject
+dpv	hasIdentifier	property	has identifier			Indicates an identifier associated for identification or reference
+dpv	hasImpact	property	has impact		Impact	Indicates impact(s) possible or arising as consequences from specified concept
+dpv	hasImpactAssessment	property	has impact assessment		ImpactAssessment	Indicates an impact assessment associated with the specific context
+dpv	hasImpactOn	property	has impact on	Impact		Indicates the thing (e.g. plan, process, or entity) affected by an impact
+dpv	hasImportance	property	has importance		Importance	Indicates the importance for specified context or criteria
+dpv	hasIndicationMethod	property	has indication method			Specifies the method by which an entity has indicated the specific context
+dpv	hasInformedStatus	property	has informed status		EntityInformedStatus	Indicates whether an entity was informed or uninformed
+dpv	hasIntention	property	has intention		IntentionStatus	Indicates whether the specified context was intended or unintended
+dpv	hasInverseJurisdiction	property	has inverse jurisdiction	Jurisdiction	InverseJurisdiction	Indicates the inverse jurisdiction for a given jurisdiction
+dpv	hasInvolvement	property	has involvement		InvolvementStatus	Indicates the involvement status for the specified context
+dpv	hasJointDataControllers	property	has joint data controllers		JointDataControllers	Indicates inclusion or applicability of a Joint Data Controller
+dpv	hasJurisdiction	property	has jurisdiction		Location	Indicates applicability of specified jurisdiction
+dpv	hasJustification	property	has justification	RightExerciseActivity	Justification	Indicates a justification for specified concept or context
+dpv	hasLawfulness	property	has lawfulness		Lawfulness	Indicates the status of being lawful or legally compliant
+dpv	hasLegalBasis	property	has legal basis		LegalBasis	Indicates use or applicability of a Legal Basis
+dpv	hasLegalMeasure	property	has legal measure		LegalMeasure	Indicates use or applicability of Legal measure
+dpv	hasLikelihood	property	has likelihood		Likelihood	Indicates the likelihood associated with a concept
+dpv	hasLocation	property	has location		Location	Indicates information about location
+dpv	hasName	property	has name	Entity		Specifies name of a legal entity
+dpv	hasNecessity	property	has necessity		Necessity	Indicates the necessity for specified context or criteria
+dpv	hasNonInvolvedEntity	property	has non-involved entity		Entity	indicates the entity is not involved in specified context
+dpv	hasNonPersonalDataProcess	property	has non-personal data process		NonPersonalDataProcess	Indicates association with a Non-Personal Data Process
+dpv	hasNotice	property	has notice		Notice	Indicates the use or applicability of a Notice for the specified context
+dpv	hasNoticeIcon	property	has notice icon		NoticeIcon	Indicates the concept can be represented graphically using the specified icon
+dpv	hasNoticeLayer	property	has notice layer	Notice,NoticeLayer	NoticeLayer	Indicates the use of a notice layer within a notice or to associate a layer with another layer
+dpv	hasNoticeStatus	property	has notice status	Notice	NoticeStatus	Indicates the status of the associated notice
+dpv	hasNotificationStatus	property	has notification status		NotificationStatus	Indicates the status associated with a notice
+dpv	hasObligation	property	has obligation	Context	Obligation	Specifies applicability or inclusion of an obligation rule within specified context
+dpv	hasOrganisationalMeasure	property	has organisational measure		OrganisationalMeasure	Indicates use or applicability of Organisational measure
+dpv	hasOrganisationalUnit	property	has organisational unit	Entity	OrganisationalUnit	Indicates the specified entity is a unit of the organisation
+dpv	hasOutcome	property	has outcome			Indicates an outcome of specified concept or context
+dpv	hasParty	property	has party	Contract	LegalEntity	Indicates a legal entity involved as a party in a contract
+dpv	hasPassiveEntity	property	has passive entity		Entity	indicates the entity is passively involved in specified context
+dpv	hasPermission	property	has permission	Context	Permission	Specifies applicability or inclusion of a permission rule within specified context
+dpv	hasPersonalData	property	has personal data		PersonalData	Indicates association with Personal Data
+dpv	hasPersonalDataHandling	property	has personal data handling		PersonalDataHandling	Indicates association with Personal Data Handling
+dpv	hasPersonalDataProcess	property	has personal data process		PersonalDataProcess	Indicates association with a Personal Data Process
+dpv	hasPhysicalMeasure	property	has physical measure		PhysicalMeasure	Indicates use or applicability of Physical measure
+dpv	hasPolicy	property	has policy		Policy	Indicates policy applicable or used
+dpv	hasProcess	property	has process		Process	Indicates association with a Process
+dpv	hasProcessing	property	has processing		Processing	Indicates association with Processing
+dpv	hasProcessingCondition	property	has processing condition		ProcessingCondition	Indicates information about processing condition
+dpv	hasProcessingScale	property	has processing scale		ProcessingScale	Indicates the scale of processing operations
+dpv	hasProhibition	property	has prohibition	Context	Prohibition	Specifies applicability or inclusion of a prohibition rule within specified context
+dpv	hasPurpose	property	has purpose		Purpose	Indicates association with Purpose
+dpv	hasRecipient	property	has recipient	RightExerciseActivity	Recipient	Indicates Recipient of Data
+dpv	hasRecipientDataController	property	has recipient data controller		DataController	Indicates inclusion or applicability of a Data Controller as a Recipient of personal data
+dpv	hasRecipientThirdParty	property	has recipient third party		ThirdParty	Indicates inclusion or applicability of a Third Party as a Recipient of personal data
+dpv	hasRecommendation	property	has recommendation	Context	Recommendation	Specifies applicability or inclusion of a recommendation rule within specified context
+dpv	hasRecordOfActivity	property	has record of activity		RecordsOfActivities	Indicates a relevant record of activity
+dpv	hasRelationWithDataSubject	property	has relation with data subject	Entity		Indicates the relation between specified Entity and Data Subject
+dpv	hasRepresentative	property	has representative	Entity	Representative	Specifies representative of the legal entity
+dpv	hasRequestStatus	property	has request status		RequestStatus	Indicates the status associated with a request
+dpv	hasResidualRisk	property	has residual risk	Risk	ResidualRisk	Indicates the associated risk is the remaining or residual risk from applying mitigation measures or treatments to this risk
+dpv	hasResponsibleEntity	property	has responsible entity		Entity	Specifies the indicated entity is responsible within some context
+dpv	hasReuseCompatibility	property	has reuse compatibility		ReuseCompatibility	Indicates the reuse compatibility for the specified context
+dpv	hasRight	property	has right		Right	Indicates use or applicability of Right
+dpv	hasRisk	property	has risk		Risk	Indicates applicability of Risk for this concept
+dpv	hasRiskAssessment	property	has risk assessment		RiskAssessment	Indicates an associated risk assessment
+dpv	hasRiskLevel	property	has risk level	Risk	RiskLevel	Indicates the associated risk level associated with a risk
+dpv	hasRule	property	has rule	Context	Rule	Specifies applicability or inclusion of a rule within specified context
+dpv	hasScale	property	has scale		Scale	Indicates the scale of specified concept
+dpv	hasScope	property	has scope		Scope	Indicates the scope of specified concept or context
+dpv	hasSector	property	has sector		Sector	Indicates the purpose is associated with activities in the indicated (Economic) Sector(s)
+dpv	hasSensitivityLevel	property	has sensitivity level		SensitivityLevel	Indicates the associated level of sensitivity
+dpv	hasService	property	has service		Service	Indicates associated with the specified service
+dpv	hasServiceConsumer	property	has service consumer	Service	ServiceConsumer	Indicates the entity that consumes or receives the associated service
+dpv	hasServiceProvider	property	has service provider	Service	ServiceProvider	Indicates the entity that provides the associated service
+dpv	hasSeverity	property	has severity		Severity	Indicates the severity associated with a concept
+dpv	hasStatus	property	has status	RightExerciseActivity	Status	Indicates the status of specified concept
+dpv	hasStorageCondition	property	has storage condition		StorageCondition	Indicates information about storage condition
+dpv	hasSubsidiary	property	has subsidiary	Organisation	Organisation	Indicates this entity has the specified entity as its subsidiary
+dpv	hasTechnicalMeasure	property	has technical measure		TechnicalMeasure	Indicates use or applicability of Technical measure
+dpv	hasTechnicalOrganisationalMeasure	property	has technical and organisational measure		TechnicalOrganisationalMeasure	Indicates use or applicability of Technical or Organisational measure
+dpv	hasThirdCountry	property	has third country		ThirdCountry	Indicates applicability or relevance of a 'third country'
+dpv	hasThirdParty	property	has third party		ThirdParty	Indicates association with Third Party
+dpv	hasUncategorisedData	property	has uncategorised data		UncategorisedData	Indicates association with the specified uncategorised data
+dpv	hasUnstructuredData	property	has unstructured data		UnstructuredData	Indicates association with the specified unstructured data
+dpv	isAfter	property	is after	RightExerciseActivity	RightExerciseActivity	Indicates the specified concepts is 'after' this concept in some context
+dpv	isApplicableFor	property	is applicable for		Scope	Indicates the concept or information is applicable for specified context
+dpv	isAuthorityFor	property	is authority for	Authority		Indicates area, scope, or applicability of an Authority
+dpv	isBefore	property	is before	RightExerciseActivity	RightExerciseActivity	Indicates the specified concepts is 'before' this concept in some context
+dpv	isDeterminedByEntity	property	is determined by entity		Entity	Indicates the context is determined by the specified entity
+dpv	isDuring	property	is during			Indicates the specified concepts occur 'during' this concept in some context
+dpv	isExercisedAt	property	is exercised at	ActiveRight	RightExerciseNotice	Indicates context or information about exercising a right
+dpv	isImplementedByEntity	property	is implemented by entity	RightExerciseActivity	Entity	Indicates implementation details such as entities or agents
+dpv	isImplementedUsingTechnology	property	is implemented using technology		Technology	Indicates implementation details such as technologies or processes
+dpv	isIndicatedAtTime	property	is indicated at time			Specifies the temporal information for when the entity has indicated the specific context
+dpv	isIndicatedBy	property	is indicated by		Entity	Specifies entity who indicates the specific context
+dpv	isMitigatedByMeasure	property	is mitigated by measure	Risk	RiskMitigationMeasure	Indicate a risk is mitigated by specified measure
+dpv	isNotApplicableFor	property	is not applicable for		Scope	Indicates the concept or information is not applicable for specified context
+dpv	isOrganisationalUnitOf	property	is organisational unit of	OrganisationalUnit	Entity	Indicates this entity is an organisational unit of the specified entity
+dpv	isOutsideOfLocation	property	is outside of location		Location	Indicates the interpretation where the location being referenced is outside of the indicated concept
+dpv	isPolicyFor	property	is policy for	Policy		Indicates the context or application of policy
+dpv	isRepresentativeFor	property	is representative for	Representative	Entity	Indicates the entity is a representative for specified entity
+dpv	isResidualRiskOf	property	is residual risk of	ResidualRisk	Risk	Indicates this risk is the remaining or residual risk from applying mitigation measures or treatments to specified risk
+dpv	isSubsidiaryOf	property	is subsidiary of	Organisation	Organisation	Indicates this entity is the subsidiary of the specified entity
+dpv	mitigatesRisk	property	mitigates risk	RiskMitigationMeasure	Risk	Indicates risks mitigated by this concept
+dpv	supportsComplianceWith	property	supports Compliance With	TechnicalOrganisationalMeasure		Indicate the measure is required for meeting specified requirement or satisfying specified condition/constraint

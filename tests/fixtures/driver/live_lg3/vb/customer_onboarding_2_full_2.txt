@@ -1,0 +1,1 @@
+chain([action(co18, generate, ar_clerk, ar_system, customer_verification, customer_application, 'customer_verification:generated')])

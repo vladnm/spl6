@@ -1,0 +1,1 @@
+outcomes([outcome(misrouted,wrong_recipient_selected,notify),outcome(incomplete,required_fields_missing,correct),outcome(delayed,portal_processing_backlog,retry),outcome(unauthorized,employee_permission_revoked,escalate),outcome(data_mismatched,source_data_inconsistent,correct),outcome(orphaned,finance_clerk_account_inactive,escalate)])

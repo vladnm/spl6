@@ -1,0 +1,64 @@
+Process: expense reimbursement
+
+1. The employee generates the expense report, using the portal.
+2. The employee generates the expense receipt (based on the expense report), using the portal.
+   - Control on this step (by the employee): balance check passed. If the expense receipt is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The employee sends the expense report to the finance clerk, using the portal.
+4. The finance clerk receives the expense report from the employee, using the erp system.
+   - Control on this step (by the finance clerk): sender authorized. If the expense report is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance clerk): idempotency check passed. If the expense report is duplicate posted instead, the expense report is corrected and the step is repeated.
+5. The employee sends the expense receipt to the finance clerk, using the portal.
+6. The finance clerk receives the expense receipt from the employee, using the erp system.
+   - Control on this step (by the finance clerk): incomplete application data. If the expense receipt is partial generated instead, the expense receipt is corrected and the step is repeated.
+7. The finance clerk compares the expense report (based on the expense receipt), using the erp system.
+   - Control on this step (by the finance clerk): all items valid. If the expense report is partially sent instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance clerk): idempotency check passed. If the expense report is duplicate posted instead, the expense report is corrected and the step is repeated.
+8. The finance clerk reviews the expense report (based on the expense receipt), using the erp system.
+   - Control on this step (by the finance clerk): posting period open. If the expense report is received wrong period instead, the expense report is corrected and the step is repeated.
+9. The finance clerk compares the expense receipt (based on the expense report), using the erp system.
+10. The finance clerk sends the expense report to the cost center manager, using the erp system.
+11. The cost center manager receives the expense report from the finance clerk, using the erp system.
+   - Control on this step (by the cost center manager): balance check passed. If the expense report is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the cost center manager): sender authorized. If the expense report is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+12. The cost center manager approves the expense report, using the erp system.
+   - Control on this step (by the cost center manager): accounting period closed. If the expense report is wrong period posted instead, the expense report is corrected and the step is repeated.
+   - If declined instead: the cost center manager generates the expense report decline notice (based on the expense report), using the erp system; then the cost center manager sends the expense report decline notice to the employee, using the erp system; then the employee receives the expense report decline notice from the cost center manager, using the erp system; the case ends here.
+13. The cost center manager sends the expense report to the finance manager, using the erp system.
+14. The finance manager receives the expense report from the cost center manager, using the erp system.
+   - Control on this step (by the finance manager): figures reconciled. If the expense report is received unreconciled instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): data integrity. If the expense report is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+15. The finance manager approves the expense report, using the erp system.
+   - If declined instead: the finance manager generates the expense report decline notice (based on the expense report), using the erp system; then the finance manager sends the expense report decline notice to the employee, using the erp system; then the employee receives the expense report decline notice from the finance manager, using the erp system; the case ends here.
+16. The finance manager sends the expense report to the ap clerk, using the erp system.
+17. The ap clerk receives the expense report from the finance manager, using the ap system.
+   - Control on this step (by the ap clerk): idempotency check passed. If the expense report is duplicate posted instead, the expense report is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): period alignment. If the expense report is received wrong period instead, the expense report is corrected and the step is repeated.
+18. The ap clerk generates the expense payment (based on the expense report), using the banking system.
+19. The ap clerk sends the expense payment to the employee, using the banking system.
+   - Control on this step (by the ap clerk): fuzzy name match ambiguous. If the expense payment is partial match unresolved instead, the case is escalated to a decision-maker and waits until it is resolved.
+20. The employee receives the expense payment from the ap clerk, using the banking system.
+   - Control on this step (by the employee): permission validation failed. If the expense payment is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): balance check passed. If the expense payment is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): already sent. If the expense payment is duplicate submission instead, the case is closed.
+21. The ap clerk generates the journal entry (based on the expense payment), using the ledger system.
+   - Control on this step (by the ap clerk): recipient authorization verified. If the journal entry is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): non compliance with gaap. If the journal entry is rejected instead, the case is closed.
+   - Control on this step (by the ap clerk): amount correct. If the journal entry is underpaid instead, the case is escalated to a decision-maker and waits until it is resolved.
+22. The ap clerk sends the journal entry to the controller, using the ledger system.
+   - Control on this step (by the ap clerk): sender permission. If the journal entry is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): format compliance. If the journal entry is invalid format instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): currency configuration correct. If the journal entry is currency mismatch instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): employee identity verified. If the journal entry is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+23. The controller receives the journal entry from the ap clerk, using the ledger system.
+   - Control on this step (by the controller): sender permission. If the journal entry is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): vendor account valid. If the journal entry is misdirected instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): approval workflow bypassed. If the journal entry is created unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+24. The controller reviews the journal entry, using the ledger system.
+25. The controller sends the journal entry to the ledger system, using the ledger system.
+   - Control on this step (by the controller): wrong recipient selected. If the journal entry is misrouted instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the controller): sender verified. If the journal entry is unauthorized sender instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): source documents outdated. If the journal entry is stale data sent instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the controller): within authorization limit. If the journal entry is approval limit exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+26. The finance manager generates the expense payment outcome notice, using the erp system.
+27. The finance manager sends the expense payment outcome notice to the ap clerk, using the erp system.
+28. The ap clerk receives the expense payment outcome notice from the finance manager, using the erp system.

@@ -1,0 +1,1 @@
+outcomes([outcome(received_wrong_period,correct_period_matched,correct),outcome(received_incomplete,all_sections_present,correct),outcome(received_duplicate,uniqueness_checked,notify),outcome(received_unreconciled,figures_reconciled,escalate),outcome(received_wrong_format,format_compatible,correct),outcome(received_late,submitted_on_time,notify)])

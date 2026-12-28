@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_unverified_bank_details, bank_verification_skipped, correct),
+outcome(approval_blocked_segregation_violation, approver_is_record_creator, escalate),
+outcome(approval_timeout, erp_system_unresponsive, retry),
+outcome(approved_not_synced, downstream_integration_failure, escalate),
+outcome(approved_high_risk_vendor, sanctions_screening_not_performed, escalate),
+outcome(approval_conflict, concurrent_record_modification, retry)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_in_error, dual_control_bypass, escalate),
+outcome(stale_data_cleared, customer_data_outdated, correct),
+outcome(mismatched_identity, identity_document_mismatch, escalate),
+outcome(system_desync, ar_system_sync_failure, retry),
+outcome(sanctions_hit_missed, sanctions_screening_incomplete, escalate),
+outcome(audit_log_failure, logging_service_unavailable, notify)
+])

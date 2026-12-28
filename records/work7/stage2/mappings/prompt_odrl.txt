@@ -1,0 +1,122 @@
+You are an experienced ontology engineer. A process engine describes each step of a
+business process by a verb and by the roles the step's participants play. You are asked to
+map them onto the published vocabulary W3C ODRL 2.2, using ONLY the terms listed below
+(no extensions, no other vocabularies).
+
+(1) For each verb, name the ONE class of the vocabulary that a step with this verb would be
+an instance of, or NONE if no class fits.
+(2) For each role, name the properties of the vocabulary that would state the role's filler
+on such a step (one or more, comma-separated), or NONE if no property states it.
+
+VERBS
+generate: creation: the actor makes a new object (the step's result)
+send: movement, outbound: the actor hands an object over to another party
+receive: movement, inbound: the actor takes in an object another party handed over
+compare: information processing: the actor inspects an object against a reference object
+review: information processing: the actor forms a judgement of work another party handed in
+approve: decision gate: the actor decides to approve an object another party prepared
+authorize: decision gate: the actor grants authority for an object
+activate: process control: the actor puts an object into operation
+
+ROLES
+agent: who performs the step
+object: the thing the step acts on
+result: the thing a creation step makes
+instrument: the tool the step is performed with, when it is not the actor
+recipient: the party an object is handed over to; the party whose work a decision or a review is about
+sender: the party an object was handed over from
+input: the existing object a creation is made from
+reference: the object another object is compared against
+authorization: for a thing made from an input that another actor approved earlier: the link from the made thing to that approving decision or to its maker
+
+Answer with exactly one line per verb and per role, using the term names exactly as listed,
+and nothing else:
+CLASS<TAB><verb><TAB><ClassName or NONE>
+ROLE<TAB><role><TAB><property names, comma-separated, or NONE>
+Then a line containing only END.
+
+VOCABULARY TERMS (kind, name, domain, range, definition)
+class	Action			An operation on an Asset.
+class	Agreement			A Policy that grants the assignee a Rule over an Asset from an assigner.
+class	Assertion			A Policy that asserts a Rule over an Asset from parties.
+class	Asset			A resource or a collection of resources that are the subject of a Rule.
+class	AssetCollection			An Asset that is collection of individual resources
+class	AssetScope			Scopes for Asset Scope expressions.
+class	ConflictTerm			Used to establish strategies to resolve conflicts that arise from the merging of Policies or conflicts between Permissions and Prohibitions in the same Policy.
+class	Constraint			A boolean expression that refines the semantics of an Action and Party/Asset Collection or declare the conditions applicable to a Rule.
+class	Duty			The obligation to perform an Action
+class	LeftOperand			Left operand for a constraint expression.
+class	LogicalConstraint			A logical expression that refines the semantics of an Action and Party/Asset Collection or declare the conditions applicable to a Rule.
+class	Offer			A Policy that proposes a Rule over an Asset from an assigner.
+class	Operator			Operator for constraint expression.
+class	Party			An entity or a collection of entities that undertake Roles in a Rule.
+class	PartyCollection			A Party that is a group of individual entities
+class	PartyScope			Scopes for Party Scope expressions.
+class	Permission			The ability to perform an Action over an Asset.
+class	Policy			A non-empty group of Permissions and/or Prohibitions.
+class	Privacy			A Policy that expresses a Rule over an Asset containing personal information.
+class	Prohibition			The inability to perform an Action over an Asset.
+class	Request			A Policy that proposes a Rule over an Asset from an assignee.
+class	RightOperand			Right operand for constraint expression.
+class	Rule			An abstract concept that represents the common characteristics of Permissions, Prohibitions, and Duties.
+class	Set			A Policy that expresses a Rule over an Asset.
+class	Ticket			A Policy that grants the holder a Rule over an Asset from an assigner.
+class	UndefinedTerm			Is used to indicate how to support Actions that are not part of any vocabulary or profile in the policy expression system.
+property	action		Action	The operation relating to the Asset for which the Rule is being subjected.
+property	and			The relation is satisfied when all of the Constraints are satisfied.
+property	andSequence			The relation is satisfied when each of the Constraints are satisfied in the order specified.
+property	assignee		Party	The Party is the recipient of the Rule.
+property	assigneeOf	Party	Policy	Identifies an ODRL Policy for which the identified Party undertakes the assignee functional role.
+property	assigner		Party	The Party is the issuer of the Rule.
+property	assignerOf	Party	Policy	Identifies an ODRL Policy for which the identified Party undertakes the assigner functional role.
+property	attributedParty			The Party to be attributed.
+property	attributingParty			The Party who undertakes the attribution.
+property	compensatedParty			The Party is the recipient of the compensation.
+property	compensatingParty			The Party that is the provider of the compensation.
+property	conflict	Policy	ConflictTerm	The conflict-resolution strategy for a Policy.
+property	consentedParty			The Party who obtains the consent.
+property	consentingParty			The Party to obtain consent from.
+property	consequence	Duty	Duty	Relates a Duty to another Duty, the latter being a consequence of not fulfilling the former.
+property	constraint			Constraint applied to a Rule
+property	contractedParty			The Party who is being contracted.
+property	contractingParty			The Party who is offering the contract.
+property	dataType	Constraint	Datatype	The datatype of the value of the rightOperand or rightOperandReference of a Constraint.
+property	duty	Permission	Duty	Relates an individual Duty to a Permission.
+property	failure	Rule	Rule	Failure is an abstract property that defines the violation (or unmet) relationship between Rules.
+property	function		Party	Function is an abstract property whose sub-properties define the functional roles which may be fulfilled by a party in relation to a Rule.
+property	hasPolicy	Asset	Policy	Identifies an ODRL Policy for which the identified Asset is the target Asset to all the Rules.
+property	implies	Action	Action	An Action asserts that another Action is not prohibited to enable its operational semantics.
+property	includedIn	Action	Action	An Action transitively asserts that another Action that encompasses its operational semantics.
+property	informedParty			The Party to be informed of all uses.
+property	informingParty			The Party who provides the inform use data.
+property	inheritAllowed			Indicates if the Policy entity can be inherited.
+property	inheritFrom	Policy	Policy	Relates a (child) policy to another (parent) policy from which terms are inherited.
+property	inheritRelation			Indentifies the type of inheritance.
+property	leftOperand	Constraint	LeftOperand	The left operand in a constraint expression.
+property	obligation	Policy	Duty	Relates an individual Duty to a Policy.
+property	operand	LogicalConstraint		Operand is an abstract property for a logical relationship.
+property	operator	Constraint	Operator	The operator function applied to operands of a Constraint
+property	or			The relation is satisfied when at least one of the Constraints is satisfied.
+property	output	Rule	Asset	The output property specifies the Asset which is created from the output of the Action.
+property	partOf			Identifies an Asset/PartyCollection that the Asset/Party is a member of.
+property	payeeParty			The Party is the recipient of the payment.
+property	permission	Policy	Permission	Relates an individual Permission to a Policy.
+property	profile	Policy		The identifier(s) of an ODRL Profile that the Policy conforms to.
+property	prohibition	Policy	Prohibition	Relates an individual Prohibition to a Policy.
+property	proximity			An value indicating the closeness or nearness.
+property	refinement			Constraint used to refine the semantics of an Action, or Party/Asset Collection
+property	relation		Asset	Relation is an abstract property which creates an explicit link between an Action and an Asset.
+property	remedy	Prohibition	Duty	Relates an individual remedy Duty to a Prohibition.
+property	rightOperand	Constraint		The value of the right operand in a constraint expression.
+property	rightOperandReference	Constraint		A reference to a web resource providing the value for the right operand of a Constraint.
+property	scope			The identifier of a scope that provides context to the extent of the entity.
+property	source			Reference to a Asset/PartyCollection
+property	status	Constraint		the value generated from the leftOperand action or a value related to the leftOperand set as the reference for the comparison.
+property	target		Asset	The target property indicates the Asset that is the primary subject to which the Rule action directly applies.
+property	timedCount		Literal	The number of seconds after which timed metering use of the asset begins.
+property	trackedParty			The Party whose usage is being tracked.
+property	trackingParty			The Party who is tracking usage.
+property	uid			An unambiguous identifier
+property	undefined		UndefinedTerm	Relates the strategy used for handling undefined actions to a Policy.
+property	unit	Constraint		The unit of measurement of the value of the rightOperand or rightOperandReference of a Constraint.
+property	xone			The relation is satisfied when only one, and not more, of the Constaints is satisfied

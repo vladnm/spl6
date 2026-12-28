@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_posting, entry_already_posted, abort),
+outcome(mismatched_amount, amounts_reconciled, correct),
+outcome(period_closed, accounting_period_open, escalate),
+outcome(account_not_found, ledger_account_exists, notify),
+outcome(system_timeout, gl_system_available, retry),
+outcome(unauthorized_access, actor_has_permission, escalate)
+])

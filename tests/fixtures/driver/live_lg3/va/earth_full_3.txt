@@ -1,0 +1,1 @@
+chain([action(create_earth_m3_0, generate, earth_reasoner, earth_reasoner, earth_source_case, earth_reasoner, 'source_case:recalled'), action(earth_m3, compare, earth_reasoner, earth_reasoner, earth_source_case, earth_target_case, 'cases:aligned')])

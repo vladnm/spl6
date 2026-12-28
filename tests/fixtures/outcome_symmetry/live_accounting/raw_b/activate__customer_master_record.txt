@@ -1,0 +1,8 @@
+outcomes([
+  outcome(activated_with_warning, credit_limit_exceeds_policy_threshold, escalate),
+  outcome(partially_activated, missing_mandatory_fields, correct),
+  outcome(activated_wrong_limit, credit_limit_misapplied, correct),
+  outcome(duplicate_activation, record_already_active_elsewhere, notify),
+  outcome(activation_delayed, approval_workflow_pending, retry),
+  outcome(activation_rejected, credit_check_failed, abort)
+]).

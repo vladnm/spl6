@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_match, quantity_tolerance_exceeded, escalate),
+  outcome(unmatched, purchase_order_missing, correct),
+  outcome(unmatched, receipt_not_recorded, retry),
+  outcome(price_variance, unit_price_mismatch, escalate),
+  outcome(held_for_approval, approval_threshold_exceeded, notify),
+  outcome(currency_mismatch, currency_code_mismatch, correct)
+])

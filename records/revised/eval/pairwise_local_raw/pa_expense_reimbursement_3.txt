@@ -1,0 +1,3 @@
+A
+
+Description A accurately reflects real-world organizational controls by including essential steps such as manager approval, finance department authorization, and the involvement of a bank system for actual fund transfer, whereas Description B depicts an unrealistic scenario where the system automatically generates and pays out funds without any human verification or external banking involvement.

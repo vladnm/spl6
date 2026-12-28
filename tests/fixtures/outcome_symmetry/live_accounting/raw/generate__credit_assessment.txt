@@ -1,0 +1,8 @@
+outcomes([
+  outcome(generated_stale, customer_application_current, retry),
+  outcome(generated_duplicate, no_existing_assessment, correct),
+  outcome(generated_incomplete, required_fields_present, correct),
+  outcome(generated_unauthorized, clerk_has_permission, escalate),
+  outcome(generated_inconsistent, bureau_data_available, retry),
+  outcome(generated_wrong_customer, correct_application_linked, abort)
+]).

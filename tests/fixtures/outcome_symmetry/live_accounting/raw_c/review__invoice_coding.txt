@@ -1,0 +1,8 @@
+outcomes([
+  outcome(miscoded, gl_account_valid, correct),
+  outcome(mismatched, po_invoice_match, escalate),
+  outcome(over_tolerance, price_quantity_variance, escalate),
+  outcome(stalled, approver_available, notify),
+  outcome(locked, record_not_in_use, retry),
+  outcome(noncompliant, tax_rules_applied, abort)
+]).

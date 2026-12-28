@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched, data_consistency_between_records, correct),
+  outcome(stale_data, credit_assessment_currency, retry),
+  outcome(incomplete, customer_application_completeness, correct),
+  outcome(unauthorized_access, clerk_permission_level, escalate),
+  outcome(system_timeout, ar_system_availability, retry),
+  outcome(duplicate_entry, customer_application_uniqueness, notify)
+]).

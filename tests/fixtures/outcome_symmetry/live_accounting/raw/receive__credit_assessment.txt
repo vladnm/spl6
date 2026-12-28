@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_late, timeliness_breached, notify),
+outcome(wrong_assessment_received, correct_object_sent, escalate),
+outcome(duplicate_received, idempotency_violated, correct),
+outcome(incomplete_assessment, completeness_check_failed, retry),
+outcome(unauthorized_sender, sender_authenticity_verified, escalate),
+outcome(format_incompatible, format_validation_passed, abort)
+])

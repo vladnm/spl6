@@ -1,0 +1,8 @@
+outcomes([
+outcome(incomplete, mandatory_fields_complete, correct),
+outcome(unauthorized, requisition_approved, escalate),
+outcome(over_budget, budget_available, escalate),
+outcome(mispriced, pricing_data_current, correct),
+outcome(misrouted, approval_workflow_configured, correct),
+outcome(orphaned, requisition_reference_valid, retry)
+])

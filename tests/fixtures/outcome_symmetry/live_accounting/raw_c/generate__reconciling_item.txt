@@ -1,0 +1,8 @@
+outcomes([
+  outcome(unmatched, matching_transaction_exists, escalate),
+  outcome(misclassified, category_rules_valid, correct),
+  outcome(amount_mismatch, amount_within_tolerance, correct),
+  outcome(stale_data, bank_statement_current, retry),
+  outcome(orphaned, source_transaction_exists, escalate),
+  outcome(incomplete, required_fields_populated, correct)
+]).

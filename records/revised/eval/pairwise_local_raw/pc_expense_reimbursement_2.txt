@@ -1,0 +1,3 @@
+B
+
+Description B follows a logical and coherent workflow where the relevant parties (employee, manager, finance, cost center) interact using the appropriate systems (expense system) to handle the specific process, whereas Description A contains nonsensical steps involving unrelated departments (AR, HR, Procurement) and systems that have no place in a standard expense reimbursement process.

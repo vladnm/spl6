@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_activated, incomplete_verification_fields, correct),
+  outcome(activated_with_warnings, duplicate_vendor_detected, notify),
+  outcome(rejected, verification_failed, escalate),
+  outcome(activated_wrong_vendor, incorrect_vendor_match, correct),
+  outcome(locked_pending_approval, segregation_of_duties_violation, escalate),
+  outcome(silently_unchanged, concurrent_modification_conflict, retry)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_conditions, conditional_clearance_required, escalate),
+outcome(stale_data, data_freshness_expired, correct),
+outcome(system_timeout, system_unavailable, retry),
+outcome(mismatched_identity, identity_mismatch, escalate),
+outcome(incomplete_documentation, document_completeness, correct),
+outcome(unauthorized_approval, authorization_level_insufficient, abort)
+])

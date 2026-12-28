@@ -1,0 +1,1 @@
+chain([action(a1, compare, system, analogy, earth, source_case, 'result:similarity_found'), action(a2, select, system, analogy, mars_case, at(memory, source_case), 'relevance:high'), action(a3, generate, system, analogy, earth_source_case, unknown, 'status:generated')])

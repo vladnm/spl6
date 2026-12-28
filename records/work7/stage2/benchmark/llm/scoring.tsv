@@ -1,0 +1,65 @@
+vocab	n	claim	verdict	evidence
+schemaorg	1	no amount/currency on payments and invoices	false	PayAction has price/priceCurrency (TradeAction); Invoice has totalPaymentDue
+schemaorg	2	no Approve action type	partly	true literally; EndorseAction ("approves/certifies/sanctions") and AuthorizeAction exist
+schemaorg	3	comparison cannot relate two inputs	partly	CheckAction has object and instrument (SEMPL maps the reference to instrument)
+schemaorg	4	no preparer/reviewer/approver role for the agent	false	schema:Role with roleName can qualify an agent
+schemaorg	5	no identifier for the document instance	false	identifier is declared on Thing
+schemaorg	6	no variance/tolerance on comparisons	true	no such property in the Action subtree
+schemaorg	7	no fiscal/accounting period	true	none on Action or the document classes used
+schemaorg	8	no signature / non-repudiation evidence of approval	true	none
+schemaorg	9	no control objective / assertion tested	true	none
+schemaorg	10	no manual vs automated indicator	partly	the agent's type (Person vs SoftwareApplication) distinguishes it
+schemaorg	11	no severity/risk rating of findings	true	none generic
+schemaorg	12	no exchange rate on transfers	partly	ExchangeRateSpecification exists, not linked from MoneyTransfer
+schemaorg	13	no due date / payment terms	false	Invoice.paymentDueDate, Order.paymentDueDate
+schemaorg	14	no version link between corrected and original records	false	ReplaceAction replacee/replacer; CreativeWork isBasedOn/version
+schemaorg	15	no regulatory reference	partly	Legislation classes exist, not linked from Action
+provo	1	no typed acts (approve, review, ...)	true	PROV has no Activity subclasses (also Paper 5 §4.5)
+provo	2	no approval vs rejection outcome	true	agrees with S2-4 (no outcome terms)
+provo	3	no monetary values	partly	prov:value is a generic value
+provo	4	no segregation-of-duties constraint	true	no constraint terms
+provo	5	no business identifiers	partly	resources are IRIs; no identifier property
+provo	6	no pass/fail status of a control	true	agrees with S2-4
+provo	7	no due dates / SLAs / lateness	true	agrees with S2-4 (late)
+provo	8	tool vs responsible system ambiguous	partly	used vs wasAssociatedWith, SoftwareAgent
+provo	9	rework linkage distinct from revision	partly	wasInformedBy, wasRevisionOf
+provo	10	no materiality rating	true	none
+provo	11	no electronic signature of an approval	true	none
+provo	12	no variance of a comparison	true	none
+provo	13	no grouping of steps into a case instance	partly	prov:Bundle, hadPlan
+provo	14	no authorisation level / threshold	true	none
+provo	15	no internal vs external trust boundary	true	none
+org	1-8,10-14	no steps, documents, states, inputs, tools, times, order, verbs, amounts, loops, matching, results, identifiers	true	ORG describes organisations, not acts (trivially out of its scope)
+org	9	no approval as a recorded decision tied to a transaction	true	the SEMPL decision-authority gap, partly: ORG cannot record decisions
+org	15	external counterparties vs membership	partly	Organization, linkedTo
+org	16	no segregation-of-duties constraint	true	none
+odrl	1	no actual occurrence of a step	true	the root of SEMPL's recipient/sender gaps on ODRL (rule level)
+odrl	2	no occurrence timestamp	true	dateTime is a constraint operand, not an occurrence
+odrl	3	no performing actor of a step	false	assignee (SEMPL's mapping)
+odrl	4	no tool/system used	true	the SEMPL instrument gap (354)
+odrl	5	no state transition	true	none
+odrl	6	no ordering of actions	partly	andSequence orders constraints
+odrl	7	no monetary data	partly	payAmount operand, unit
+odrl	8	no decision rationale	true	none
+odrl	9	no maker-checker assurance	true	none
+odrl	10	no reconciliation logic	true	none
+odrl	11	no communication channel	false	deliveryChannel left operand
+odrl	12	no exception/rework paths	partly	remedy, consequence on duties
+odrl	13	no identity verification	true	none
+odrl	14	no versioning of documents	true	none
+odrl	15	no attribution of evidence	partly	attributedParty
+pplan	1	no typed acts	true	as PROV-O
+pplan	2	no decision outcome	true	as PROV-O
+pplan	3	no monetary amount	partly	prov:value
+pplan	4	no segregation-of-duties / authority levels	true	none
+pplan	5	no branching / rework	true	isPrecededBy only
+pplan	6	no system vs accountable human	false	SoftwareAgent + actedOnBehalfOf (delegation, S2-1)
+pplan	7	no external identifiers	partly	IRIs
+pplan	8	no document status lifecycle	true	none
+pplan	9	no materiality rating	true	none
+pplan	10	no structured comparison result	true	none
+pplan	11	no authorisation thresholds	true	none
+pplan	12	no deadlines	true	none
+pplan	13	no automated vs manual marking	partly	SoftwareAgent
+pplan	14	no independent review cycle pattern	true	none
+pplan	15	no terminal failure state	true	none

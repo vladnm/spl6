@@ -1,0 +1,8 @@
+outcomes([
+outcome(partial_match, incomplete_customer_data, correct),
+outcome(false_positive, watchlist_fuzzy_match, escalate),
+outcome(stale_data, customer_application_outdated, retry),
+outcome(system_timeout, ar_system_unavailable, retry),
+outcome(mismatched_identity, document_data_inconsistent, notify),
+outcome(blocked_sanctioned, customer_on_sanctions_list, abort)
+])

@@ -1,0 +1,1 @@
+outcomes([outcome(incorrect_vendor,vendor_selection_valid,correct),outcome(budget_exceeded,budget_available,escalate),outcome(unapproved_requisition,requisition_approved,escalate),outcome(incomplete_data,requisition_complete,correct),outcome(quantity_mismatch,quantity_matches_requisition,correct),outcome(generation_timeout,system_responsive,retry)])

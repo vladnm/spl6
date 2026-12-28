@@ -1,0 +1,1 @@
+chain([action(a1, compare, analogy_engine, comet, dirty_snowball, source_case, 'case:dirty_snowball'), action(a2, generate, analogy_engine, analogy, comet_source_case, dirty_snowball, 'result:comet_source_case'), action(a3, confirm, analogy_engine, comet_source_case, comet, dirty_snowball, 'status:confirmed')])

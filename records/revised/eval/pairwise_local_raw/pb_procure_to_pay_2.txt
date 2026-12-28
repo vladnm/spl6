@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes essential real-world elements such as rejection and correction loops, a dedicated treasurer role for payment authorization, and a final notification to the procurement officer, whereas Description A depicts an overly linear and simplified process that ignores standard controls and communication.

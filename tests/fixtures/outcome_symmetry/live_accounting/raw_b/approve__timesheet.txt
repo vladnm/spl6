@@ -1,0 +1,1 @@
+outcomes([outcome(approved_with_discrepancy, hours_match_schedule, correct), outcome(partially_approved, all_entries_valid, correct), outcome(locked_for_edit, record_not_locked, retry), outcome(stale_data_conflict, version_current, retry), outcome(approval_blocked, clerk_submission_complete, escalate), outcome(system_error, hr_system_available, abort)]).

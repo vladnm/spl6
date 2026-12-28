@@ -1,0 +1,8 @@
+outcomes([
+outcome(stale_data, customer_application_current, retry),
+outcome(mismatched_identity, identity_match_verified, escalate),
+outcome(partial_assessment, all_fields_populated, correct),
+outcome(access_denied, clerk_authorized, escalate),
+outcome(system_timeout, system_responsive, retry),
+outcome(data_corrupted, data_integrity_intact, abort)
+])

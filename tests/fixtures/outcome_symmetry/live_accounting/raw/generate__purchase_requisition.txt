@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_requisition, duplicate_check_failed, notify),
+  outcome(incorrect_budget_code, budget_code_invalid, correct),
+  outcome(pending_approval_delay, finance_manager_unavailable, escalate),
+  outcome(incomplete_line_items, item_data_missing, correct),
+  outcome(wrong_cost_center, cost_center_mismatch, correct),
+  outcome(system_timeout, procurement_system_unresponsive, retry)
+])

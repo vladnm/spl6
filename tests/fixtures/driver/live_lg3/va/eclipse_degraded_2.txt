@@ -1,0 +1,1 @@
+chain([action(a1, compare, agent, analogy, eclipse_case, lunar_phase_case, 'slot:similarity'), action(a2, generate, agent, analogy, eclipse_source_case, a1, 'slot:value')])

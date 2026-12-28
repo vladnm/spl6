@@ -1,0 +1,2 @@
+A
+Description A has the controller produce and send a formal decision notice after approving, which documents and communicates the outcome before the reconciliation is archived; B simply passes the reconciliation back with no record of the approval.

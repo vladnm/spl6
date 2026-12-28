@@ -1,0 +1,1 @@
+chain([action(a1, compare, analyst, analogy, tide, tide_source_case, 'relation:gravitational_pull'), action(a2, generate, analyst, analogy, tide_source_case, unknown, 'case:moon_orbit_bulge'), action(a3, confirm, analyst, analogy, tide_source_case, a2, 'status:explained')])

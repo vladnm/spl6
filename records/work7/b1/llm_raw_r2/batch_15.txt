@@ -1,0 +1,17 @@
+% model: claude-sonnet-5  stop: end_turn  tokens_in: 2383  tokens_out: 1084  prompt_sha1: f9a1abdf6acdc3d0113225924e595a948fb7d4cc
+schemaorg	resultReview	partial:role/result
+schemaorg	rsvpResponse	out
+schemaorg	scheduledTime	partial:time/occurrence
+schemaorg	seller	partial:role/agent
+schemaorg	sender	covered:role/sender
+schemaorg	sportsActivityLocation	out
+schemaorg	sportsEvent	out
+schemaorg	sportsTeam	out
+schemaorg	startOffset	out
+schemaorg	startTime	partial:time/occurrence
+schemaorg	target	out
+schemaorg	targetCollection	partial:role/object
+schemaorg	toLocation	partial:movement_direction/receptor
+schemaorg	vendor	partial:role/agent
+schemaorg	warrantyPromise	candidate:obligation
+schemaorg	winner	out

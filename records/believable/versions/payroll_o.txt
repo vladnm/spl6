@@ -1,0 +1,16 @@
+Process: payroll
+
+1. The employee generates the timesheet (based on the payroll officer), using the payroll system.
+2. The employee sends the timesheet to the payroll officer, using the payroll system.
+3. The payroll officer receives the timesheet from the employee, using the payroll system.
+4. The payroll officer generates the payroll run (based on the timesheet), using the payroll system.
+5. The payroll officer sends the payroll run to the finance manager, using the payroll system.
+6. The finance manager receives the payroll run from the payroll officer, using the payroll system.
+7. The finance manager approves the payroll run, using the payroll system.
+8. The finance manager sends the payroll run to the payroll system, using the payroll system.
+9. The payroll system receives the payroll run from the finance manager.
+10. The payroll system generates the salary payment (based on the payroll run).
+11. The payroll system sends the salary payment to the employee.
+12. The employee receives the salary payment from the payroll system, using the payroll system.
+13. The payroll system generates the journal entry (based on the salary payment).
+14. The payroll system sends the journal entry to the ledger system.

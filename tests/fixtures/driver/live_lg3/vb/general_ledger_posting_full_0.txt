@@ -1,0 +1,1 @@
+chain([action(gl1,send,accountant,gl_system,journal_entry,ledger_system,'journal_entry:sent')])

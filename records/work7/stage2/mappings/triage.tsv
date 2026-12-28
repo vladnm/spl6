@@ -1,0 +1,31 @@
+profile	cell	proposal	hand	verdict	reason
+odrl	role(agent)	assigner	assignee	hand_better	the assigner issues the permission; the assignee is the party permitted to perform the act
+odrl	role(recipient)	assignee	-	hand_better	the assignee receives a permission, not a handed-over object; ODRL describes rules, not executed hand-overs
+odrl	role(sender)	assigner	-	hand_better	the assigner grants rights; it does not hand an object over
+org	role(membership)	member	hasMembership,memberOf	both_acceptable	org:member on the n-ary org:Membership names the member: ORG's own qualified form of memberOf
+org	role(membership)	organization	hasMembership,memberOf	both_acceptable	org:organization on org:Membership names the unit: the other half of the qualified form
+org	role(post)	heldBy	holds	both_acceptable	the inverse of org:holds, stated from the post
+org	role(post)	postIn	holds	hand_better	postIn places a post in an organisation; it does not say that the party holds the post
+provo	role(authorization)	wasInfluencedBy	-	hand_better	generic influence names neither the decision nor its maker as authority: a stand-in, like the lenient reading
+schemaorg	class(approve)	AcceptAction	AuthorizeAction	both_acceptable	the alternative the hand mapping's own note names
+schemaorg	class(approve)	EndorseAction	AuthorizeAction	both_acceptable	schema.org defines EndorseAction as approving or sanctioning an object
+schemaorg	class(review)	ReviewAction	AssessAction	model_better	ReviewAction (a subclass of AssessAction) is the specific act of forming a judgement of handed-in work
+schemaorg	role(recipient)	participant	recipient	hand_better	participant is the generic co-agent the lenient reading uses; in strict mode it loses the role
+odrl	class(activate)	Action	Permission	both_acceptable	revision 2026-11-15: the act a Permission permits, linked by odrl:action; the requirements are read on odrl:Permission
+odrl	class(approve)	Action	Permission	both_acceptable	revision 2026-11-15: the act a Permission permits, linked by odrl:action; the requirements are read on odrl:Permission
+odrl	class(authorize)	Action	Permission	both_acceptable	revision 2026-11-15: the act a Permission permits, linked by odrl:action; the requirements are read on odrl:Permission
+odrl	class(compare)	Action	Permission	both_acceptable	revision 2026-11-15: the act a Permission permits, linked by odrl:action; the requirements are read on odrl:Permission
+odrl	class(generate)	Action	Permission	both_acceptable	revision 2026-11-15: the act a Permission permits, linked by odrl:action; the requirements are read on odrl:Permission
+odrl	class(receive)	Action	Permission	both_acceptable	revision 2026-11-15: the act a Permission permits, linked by odrl:action; the requirements are read on odrl:Permission
+odrl	class(review)	Action	Permission	both_acceptable	revision 2026-11-15: the act a Permission permits, linked by odrl:action; the requirements are read on odrl:Permission
+odrl	class(send)	Action	Permission	both_acceptable	revision 2026-11-15: the act a Permission permits, linked by odrl:action; the requirements are read on odrl:Permission
+pplan	class(activate)	Step	Activity	both_acceptable	revision 2026-11-15: the planned step an executed p-plan:Activity corresponds to (p-plan:correspondsToStep); the requirements are read on p-plan:Activity
+pplan	class(approve)	Step	Activity	both_acceptable	revision 2026-11-15: the planned step an executed p-plan:Activity corresponds to (p-plan:correspondsToStep); the requirements are read on p-plan:Activity
+pplan	class(authorize)	Step	Activity	both_acceptable	revision 2026-11-15: the planned step an executed p-plan:Activity corresponds to (p-plan:correspondsToStep); the requirements are read on p-plan:Activity
+pplan	class(compare)	Step	Activity	both_acceptable	revision 2026-11-15: the planned step an executed p-plan:Activity corresponds to (p-plan:correspondsToStep); the requirements are read on p-plan:Activity
+pplan	class(generate)	Step	Activity	both_acceptable	revision 2026-11-15: the planned step an executed p-plan:Activity corresponds to (p-plan:correspondsToStep); the requirements are read on p-plan:Activity
+pplan	class(receive)	Step	Activity	both_acceptable	revision 2026-11-15: the planned step an executed p-plan:Activity corresponds to (p-plan:correspondsToStep); the requirements are read on p-plan:Activity
+pplan	class(review)	Step	Activity	both_acceptable	revision 2026-11-15: the planned step an executed p-plan:Activity corresponds to (p-plan:correspondsToStep); the requirements are read on p-plan:Activity
+pplan	class(send)	Step	Activity	both_acceptable	revision 2026-11-15: the planned step an executed p-plan:Activity corresponds to (p-plan:correspondsToStep); the requirements are read on p-plan:Activity
+dpv	role(input)	hasDataSource	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	hand_better	DPV addendum: a data source is where data comes from, not the existing data object a creation is made from
+dpv	role(result)	hasOutcome	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	hand_better	DPV addendum: hasOutcome indicates an outcome (a consequence) of a context, not the data a creation makes

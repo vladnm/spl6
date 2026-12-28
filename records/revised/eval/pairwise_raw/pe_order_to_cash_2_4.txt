@@ -1,0 +1,2 @@
+A
+Description B adds a separate "decision notice" after every approval even though the approved document itself is immediately passed on. In practice the approval status travels with the document in the system, so B's extra notices are redundant.

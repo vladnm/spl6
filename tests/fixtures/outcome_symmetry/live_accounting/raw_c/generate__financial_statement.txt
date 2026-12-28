@@ -1,0 +1,8 @@
+outcomes([
+  outcome(unbalanced, trial_balance_not_balanced, abort),
+  outcome(wrong_period, accounting_period_mismatch, correct),
+  outcome(missing_mappings, account_mapping_incomplete, correct),
+  outcome(stale_data, unposted_journal_entries_pending, retry),
+  outcome(misclassified, account_classification_error, correct),
+  outcome(incomplete_disclosures, required_notes_missing, escalate)
+]).

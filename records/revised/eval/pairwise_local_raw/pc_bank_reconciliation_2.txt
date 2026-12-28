@@ -1,0 +1,3 @@
+B
+
+Description B describes a logical and standard correction loop where the approver returns the document to the preparer for modification, whereas Description A contains nonsensical steps involving unrelated roles (compliance officer, payroll officer, vendor) and systems (KYC, payroll) that have no place in a bank reconciliation process.

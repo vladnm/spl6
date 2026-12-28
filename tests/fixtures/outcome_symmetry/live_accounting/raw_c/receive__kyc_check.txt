@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete_kyc, all_documents_present, correct),
+  outcome(misdirected, correct_recipient, escalate),
+  outcome(late_received, within_sla, notify),
+  outcome(unverified_sender, sender_authenticated, escalate),
+  outcome(mismatched_identity, identity_matches_records, correct),
+  outcome(flagged_suspicious, no_fraud_indicators, escalate)
+])

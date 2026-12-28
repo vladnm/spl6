@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, recipient_identity_verified, escalate),
+  outcome(intercepted, secure_channel_used, escalate),
+  outcome(corrupted, data_integrity_maintained, correct),
+  outcome(duplicated, idempotency_check_passed, notify),
+  outcome(unreadable, encryption_valid, correct),
+  outcome(rejected, recipient_account_active, escalate)
+])

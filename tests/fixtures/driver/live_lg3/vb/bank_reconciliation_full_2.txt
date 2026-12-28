@@ -1,0 +1,1 @@
+chain([action(a1,generate,accountant,ledger_system,reconciliation,accountant,'reconciliation:generated')])

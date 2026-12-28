@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, correct_routing, correct),
+  outcome(incomplete, completeness_check, correct),
+  outcome(vendor_unverified, vendor_registered, escalate),
+  outcome(late_received, within_deadline, notify),
+  outcome(blacklisted_vendor, vendor_not_blacklisted, abort),
+  outcome(mismatched_identifier, identifier_matches, correct)
+])

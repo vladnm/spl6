@@ -1,0 +1,2 @@
+A
+Description A routes corrections back through the treasurer, so the reviewer who already signed off sees the modified reconciliation, and it issues a formal decision notice; B lets the controller and analyst bypass the treasurer, which is a segregation-of-duties and review-chain gap a real controlled organisation would avoid.

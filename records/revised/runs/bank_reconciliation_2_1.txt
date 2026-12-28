@@ -1,0 +1,41 @@
+```prolog
+chain([
+  action(br1,generate,banking_system,banking_system,bank_statement,banking_system,'bank_statement:generated'),
+  action(br2,send,banking_system,banking_system,bank_statement,reconciliation_analyst,'bank_statement:sent'),
+  action(br3,receive,reconciliation_analyst,banking_system,bank_statement,banking_system,'bank_statement:received'),
+  action(br4,generate,ledger_system,ledger_system,ledger_record,ledger_system,'ledger_record:generated'),
+  action(br5,send,ledger_system,ledger_system,ledger_record,reconciliation_analyst,'ledger_record:sent'),
+  action(br6,receive,reconciliation_analyst,ledger_system,ledger_record,ledger_system,'ledger_record:received'),
+  action(br7,compare,reconciliation_analyst,ledger_system,bank_statement,ledger_record,'bank_statement:compared_to_ledger'),
+  action(br8,detect,reconciliation_analyst,ledger_system,reconciling_item,bank_statement,'reconciling_item:detected'),
+  action(br9,inspect,reconciliation_analyst,ledger_system,reconciling_item,ledger_record,'reconciling_item:investigated'),
+  action(br10,request,reconciliation_analyst,ledger_system,reconciling_item,treasurer,'reconciling_item:clarification_requested'),
+  action(br11,resolve,reconciliation_analyst,ledger_system,reconciling_item,ledger_record,'reconciling_item:resolved'),
+  action(br12,record,reconciliation_analyst,ledger_system,reconciling_item,ledger_record,'reconciling_item:recorded'),
+  action(br13,generate,reconciliation_analyst,ledger_system,reconciliation,reconciling_item,'reconciliation:generated'),
+  action(br14,send,reconciliation_analyst,ledger_system,reconciliation,treasurer,'reconciliation:sent'),
+  action(br15,receive,treasurer,ledger_system,reconciliation,reconciliation_analyst,'reconciliation:received'),
+  action(br16,review,treasurer,ledger_system,reconciliation,reconciliation_analyst,'reconciliation:reviewed'),
+  action(br17,send,treasurer,ledger_system,reconciliation,controller,'reconciliation:sent_for_signoff'),
+  action(br18,receive,controller,ledger_system,reconciliation,treasurer,'reconciliation:received'),
+  action(br19,review,controller,ledger_system,reconciliation,treasurer,'reconciliation:reviewed_for_signoff'),
+  action(br20,approve,controller,ledger_system,reconciliation,treasurer,'reconciliation:approved'),
+  action(br21,send,controller,ledger_system,reconciliation,treasurer,'reconciliation:approval_sent'),
+  action(br22,receive,treasurer,ledger_system,reconciliation,controller,'reconciliation:approval_received'),
+  action(br23,send,treasurer,ledger_system,reconciliation,reconciliation_analyst,'reconciliation:forwarded_for_filing'),
+  action(br24,receive,reconciliation_analyst,ledger_system,reconciliation,treasurer,'reconciliation:received_for_filing'),
+  action(br25,archive,reconciliation_analyst,ledger_system,reconciliation,reconciliation_analyst,'reconciliation:archived')
+]).
+
+entities([
+  banking_system-system_component,
+  ledger_system-system_component,
+  reconciliation_analyst-individual_person,
+  treasurer-individual_person,
+  controller-individual_person,
+  bank_statement-artifact,
+  ledger_record-artifact,
+  reconciling_item-artifact,
+  reconciliation-artifact
+]).
+```

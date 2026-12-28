@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_recipient, recipient_address_correct, correct),
+  outcome(duplicate_record_sent, deduplication_check_passed, correct),
+  outcome(sent_with_incomplete_data, record_completeness_verified, correct),
+  outcome(rejected_by_recipient_system, format_compatibility_confirmed, escalate),
+  outcome(sent_with_unauthorized_data, data_access_permission_verified, escalate),
+  outcome(delayed_delivery, network_availability, retry)
+]).

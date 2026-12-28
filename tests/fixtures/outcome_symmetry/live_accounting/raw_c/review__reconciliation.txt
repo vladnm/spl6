@@ -1,0 +1,8 @@
+outcomes([
+  outcome(blocked, data_incomplete, notify),
+  outcome(rejected, access_denied, escalate),
+  outcome(stalled, system_unavailable, retry),
+  outcome(partial, scope_mismatch, correct),
+  outcome(conflicting, source_mismatch, escalate),
+  outcome(outdated, stale_snapshot, retry)
+])

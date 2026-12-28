@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oops:OOPSResponse xmlns:oops="http://www.oeg-upm.net/oops">
+<oops:Pitfall>
+<oops:Code>P08</oops:Code><oops:Name>Missing annotations</oops:Name>
+<oops:Description>This pitfall consists in creating an ontology element and failing to provide human readable annotations attached to it. Consequently, ontology elements lack annotation properties that label them (e.g. rdfs:label, lemon:LexicalEntry, skos:prefLabel or skos:altLabel) or that define them (e.g. rdfs:comment or dc:description). This pitfall is related to the guidelines provided in [5].	</oops:Description>
+<oops:Importance>Minor</oops:Importance>
+<oops:NumberAffectedElements>3</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://xmlns.com/foaf/0.1/Organization</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/prov#Activity</oops:AffectedElement>
+<oops:AffectedElement>http://purl.org/goodrelations/v1#BusinessEntity</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P11</oops:Code><oops:Name>Missing domain or range in properties</oops:Name>
+<oops:Description>Object and/or datatype properties without domain or range (or none of them) are included in the ontology. 	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>5</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.w3.org/ns/org#memberDuring</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#holds</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#remuneration</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#siteAddress</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#identifier</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P13</oops:Code><oops:Name>Inverse relationships not explicitly declared</oops:Name>
+<oops:Description>This pitfall appears when any relationship (except for those that are defined as symmetric properties using owl:SymmetricProperty) does not have an inverse relationship (owl:inverseOf) defined within the ontology.	</oops:Description>
+<oops:Importance>Minor</oops:Importance>
+<oops:NumberAffectedElements>13</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:MightBeInverse>
+<oops:AffectedElement>http://www.w3.org/ns/org#linkedTo</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#transitiveSubOrganizationOf</oops:AffectedElement>
+</oops:MightBeInverse>
+<oops:NoInverseSuggestion>
+<oops:AffectedElement>http://www.w3.org/ns/org#classification</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#hasRegisteredSite</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#headOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#role</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#reportsTo</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#siteAddress</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#remuneration</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#organization</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#hasPrimarySite</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#basedAt</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#memberDuring</oops:AffectedElement>
+</oops:NoInverseSuggestion>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P20</oops:Code><oops:Name>Misusing ontology annotations</oops:Name>
+<oops:Description>The contents of some annotation properties are swapped or misused. This pitfall might affect annotation properties related to natural language information (for example, annotations for naming such as rdfs:label or for providing descriptions such as rdfs:comment). Other types of annotation could also be affected as temporal, versioning information, among others.	</oops:Description>
+<oops:Importance>Minor</oops:Importance>
+<oops:NumberAffectedElements>6</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.w3.org/ns/org#transitiveSubOrganizationOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#unitOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#hasPost</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#headOf</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#hasRegisteredSite</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#hasUnit</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P34</oops:Code><oops:Name>Untyped class</oops:Name>
+<oops:Description>An ontology element is used as a class without having been explicitly declared as such using the primitives owl:Class or rdfs:Class. This pitfall is related with the common problems listed in [8].	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>6</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#Concept</oops:AffectedElement>
+<oops:AffectedElement>http://xmlns.com/foaf/0.1/Agent</oops:AffectedElement>
+<oops:AffectedElement>http://xmlns.com/foaf/0.1/Person</oops:AffectedElement>
+<oops:AffectedElement>http://xmlns.com/foaf/0.1/Organization</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/prov#Activity</oops:AffectedElement>
+<oops:AffectedElement>http://purl.org/goodrelations/v1#BusinessEntity</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#Concept</oops:AffectedElement>
+<oops:AffectedElement>http://xmlns.com/foaf/0.1/Agent</oops:AffectedElement>
+<oops:AffectedElement>http://xmlns.com/foaf/0.1/Person</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P35</oops:Code><oops:Name>Untyped property</oops:Name>
+<oops:Description>An ontology element is used as a property without having been explicitly declared as such using the primitives rdf:Property, owl:ObjectProperty or owl:DatatypeProperty. This pitfall is related with the common problems listed in [8].	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>4</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://xmlns.com/foaf/0.1/member</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/prov#used</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/prov#wasGeneratedBy</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/2004/02/skos/core#notation</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Suggestion>
+<oops:Name>SUGGESTION: symmetric or transitive object properties.</oops:Name>
+<oops:Description>The domain and range axioms are equal for each of the following object properties. Could they be symmetric or transitive?</oops:Description>
+<oops:NumberAffectedElements>4</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>http://www.w3.org/ns/org#linkedTo</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#reportsTo</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#hasSubOrganization</oops:AffectedElement>
+<oops:AffectedElement>http://www.w3.org/ns/org#subOrganizationOf</oops:AffectedElement>
+</oops:Affects>
+</oops:Suggestion>
+</oops:OOPSResponse>

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete, mandatory_fields_missing, correct),
+  outcome(unauthorized, segregation_of_duties_violated, escalate),
+  outcome(flagged_for_review, sanctions_screening_hit, escalate),
+  outcome(pending_approval, approval_workflow_incomplete, notify),
+  outcome(misclassified, vendor_category_mismatch, correct),
+  outcome(unsynchronized, downstream_system_integration_failed, retry)
+])

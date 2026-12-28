@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly routes the "returned for correction" decision from the finance manager back through the AR clerk (the process owner) to the customer, whereas Description B incorrectly implies the finance manager interacts directly with the customer to manage application corrections, bypassing the necessary administrative coordination.

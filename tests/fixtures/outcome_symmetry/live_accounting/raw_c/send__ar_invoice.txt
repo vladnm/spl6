@@ -1,0 +1,8 @@
+outcomes([
+outcome(bounced,invalid_email_address,correct),
+outcome(misdirected,incorrect_customer_contact,correct),
+outcome(sent_with_errors,data_validation_failed,correct),
+outcome(blocked,customer_on_credit_hold,escalate),
+outcome(filtered,spam_filter_triggered,notify),
+outcome(failed,system_unavailable,retry)
+])

@@ -1,0 +1,1 @@
+outcomes([outcome(sent_wrong_recipient, recipient_correctly_configured, correct), outcome(delivery_delayed, network_available, retry), outcome(file_corrupted, data_integrity_maintained, retry), outcome(incomplete_register_sent, data_complete, correct), outcome(access_denied, recipient_authorized, escalate), outcome(status_not_updated, system_sync_success, notify)])

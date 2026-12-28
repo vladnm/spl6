@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_conditions, credit_limit_exceeds_policy, escalate),
+outcome(duplicate_application, application_already_approved, notify),
+outcome(stale_application_data, application_data_outdated, correct),
+outcome(system_timeout, ar_system_unavailable, retry),
+outcome(approval_reversed, conflicting_approval_detected, abort),
+outcome(missing_required_documents, supporting_documents_incomplete, correct)
+]).

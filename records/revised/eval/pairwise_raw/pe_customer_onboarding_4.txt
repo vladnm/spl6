@@ -1,0 +1,2 @@
+A
+Description B adds redundant "decision notice" hand-offs, such as a notice sent just before the customer master, or just before the signed contract, which already conveys the same outcome. A real organisation would streamline those out.

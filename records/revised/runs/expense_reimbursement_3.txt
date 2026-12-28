@@ -1,0 +1,41 @@
+```prolog
+chain([
+  action(ex1,pick_up,employee,receipt_scanner,receipt,vendor,'receipt:picked_up'),
+  action(ex2,generate,employee,expense_system,expense_claim,receipt,'expense_claim:generated'),
+  action(ex3,send,employee,expense_system,expense_claim,manager,'expense_claim:sent'),
+  action(ex4,receive,manager,expense_system,expense_claim,employee,'expense_claim:received'),
+  action(ex5,review,manager,expense_system,expense_claim,employee,'expense_claim:reviewed'),
+  action(ex6,approve,manager,expense_system,expense_claim,employee,'expense_claim:approved'),
+  action(ex7,notify,manager,expense_system,expense_claim,employee,'expense_claim:notified'),
+  action(ex8,send,manager,expense_system,expense_claim,finance_department,'expense_claim:sent'),
+  action(ex9,receive,finance_department,expense_system,expense_claim,manager,'expense_claim:received'),
+  action(ex10,authorize,finance_department,expense_system,expense_claim,manager,'expense_claim:authorized'),
+  action(ex11,generate,finance_department,expense_system,expense_payment,expense_claim,'expense_payment:generated'),
+  action(ex12,send,finance_department,payment_system,expense_payment,bank_system,'expense_payment:sent'),
+  action(ex13,receive,bank_system,payment_system,expense_payment,finance_department,'expense_payment:received'),
+  action(ex14,pay,bank_system,payment_system,expense_payment,employee,'expense_payment:paid'),
+  action(ex15,send,bank_system,payment_system,expense_payment,employee,'expense_payment:sent'),
+  action(ex16,receive,employee,payment_system,expense_payment,bank_system,'expense_payment:received'),
+  action(ex17,generate,finance_department,expense_system,journal_entry,expense_payment,'journal_entry:generated'),
+  action(ex18,send,finance_department,expense_system,journal_entry,ledger_system,'journal_entry:sent'),
+  action(ex19,receive,ledger_system,ledger_system,journal_entry,finance_department,'journal_entry:received'),
+  action(ex20,record,ledger_system,ledger_system,journal_entry,journal_entry,'journal_entry:recorded'),
+  action(ex21,archive,finance_department,expense_system,expense_claim,expense_claim,'expense_claim:archived')
+]).
+
+entities([
+  employee-individual_person,
+  manager-individual_person,
+  finance_department-organization,
+  vendor-organization,
+  bank_system-system_component,
+  ledger_system-system_component,
+  expense_system-system_component,
+  payment_system-system_component,
+  receipt_scanner-system_component,
+  receipt-artifact,
+  expense_claim-artifact,
+  expense_payment-artifact,
+  journal_entry-artifact
+]).
+```

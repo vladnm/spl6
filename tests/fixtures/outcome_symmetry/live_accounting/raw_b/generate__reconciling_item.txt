@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misclassified, classification_rules_accurate, correct),
+  outcome(mismatched_amount, amount_matches_source, correct),
+  outcome(orphaned, matching_ledger_entry_exists, escalate),
+  outcome(stale_data, statement_current, retry),
+  outcome(partially_generated, generation_completed, retry),
+  outcome(unauthorized, actor_has_permission, abort)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(expired, authorization_window_valid, escalate),
+  outcome(partially_authorised, dual_control_satisfied, notify),
+  outcome(exceeded_limit, authorization_limit_not_exceeded, escalate),
+  outcome(insufficient_funds, account_balance_sufficient, abort),
+  outcome(stale_data, payment_run_unchanged_since_review, correct),
+  outcome(locked, payment_run_unlocked, retry)
+])

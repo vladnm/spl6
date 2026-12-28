@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, wrong_recipient, escalate),
+  outcome(incomplete, missing_fields, correct),
+  outcome(outdated, stale_version, notify),
+  outcome(unauthorized, access_control_failed, abort),
+  outcome(mismatched, reference_id_mismatch, correct),
+  outcome(delayed, sla_breached, escalate)
+])

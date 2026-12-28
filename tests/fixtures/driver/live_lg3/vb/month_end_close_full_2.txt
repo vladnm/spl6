@@ -1,0 +1,1 @@
+chain([action(r1,generate,ledger_system,gl_system,reconciliation,journal_entry,'reconciliation:generated')])

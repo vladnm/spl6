@@ -1,0 +1,8 @@
+outcomes([
+  outcome(miscoded, correct_gl_account_assigned, correct),
+  outcome(misrouted, approval_workflow_matched, correct),
+  outcome(blocked_by_hold, vendor_account_unblocked, escalate),
+  outcome(tax_mismatched, tax_code_validated, correct),
+  outcome(po_mismatched, purchase_order_linked, escalate),
+  outcome(stalled, reviewer_availability, notify)
+]).

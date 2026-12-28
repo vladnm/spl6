@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_entry, idempotency_check_failed, correct),
+  outcome(unbalanced_entry, debit_credit_mismatch, correct),
+  outcome(wrong_period_posted, accounting_period_closed, escalate),
+  outcome(missing_cost_center, cost_center_mapping_incomplete, notify),
+  outcome(currency_conversion_error, exchange_rate_unavailable, retry),
+  outcome(orphaned_entry, source_payment_reference_missing, abort)
+])

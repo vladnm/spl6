@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, wrong_recipient_selected, correct),
+  outcome(rejected_by_recipient, recipient_validation_failed, notify),
+  outcome(incomplete_payload, required_attachments_missing, correct),
+  outcome(access_denied, insufficient_permissions, escalate),
+  outcome(format_incompatible, unsupported_file_format, correct),
+  outcome(pending_recipient_unavailable, recipient_inactive, notify)
+])

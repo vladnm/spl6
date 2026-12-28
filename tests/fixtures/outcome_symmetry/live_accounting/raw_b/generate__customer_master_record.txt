@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched, verification_data_mismatch, correct),
+  outcome(incomplete, required_fields_missing, correct),
+  outcome(unauthorized, approval_not_obtained, escalate),
+  outcome(orphaned, verification_link_missing, correct),
+  outcome(stale, verification_data_outdated, retry),
+  outcome(flagged, compliance_check_failed, escalate)
+])

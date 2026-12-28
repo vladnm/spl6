@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_matched, incomplete_transaction_data, correct),
+  outcome(balance_mismatch, ledger_bank_discrepancy, escalate),
+  outcome(stale_statement_data, statement_not_current, retry),
+  outcome(generation_blocked, bank_statement_missing, abort),
+  outcome(generation_timeout, ledger_system_unresponsive, retry),
+  outcome(wrong_period_generated, incorrect_date_range, correct)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete, mandatory_fields_missing, correct),
+  outcome(misrouted, recipient_mismatch, escalate),
+  outcome(unauthorized, vendor_not_approved, abort),
+  outcome(orphaned, officer_unassigned, notify),
+  outcome(stale, vendor_master_data_outdated, retry),
+  outcome(locked, concurrent_access_conflict, retry)
+])

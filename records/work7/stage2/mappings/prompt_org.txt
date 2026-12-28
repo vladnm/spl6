@@ -1,0 +1,64 @@
+You are an experienced ontology engineer. A process engine knows, for each business
+process, which parties act and which decisions one party takes on work another party
+prepared. You are asked to map what it needs to state about the parties onto the published
+vocabulary W3C Organization Ontology (ORG), using ONLY the terms listed below (no extensions, no other vocabularies).
+
+For each requirement, name the properties of the vocabulary that would state it (one or
+more, comma-separated), or NONE if no property states it.
+
+REQUIREMENTS
+membership: an acting party can be placed in the organisation (it is a member of an organisational unit)
+post: an acting party holds a position in the organisation
+reporting_line: the party who decides and the party whose prepared work is decided on stand in a reporting relation
+decision_authority: the party who decides has the authority to decide on that kind of matter
+
+Answer with exactly one line per requirement, using the term names exactly as listed, and
+nothing else:
+ROLE<TAB><requirement><TAB><property names, comma-separated, or NONE>
+Then a line containing only END.
+
+VOCABULARY TERMS (kind, name, domain, range, definition)
+class	ChangeEvent			Represents an event which resulted in a major change to an organization such as a merger or complete restructuring. It is intended for situations where the resulting organization is sufficient distinc
+class	FormalOrganization			An Organization which is recognized in the world at large, in particular in legal jurisdictions, with associated rights and responsibilities. Examples include a Corporation, Charity, Government or Chu
+class	Membership			Indicates the nature of an Agent's membership of an organization. Represents an n-ary relation between an Agent, an Organization and a Role. It is possible to directly indicate membership, independent
+class	Organization			Represents a collection of people organized together into a community or other social, commercial or political structure. The group has some common purpose or reason for existence which goes beyond th
+class	OrganizationalCollaboration			A collaboration between two or more Organizations such as a project. It meets the criteria for being an Organization in that it has an identity and defining purpose independent of its particular membe
+class	OrganizationalUnit			An Organization such as a University Support Unit which is part of some larger FormalOrganization and only has full recognition within the context of that FormalOrganization, it is not a Legal Entity 
+class	Post			A Post represents some position within an organization that exists independently of the person or persons filling it. Posts may be used to represent situations where a person is a member of an organiz
+class	Role			Denotes a role that a Person or other Agent can take in an organization. Instances of this class describe the abstract role; to denote a specific instance of a person playing that role in a specific o
+class	Site			An office or other premise at which the organization is located. Many organizations are spread across multiple sites and many sites will host multiple locations. In most cases a Site will be a physica
+property	basedAt	Person	Site	Indicates the site at which a person is based. We do not restrict the possibility that a person is based at multiple sites.
+property	changedBy	Organization	ChangeEvent	Indicates a change event which resulted in a change to this organization. Depending on the event the organization may or may not have continued to exist after the event. Inverse of `org:originalOrgani
+property	classification	Organization	Concept	Indicates a classification for this Organization within some classification scheme. Extension vocabularies may wish to specialize this property to have a range corresponding to a specific `skos:Concep
+property	hasMember	Organization	Agent	Indicates a person who is a member of the subject Organization. Inverse of `org:memberOf`, see that property for further clarification. Provided for compatibility with `foaf:member`.
+property	hasMembership	Agent	Membership	Indicates a membership relationship that the Agent plays. Inverse of `org:member`.
+property	hasPost	Organization	Post	Indicates a Post which exists within the Organization.
+property	hasPrimarySite	Organization	Site	Indicates a primary site for the Organization, this is the default means by which an Organization can be contacted and is not necessarily the formal headquarters.
+property	hasRegisteredSite	FormalOrganization	Site	Indicates the legally registered site for the organization, in many legal jurisdictions there is a requirement that FormalOrganizations such as Companies or Charities have such a primary designed site
+property	hasSite	Organization	Site	Indicates a site at which the Organization has some presence even if only indirect (e.g. virtual office or a professional service which is acting as the registered address for a company). Inverse of `
+property	hasSubOrganization	Organization	Organization	Represents hierarchical containment of Organizations or Organizational Units; indicates an organization which is a sub-part or child of this organization. Inverse of `org:subOrganizationOf`.
+property	hasUnit	FormalOrganization	OrganizationalUnit	Indicates a unit which is part of this Organization, e.g. a Department within a larger FormalOrganization. Inverse of `org:unitOf`.
+property	headOf	Agent	Organization	Indicates that a person is the leader or formal head of the Organization. This will normally mean that they are the root of the `org:reportsTo` (acyclic) graph, though an organization may have more th
+property	heldBy	Post	Agent	Indicates an Agent which holds a Post.
+property	holds	Agent	Post	Indicates a Post held by some Agent.
+property	identifier	Organization		Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. Th
+property	linkedTo	Organization	Organization	Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships.
+property	location	Person	string	Gives a location description for a person within the organization, for example a _Mail Stop_ for internal posting purposes.
+property	member	Membership	Agent	Indicates the Person (or other Agent including Organization) involved in the Membership relationship. Inverse of `org:hasMembership`
+property	memberDuring	Membership		Optional property to indicate the interval for which the membership is/was valid.
+property	memberOf	Agent	Organization	Indicates that a person is a member of the Organization with no indication of the nature of that membership or the role played. Note that the choice of property name is not meant to limit the property
+property	organization	Membership	Organization	Indicates Organization in which the Agent is a member.
+property	originalOrganization	ChangeEvent	Organization	Indicates one or more organizations that existed before the change event. Depending on the event they may or may not have continued to exist after the event. Inverse of `org:changedBy`.
+property	postIn	Post	Organization	Indicates the Organization in which the Post exists.
+property	purpose	Organization		Indicates the purpose of this Organization. There can be many purposes at different levels of abstraction but the nature of an organization is to have a reason for existence and this property is a mea
+property	remuneration	Role		Indicates a salary or other reward associated with the role. Typically this will be denoted using an existing representation scheme such as `gr:PriceSpecification` but the range is left open to allow 
+property	reportsTo			Indicates a reporting relationship as might be depicted on an organizational chart. The precise semantics of the reporting relationship will vary by organization but is intended to encompass both dire
+property	resultedFrom	Organization	ChangeEvent	Indicates an event which resulted in this organization. Inverse of `org:resultingOrganization`.
+property	resultingOrganization	ChangeEvent	Organization	Indicates an organization which was created or changed as a result of the event. Inverse of `org:resultedFrom`.
+property	role		Role	Indicates the Role that the Agent plays in a Membership relationship with an Organization.
+property	roleProperty	Role	Property	This is a metalevel property which is used to annotate an `org:Role` instance with a sub-property of `org:memberOf` that can be used to directly indicate the role for easy of query. The intended seman
+property	siteAddress	Site		Indicates an address for the site in a suitable encoding. Use of vCard (using the http://www.w3.org/TR/vcard-rdf/ vocabulary) is encouraged but the range is left open to allow other encodings to be us
+property	siteOf	Site	Organization	Indicates an Organization which has some presence at the given site. This is the inverse of `org:hasSite`.
+property	subOrganizationOf	Organization	Organization	Represents hierarchical containment of Organizations or OrganizationalUnits; indicates an Organization which contains this Organization. Inverse of `org:hasSubOrganization`.
+property	transitiveSubOrganizationOf	Organization	Organization	The transitive closure of subOrganizationOf, giving a representation of all organizations that contain this one. Note that technically this is a super property of the transitive closure so it could co
+property	unitOf	OrganizationalUnit	FormalOrganization	Indicates an Organization of which this Unit is a part, e.g. a Department within a larger FormalOrganization. This is the inverse of `org:hasUnit`.

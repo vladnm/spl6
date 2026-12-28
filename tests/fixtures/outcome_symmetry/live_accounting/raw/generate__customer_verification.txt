@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_generated, existing_verification_check, correct),
+  outcome(partial_generated, application_data_completeness, retry),
+  outcome(mismatched_generated, application_identity_consistency, escalate),
+  outcome(stale_generated, application_data_freshness, retry),
+  outcome(unauthorized_generated, clerk_permission_valid, abort),
+  outcome(delayed_generated, system_processing_timeout, notify)
+])

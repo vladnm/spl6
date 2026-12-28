@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oops:OOPSResponse xmlns:oops="http://www.oeg-upm.net/oops">
+<oops:Pitfall>
+<oops:Code>P34</oops:Code><oops:Name>Untyped class</oops:Name>
+<oops:Description>An ontology element is used as a class without having been explicitly declared as such using the primitives owl:Class or rdfs:Class. This pitfall is related with the common problems listed in [8].	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>24</oops:NumberAffectedElements>
+<oops:Affects>
+<oops:AffectedElement>https://schema.org/Audiology</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Dermatology</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Psychiatric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Oncologic</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/DietNutrition</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Physiotherapy</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/timestamp</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Gynecologic</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/PlasticSurgery</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Pediatric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Midwifery</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Emergency</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Podiatric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Ophthalmology</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/PublicHealth</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Otolaryngologic</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Optometric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Obstetric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/CommunityHealth</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/RespiratoryTherapy</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Geriatric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/PrimaryCare</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Nursing</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/priceSpecification</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Audiology</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Dermatology</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Psychiatric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Oncologic</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/DietNutrition</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Physiotherapy</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/timestamp</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Gynecologic</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/PlasticSurgery</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Pediatric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Midwifery</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Emergency</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Podiatric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Ophthalmology</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/PublicHealth</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Otolaryngologic</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Optometric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Obstetric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/CommunityHealth</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/RespiratoryTherapy</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Geriatric</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/PrimaryCare</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/Nursing</oops:AffectedElement>
+<oops:AffectedElement>https://schema.org/priceSpecification</oops:AffectedElement>
+</oops:Affects>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P38</oops:Code><oops:Name>No OWL ontology declaration</oops:Name>
+<oops:Description>This pitfall consists in not declaring the owl:Ontology tag, which provides the ontology metadata. The owl:Ontology tag aims at gathering metadata about a given ontology such as version information, license, provenance, creation date, and so on. It is also used to declare the inclusion of other ontologies.	</oops:Description>
+<oops:Importance>Important</oops:Importance>
+<oops:NumberAffectedElements>1</oops:NumberAffectedElements>
+</oops:Pitfall>
+<oops:Pitfall>
+<oops:Code>P39</oops:Code><oops:Name>Ambiguous namespace</oops:Name>
+<oops:Description>This pitfall consists in declaring neither the ontology URI nor the xml:base namespace. If this is the case, the ontology namespace is matched to the file location. This situation is not desirable, as the location of a file might change while the ontology should remain stable, as proposed in [12].	</oops:Description>
+<oops:Importance>Critical</oops:Importance>
+<oops:NumberAffectedElements>1</oops:NumberAffectedElements>
+</oops:Pitfall>
+</oops:OOPSResponse>

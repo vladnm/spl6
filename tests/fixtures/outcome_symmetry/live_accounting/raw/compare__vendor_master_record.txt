@@ -1,0 +1,1 @@
+outcomes([outcome(duplicate_detected, duplicate_vendor_exists, escalate), outcome(partial_match, incomplete_vendor_data, correct), outcome(stale_data, vendor_record_outdated, retry), outcome(access_denied, insufficient_permissions, escalate), outcome(match_timeout, external_system_unresponsive, retry), outcome(fraud_suspected, suspicious_discrepancy, notify)]).

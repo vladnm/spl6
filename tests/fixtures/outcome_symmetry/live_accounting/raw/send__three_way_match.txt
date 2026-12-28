@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, wrong_recipient_selected, correct),
+  outcome(duplicate_sent, duplicate_check_failed, notify),
+  outcome(incomplete_match, line_items_unreconciled, correct),
+  outcome(rejected_by_recipient, match_validation_failed, escalate),
+  outcome(stale_data_sent, source_documents_outdated, retry),
+  outcome(delivery_delayed, system_latency_exceeded, notify)
+]).

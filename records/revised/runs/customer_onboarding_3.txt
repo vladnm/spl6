@@ -1,0 +1,50 @@
+```prolog
+chain([
+  action(cu1,generate,customer,crm_system,customer_application,ar_clerk,'customer_application:generated'),
+  action(cu2,send,customer,crm_system,customer_application,ar_clerk,'customer_application:sent'),
+  action(cu3,receive,ar_clerk,ar_system,customer_application,customer,'customer_application:received'),
+  action(cu4,review,ar_clerk,ar_system,customer_application,customer,'customer_application:reviewed'),
+  action(cu5,send,ar_clerk,ar_system,customer_application,credit_agency,'customer_application:sent_for_assessment'),
+  action(cu6,receive,credit_agency,credit_bureau_system,customer_application,ar_clerk,'customer_application:received_for_assessment'),
+  action(cu7,generate,credit_agency,credit_bureau_system,credit_assessment,customer_application,'credit_assessment:generated'),
+  action(cu8,send,credit_agency,credit_bureau_system,credit_assessment,ar_clerk,'credit_assessment:sent'),
+  action(cu9,receive,ar_clerk,ar_system,credit_assessment,credit_agency,'credit_assessment:received'),
+  action(cu10,compare,ar_clerk,ar_system,customer_application,credit_assessment,'customer_application:assessed'),
+  action(cu11,send,ar_clerk,ar_system,customer_application,compliance_officer,'customer_application:sent_for_compliance_check'),
+  action(cu12,receive,compliance_officer,compliance_system,customer_application,ar_clerk,'customer_application:received_for_compliance_check'),
+  action(cu13,authenticate,compliance_officer,compliance_system,customer_application,customer,'customer_application:identity_authenticated'),
+  action(cu14,review,compliance_officer,compliance_system,customer_application,customer,'customer_application:compliance_reviewed'),
+  action(cu15,confirm,compliance_officer,compliance_system,customer_application,ar_clerk,'customer_application:compliance_confirmed'),
+  action(cu16,send,compliance_officer,compliance_system,customer_application,ar_clerk,'customer_application:sent_back'),
+  action(cu17,receive,ar_clerk,ar_system,customer_application,compliance_officer,'customer_application:received_back'),
+  action(cu18,send,ar_clerk,ar_system,customer_application,finance_manager,'customer_application:sent_for_approval'),
+  action(cu19,receive,finance_manager,ar_system,customer_application,ar_clerk,'customer_application:received_for_approval'),
+  action(cu20,review,finance_manager,ar_system,customer_application,ar_clerk,'customer_application:reviewed_for_approval'),
+  action(cu21,approve,finance_manager,ar_system,customer_application,ar_clerk,'customer_application:approved'),
+  action(cu22,generate,finance_manager,ar_system,customer_master,customer_application,'customer_master:generated'),
+  action(cu23,generate,finance_manager,ar_system,credit_limit,customer_master,'credit_limit:generated'),
+  action(cu24,activate,finance_manager,ar_system,customer_master,credit_limit,'customer_master:activated'),
+  action(cu25,send,finance_manager,ar_system,customer_master,ar_clerk,'customer_master:sent_for_notification'),
+  action(cu26,receive,ar_clerk,ar_system,customer_master,finance_manager,'customer_master:received_for_notification'),
+  action(cu27,notify,ar_clerk,ar_system,customer_master,customer,'customer:notified'),
+  action(cu28,send,ar_clerk,ar_system,customer_master,customer,'customer_master:sent_notification'),
+  action(cu29,receive,customer,crm_system,customer_master,ar_clerk,'customer_master:received_notification'),
+  action(cu30,archive,ar_clerk,ar_system,customer_application,customer_master,'customer_application:archived')
+]).
+
+entities([
+  customer-individual_person,
+  ar_clerk-individual_person,
+  credit_agency-organization,
+  compliance_officer-individual_person,
+  finance_manager-individual_person,
+  crm_system-system_component,
+  ar_system-system_component,
+  credit_bureau_system-system_component,
+  compliance_system-system_component,
+  customer_application-artifact,
+  credit_assessment-artifact,
+  customer_master-artifact,
+  credit_limit-artifact
+]).
+```

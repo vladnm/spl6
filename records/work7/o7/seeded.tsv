@@ -1,0 +1,3 @@
+domain	gate	arm	moved_step	object	dependent	recalled	new_findings	only_that_object
+clinical_trials	irb_approval_gate	approved	ct6a	irb_approval	ct6d	1	1	only_object
+incident_management	level1_fast_resolution_gate	approved	im15h2	client_concurrence	im15h5	1	1	only_object

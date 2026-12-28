@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_verified, quantity_mismatch, correct),
+  outcome(rejected, sales_order_cancelled, abort),
+  outcome(held_for_approval, credit_limit_exceeded, escalate),
+  outcome(stale_data, sales_order_not_synced, retry),
+  outcome(missing_reference, sales_order_not_found, notify),
+  outcome(locked, concurrent_edit_in_progress, retry)
+])

@@ -1,0 +1,43 @@
+Process: order to cash
+
+1. The customer generates the sales order, using the portal.
+2. The customer sends the sales order to the sales clerk, using the portal.
+3. The sales clerk receives the sales order from the customer, using the crm.
+4. The sales clerk generates the credit check (based on the sales order), using the crm.
+5. The sales clerk sends the credit check to the credit analyst, using the crm.
+6. The credit analyst receives the credit check from the sales clerk, using the erp system.
+7. The credit analyst compares the credit check, using the erp system.
+8. The credit analyst approves the credit check, using the erp system.
+   - If declined instead: the credit analyst generates the credit check decline notice (based on the credit check), using the erp system; then the credit analyst sends the credit check decline notice to the sales clerk, using the erp system; then the sales clerk receives the credit check decline notice from the credit analyst, using the erp system; the case ends here.
+9. The sales clerk sends the sales order to the sales manager, using the crm.
+10. The sales manager receives the sales order from the sales clerk, using the crm.
+11. The sales manager approves the sales order, using the crm.
+   - If declined instead: the sales manager generates the sales order decline notice (based on the sales order), using the crm; then the sales manager sends the sales order decline notice to the customer, using the crm; then the customer receives the sales order decline notice from the sales manager, using the crm; the case ends here.
+12. The warehouse clerk generates the delivery note (based on the sales order), using the wms.
+13. The warehouse clerk sends the delivery note to the shipping clerk, using the wms.
+14. The shipping clerk receives the delivery note from the warehouse clerk, using the wms.
+15. The shipping clerk reviews the delivery note (based on the sales order), using the wms.
+16. The shipping clerk sends the delivery note to the customer, using the wms.
+17. The customer receives the delivery note from the shipping clerk, using the wms.
+18. The ar clerk generates the sales invoice (based on the sales order), using the erp system.
+19. The ar clerk compares the sales invoice (based on the delivery note), using the erp system.
+20. The ar clerk sends the sales invoice to the customer, using the erp system.
+21. The customer receives the sales invoice from the ar clerk, using the erp system.
+22. The customer generates the customer remittance (based on the sales invoice), using the bank.
+23. The customer sends the customer remittance to the ar clerk, using the bank.
+24. The ar clerk receives the customer remittance from the customer, using the erp system.
+25. The ar clerk generates the customer receipt (based on the customer remittance), using the erp system.
+26. The ar clerk sends the customer receipt to the ar manager, using the erp system.
+27. The ar manager receives the customer receipt from the ar clerk, using the erp system.
+28. The ar manager reviews the customer receipt, using the erp system.
+29. The ar clerk generates the journal entry (based on the customer receipt), using the ledger system.
+30. The ar clerk sends the journal entry to the controller, using the ledger system.
+31. The controller receives the journal entry from the ar clerk, using the ledger system.
+32. The controller reviews the journal entry, using the ledger system.
+33. The controller sends the journal entry to the ledger system, using the ledger system.
+34. The sales manager generates the credit check outcome notice, using the crm.
+35. The sales manager sends the credit check outcome notice to the sales clerk, using the crm.
+36. The sales clerk receives the credit check outcome notice from the sales manager, using the crm.
+37. The sales manager generates the delivery note outcome notice, using the crm.
+38. The sales manager sends the delivery note outcome notice to the warehouse clerk, using the crm.
+39. The warehouse clerk receives the delivery note outcome notice from the sales manager, using the crm.

@@ -1,0 +1,35 @@
+digraph aristarchus_derivation {
+  rankdir=TB;
+  graph [fontname="Helvetica", labelloc=t, fontsize=14,
+         label="Rederiving Earth's motion: five observations drive an analogy → symmetry → elimination method chain to its heliocentric conclusions"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+         fillcolor="#eef3fb", color="#7a97c9"];
+  edge  [fontname="Helvetica", fontsize=9, color="#6b7a90"];
+
+  subgraph cluster_obs {
+    label="Observations recorded by the astronomer";
+    style="rounded,dashed"; color="#7a97c9"; fontname="Helvetica"; fontsize=11;
+    o1 [label="sun daily arc"];
+    o2 [label="moon daily arc"];
+    o3 [label="star-field daily arc"];
+    o4 [label="sun annual cycle"];
+    o5 [label="moon fixed face"];
+  }
+
+  analogy     [label="analogy\n[compare · detect · review]", fillcolor="#dfe8fb", color="#3b5bdb"];
+  h1          [label="common-cause hypothesis", fillcolor="#fff4d6", color="#d4a017"];
+  symmetry    [label="symmetry\n[modify · compare · confirm]", fillcolor="#dfe8fb", color="#3b5bdb"];
+  h2          [label="earth-rotation hypothesis", fillcolor="#fff4d6", color="#d4a017"];
+  elimination [label="elimination\n[compare · select · prune]", fillcolor="#dfe8fb", color="#3b5bdb"];
+  rival       [label="rival hypothesis:\nthe Sun orbits a stationary Earth (geocentric)", fillcolor="#f8d7da", color="#c0392b", style="rounded,filled,dashed"];
+  c1          [label="Earth rotates about its axis", fillcolor="#e8f5e9", color="#2e7d32"];
+  c2          [label="Earth orbits the Sun", fillcolor="#e8f5e9", color="#2e7d32"];
+  c3          [label="Moon does not self-rotate", fillcolor="#e8f5e9", color="#2e7d32"];
+
+  o1 -> analogy; o2 -> analogy; o3 -> analogy; o4 -> analogy; o5 -> analogy;
+  analogy -> h1 -> symmetry -> h2 -> elimination;
+  elimination -> rival [label="pruned", color="#c0392b", fontcolor="#c0392b", style=dashed];
+  elimination -> c1;
+  elimination -> c2;
+  elimination -> c3;
+}

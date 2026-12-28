@@ -1,0 +1,29 @@
+Process: month end close
+
+1. The ledger system generates the journal entry, using the gl system.
+2. The ledger system sends the journal entry to the accountant, using the gl system.
+3. The accountant receives the journal entry from the ledger system, using the gl system.
+4. The accountant reviews the journal entry, using the gl system.
+5. The accountant records the journal entry, using the gl system.
+6. The ledger system generates the reconciliation, using the gl system.
+7. The ledger system sends the reconciliation to the accountant, using the gl system.
+8. The accountant receives the reconciliation from the ledger system, using the gl system.
+9. The accountant reviews the reconciliation, using the gl system.
+10. The accountant generates the trial balance (based on the journal entry), using the gl system.
+11. The accountant compares the trial balance (based on the reconciliation), using the gl system.
+12. The accountant detects the trial balance (based on the reconciliation), using the gl system.
+13. The accountant generates the adjusting entry (based on the trial balance), using the gl system.
+14. The accountant records the adjusting entry, using the gl system.
+15. The accountant generates the trial balance (based on the adjusting entry), using the gl system.
+16. The accountant generates the financial statement (based on the trial balance), using the gl system.
+17. The accountant sends the financial statement to the finance manager, using the gl system.
+18. The finance manager receives the financial statement from the accountant, using the gl system.
+19. The finance manager reviews the financial statement, using the gl system.
+20. The finance manager approves the financial statement, using the gl system.
+   - If returned for correction instead: the finance manager sends the financial statement to the accountant, using the gl system; then the accountant receives the financial statement from the finance manager, using the gl system; then the accountant modifies the financial statement, using the gl system; then the accountant sends the financial statement to the finance manager, using the gl system; then the finance manager receives the financial statement from the accountant, using the gl system; then it comes back to step 20 for a new decision.
+21. The finance manager generates the financial statement decision notice (based on the financial statement), using the gl system.
+22. The finance manager sends the financial statement decision notice to the accountant, using the gl system.
+23. The accountant receives the financial statement decision notice from the finance manager, using the gl system.
+24. The finance manager sends the financial statement to the accountant, using the gl system.
+25. The accountant receives the financial statement from the finance manager, using the gl system.
+26. The accountant archives the financial statement, using the gl system.

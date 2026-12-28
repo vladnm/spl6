@@ -1,0 +1,2 @@
+B
+Description B keeps each role on its own system (the procurement officer on the procurement system, the AP clerk on the AP system) and sends corrected three-way matches back through finance-manager re-approval before payment, whereas A has roles switching systems inconsistently and lets corrections skip re-approval.

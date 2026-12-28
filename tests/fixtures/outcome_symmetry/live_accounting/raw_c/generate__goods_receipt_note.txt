@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_quantity, purchase_order_quantity_matches, correct),
+  outcome(wrong_vendor_linked, vendor_selection_correct, correct),
+  outcome(posted_to_wrong_period, accounting_period_open, correct),
+  outcome(incomplete_line_items, all_items_captured, retry),
+  outcome(unauthorized_generation, user_has_permission, escalate),
+  outcome(orphaned_record, purchase_order_reference_exists, abort)
+]).

@@ -1,0 +1,2 @@
+A
+Description A is more realistic because returning the approved reconciliation already communicates the controller's sign-off, whereas B adds a redundant separate decision notice that goes only to the treasurer, not to the analyst who archives the reconciliation.

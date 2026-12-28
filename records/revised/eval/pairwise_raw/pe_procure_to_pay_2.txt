@@ -1,0 +1,2 @@
+B
+Description B has the finance manager send an approval decision notice back to the AP clerk who prepared the three-way match, closing the communication loop as real organisations typically do, rather than informing the clerk only when the match is declined.

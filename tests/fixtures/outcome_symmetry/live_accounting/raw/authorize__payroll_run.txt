@@ -1,0 +1,8 @@
+outcomes([
+outcome(awaiting_second_signatory, dual_control_required, escalate),
+outcome(expired, authorisation_window_elapsed, retry),
+outcome(duplicate_authorisation, already_authorised, notify),
+outcome(privilege_denied, insufficient_authorisation_level, escalate),
+outcome(amount_mismatch, payroll_total_changed, correct),
+outcome(system_unavailable, banking_system_timeout, retry)
+])

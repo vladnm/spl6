@@ -1,0 +1,1 @@
+outcomes([outcome(wrong_amount,amount_matches,correct),outcome(received_late,within_deadline,notify),outcome(misclassified,category_correct,correct),outcome(credited_wrong_account,account_correct,escalate),outcome(partially_received,full_amount_transferred,retry),outcome(fraudulent_payment,payment_authentic,escalate)])

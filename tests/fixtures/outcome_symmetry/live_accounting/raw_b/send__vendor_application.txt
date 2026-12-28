@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, incorrect_officer_assigned, correct),
+  outcome(rejected_format, invalid_document_format, correct),
+  outcome(partially_sent, attachment_size_exceeded, retry),
+  outcome(delayed, erp_system_overload, retry),
+  outcome(flagged_suspicious, vendor_authentication_failed, escalate),
+  outcome(sent_unacknowledged, recipient_mailbox_full, notify)
+])

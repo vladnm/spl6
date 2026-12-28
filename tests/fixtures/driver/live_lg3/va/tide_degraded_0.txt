@@ -1,0 +1,1 @@
+chain([action(a1, select, agent, memory, source_case, none, 'domain:gravity_well'), action(a2, compare, agent, analogy, tide_source_case, at(agent, source_case), 'basis:causal_structure'), action(a3, generate, agent, analogy, tide_source_case, tide, 'output:unknown')])

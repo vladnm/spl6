@@ -1,0 +1,3 @@
+A
+
+Description A describes a logical and consistent approval workflow where the CFO returns the trial balance to the Controller and GL Accountant for correction, whereas Description B contains nonsensical steps involving unrelated roles (like vendors and sales clerks) and systems (like CRM and payroll) that have no place in a general ledger posting process.

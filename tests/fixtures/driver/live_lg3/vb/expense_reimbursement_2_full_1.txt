@@ -1,0 +1,1 @@
+chain([action(a1,generate,ap_clerk,ap_system,expense_payment,expense_report,'expense_payment:generated'),action(a2,send,ap_clerk,banking_system,expense_payment,employee,'expense_payment:disbursed')])

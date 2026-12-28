@@ -1,0 +1,14 @@
+Process: general ledger posting
+
+1. The ledger system generates the journal entry, using the gl system.
+2. The ledger system sends the journal entry to the accountant, using the gl system.
+3. The accountant receives the journal entry from the ledger system, using the gl system.
+4. The accountant generates the ledger account (based on the journal entry), using the gl system.
+5. The accountant compares the journal entry (based on the ledger account), using the gl system.
+6. The accountant generates the trial balance (based on the ledger account), using the gl system.
+7. The accountant sends the trial balance to the finance manager, using the gl system.
+8. The finance manager receives the trial balance from the accountant, using the gl system.
+9. The finance manager reviews the trial balance (based on the ledger account), using the gl system.
+10. The finance manager generates the trial balance outcome notice, using the gl system.
+11. The finance manager sends the trial balance outcome notice to the accountant, using the gl system.
+12. The accountant receives the trial balance outcome notice from the finance manager, using the gl system.

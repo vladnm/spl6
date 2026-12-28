@@ -1,0 +1,2 @@
+A
+Description A routes communication through the AR clerk and ends sensibly with the customer notification, whereas B ends with the customer sending "compliance check outcome" and "customer master outcome" notices to internal staff, which makes no sense for a customer to do.

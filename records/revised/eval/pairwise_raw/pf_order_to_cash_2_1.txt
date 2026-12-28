@@ -1,0 +1,2 @@
+A
+Description A routes communications through each actor's own system (the customer uses the portal, the sales clerk the CRM) and sends a decision notice after each approval, whereas B has the customer working directly in the internal CRM and ends with an odd delivery-note outcome notice from the controller to the warehouse clerk.

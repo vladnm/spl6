@@ -1,0 +1,1 @@
+outcome_oracle_response(key(send,payment),[outcome(misdirected,wrong_account_number,escalate),outcome(partial_amount_sent,insufficient_funds,correct),outcome(delayed,cutoff_time_missed,retry),outcome(rejected_by_bank,compliance_check_failed,escalate),outcome(currency_mismatch,wrong_currency_code,correct),outcome(fraud_flagged,sanctions_screening_hit,notify)]).

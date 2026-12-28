@@ -1,0 +1,8 @@
+outcomes([
+outcome(false_positive_flagged, name_matching_threshold_miscalibrated, correct),
+outcome(false_negative_missed, watchlist_data_incomplete, escalate),
+outcome(stale_watchlist_used, watchlist_update_current, retry),
+outcome(incomplete_screening, vendor_application_fields_complete, correct),
+outcome(unauthorized_generation, user_authorization_valid, abort),
+outcome(external_service_timeout, sanctions_api_available, retry)
+])

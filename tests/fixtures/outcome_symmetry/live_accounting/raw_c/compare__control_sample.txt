@@ -1,0 +1,1 @@
+outcomes([outcome(misaligned, population_mismatch, correct), outcome(access_denied, insufficient_permissions, escalate), outcome(format_incompatible, data_schema_mismatch, correct), outcome(timed_out, system_timeout, retry), outcome(outdated_criteria, control_test_superseded, notify), outcome(overwritten, concurrent_modification, retry)])

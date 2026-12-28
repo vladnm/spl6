@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_received, duplicate_check, notify),
+  outcome(incomplete_received, data_completeness, correct),
+  outcome(misdirected_received, correct_recipient, escalate),
+  outcome(outdated_received, statement_currency, retry),
+  outcome(unauthorized_received, access_permission, abort),
+  outcome(corrupted_format_received, file_format_valid, correct)
+])

@@ -1,0 +1,2 @@
+A
+A keeps the AR clerk as the customer's point of contact and sends decision notices to the clerk, whereas B has the customer deal directly with the finance manager on corrections and, oddly, generate "compliance check outcome" and "customer master outcome" notices for internal staff.

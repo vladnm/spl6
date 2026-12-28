@@ -1,0 +1,21 @@
+Process: internal controls audit
+
+1. The erp system generates the control sample.
+2. The erp system sends the control sample to the auditor.
+3. The auditor receives the control sample from the erp system, using the erp system.
+4. The auditor generates the control test (based on the control sample), using the erp system.
+5. The auditor compares the control sample (based on the control test), using the erp system.
+6. The auditor generates the control finding (based on the control test), using the erp system.
+7. The auditor sends the control finding to the audit manager, using the erp system.
+8. The audit manager receives the control finding from the auditor, using the erp system.
+9. The audit manager reviews the control finding, using the erp system.
+10. The audit manager sends the control finding to the auditor, using the erp system.
+11. The auditor receives the control finding from the audit manager, using the erp system.
+12. The auditor generates the audit report (based on the control finding), using the erp system.
+13. The auditor sends the audit report to the finance manager, using the erp system.
+14. The finance manager receives the audit report from the auditor, using the erp system.
+15. The finance manager reviews the audit report, using the erp system.
+16. The finance manager sends the audit report to the audit committee, using the erp system.
+17. The audit committee receives the audit report from the finance manager, using the erp system.
+18. The audit committee approves the audit report, using the erp system.
+   - If returned for correction instead: the compliance officer sends the customer, using the compliance system; then the credit manager receives the credit check decline notice from the credit check, using the ar system; then the ar clerk sends the customer application to the customer, using the ar system; then the payroll system receives the salary payment from the bank; then the finance manager modifies the purchase order decline notice (based on the purchase order), using the erp system; then the cost center manager sends the expense report decline notice to the employee, using the expense system; then the employee receives the expense report from the finance clerk, using the portal; then the procurement officer sends the vendor application to the vendor, using the erp system; then the finance manager receives the three way match from the ap clerk, using the erp system; then it comes back to step 18 for a new decision.

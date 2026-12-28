@@ -1,0 +1,8 @@
+outcomes([
+outcome(sample_outdated, control_sample_stale, correct),
+outcome(duplicate_generated, duplicate_test_exists, notify),
+outcome(incomplete_test, missing_required_fields, correct),
+outcome(sample_mismatch, population_sample_inconsistent, escalate),
+outcome(generation_timeout, erp_system_unresponsive, retry),
+outcome(generation_blocked, insufficient_permissions, abort)
+])

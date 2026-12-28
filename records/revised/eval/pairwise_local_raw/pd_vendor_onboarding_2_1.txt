@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly routes the vendor's interactions (such as receiving corrections and submitting documents) through the vendor portal, whereas Description B incorrectly has the vendor interacting directly with the ERP system and the bank verification system, which are typically internal tools not accessible to external vendors.

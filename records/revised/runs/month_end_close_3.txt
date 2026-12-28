@@ -1,0 +1,45 @@
+```prolog
+chain([
+  action(mc1,generate,ledger_system,gl_system,journal_entry,transaction_data,'journal_entry:generated'),
+  action(mc2,send,ledger_system,gl_system,journal_entry,accountant,'journal_entry:sent'),
+  action(mc3,receive,accountant,gl_system,journal_entry,ledger_system,'journal_entry:received'),
+  action(mc4,review,accountant,gl_system,journal_entry,ledger_system,'journal_entry:reviewed'),
+  action(mc5,record,accountant,gl_system,journal_entry,journal_entry,'journal_entry:recorded'),
+  action(mc6,generate,accountant,gl_system,trial_balance,journal_entry,'trial_balance:generated'),
+  action(mc7,generate,bank_system,banking_system,bank_statement,bank_transaction_data,'bank_statement:generated'),
+  action(mc8,send,bank_system,banking_system,bank_statement,accountant,'bank_statement:sent'),
+  action(mc9,receive,accountant,banking_system,bank_statement,bank_system,'bank_statement:received'),
+  action(mc10,compare,accountant,gl_system,trial_balance,bank_statement,'trial_balance:reconciled'),
+  action(mc11,generate,accountant,gl_system,reconciliation,trial_balance,'reconciliation:generated'),
+  action(mc12,detect,accountant,gl_system,discrepancy,reconciliation,'discrepancy:detected'),
+  action(mc13,generate,accountant,gl_system,adjusting_entry,discrepancy,'adjusting_entry:generated'),
+  action(mc14,record,accountant,gl_system,adjusting_entry,adjusting_entry,'adjusting_entry:recorded'),
+  action(mc15,generate,accountant,gl_system,trial_balance,adjusting_entry,'trial_balance:adjusted'),
+  action(mc16,generate,accountant,gl_system,financial_statement,trial_balance,'financial_statement:generated'),
+  action(mc17,send,accountant,gl_system,financial_statement,finance_manager,'financial_statement:sent'),
+  action(mc18,receive,finance_manager,gl_system,financial_statement,accountant,'financial_statement:received'),
+  action(mc19,review,finance_manager,gl_system,financial_statement,accountant,'financial_statement:reviewed'),
+  action(mc20,approve,finance_manager,gl_system,financial_statement,accountant,'financial_statement:approved'),
+  action(mc21,notify,finance_manager,gl_system,financial_statement,accountant,'financial_statement:notified'),
+  action(mc22,receive,accountant,gl_system,financial_statement,finance_manager,'financial_statement:received'),
+  action(mc23,archive,accountant,gl_system,financial_statement,finance_manager,'financial_statement:archived')
+]).
+
+entities([
+  ledger_system-system_component,
+  accountant-individual_person,
+  finance_manager-individual_person,
+  bank_system-system_component,
+  gl_system-system_component,
+  banking_system-system_component,
+  transaction_data-artifact,
+  bank_transaction_data-artifact,
+  journal_entry-artifact,
+  bank_statement-artifact,
+  trial_balance-artifact,
+  reconciliation-artifact,
+  discrepancy-artifact,
+  adjusting_entry-artifact,
+  financial_statement-artifact
+]).
+```

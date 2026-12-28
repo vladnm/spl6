@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_over_limit, approval_authority_exceeded, escalate),
+outcome(stuck_in_workflow, next_approver_unavailable, notify),
+outcome(approved_unsynced, integration_sync_failure, retry),
+outcome(locked_for_edit, concurrent_lock_held, retry),
+outcome(approved_with_budget_overrun, budget_insufficient, escalate),
+outcome(expired_before_approval, submission_deadline_passed, correct)
+])

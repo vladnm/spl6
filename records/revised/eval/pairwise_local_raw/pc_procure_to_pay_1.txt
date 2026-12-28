@@ -1,0 +1,3 @@
+A
+
+Description A follows a logical and coherent sequence of actions involving the correct roles (procurement officer, AP clerk, treasurer) and documents (purchase requisition, purchase order, invoice, payment) for a procure-to-pay process, whereas Description B contains nonsensical steps involving unrelated roles (payroll officer, HR clerk) and documents (timesheets, customer verifications) that do not belong in this specific workflow.

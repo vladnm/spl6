@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly depicts the procurement officer using their own procurement system to receive and modify documents, whereas Description B incorrectly assigns the procurement officer to use the ERP system for these specific tasks.

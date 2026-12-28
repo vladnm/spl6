@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes the generation and communication of a formal "vendor verification decision notice" (steps 29-31) to the procurement officer before the vendor master record is created, which is a standard audit and communication requirement in enterprise ERP workflows that Description A omits.

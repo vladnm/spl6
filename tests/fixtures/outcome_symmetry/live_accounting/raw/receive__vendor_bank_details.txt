@@ -1,0 +1,8 @@
+outcomes([
+outcome(fraudulent_details_submitted, vendor_identity_verified, escalate),
+outcome(incomplete_details, mandatory_fields_complete, correct),
+outcome(duplicate_details, uniqueness_check, notify),
+outcome(mismatched_account_holder, name_matches_vendor_record, correct),
+outcome(unauthorized_change_request, request_authenticated, escalate),
+outcome(invalid_format, format_valid, retry)
+])

@@ -1,0 +1,1 @@
+outcomes([outcome(misapplied,correct_invoice_matched,correct),outcome(underpaid,full_amount_received,escalate),outcome(overpaid,exact_amount_expected,notify),outcome(wrong_currency,currency_matches,correct),outcome(unreconciled,remittance_info_matched,correct),outcome(reversed,funds_cleared,escalate)]).

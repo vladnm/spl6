@@ -1,0 +1,2 @@
+A
+Description A keeps the vendor on the vendor portal and routes corrections through the procurement officer, whereas B has the vendor working directly in the internal ERP and bank verification systems and adds an illogical sanctions-screening notice from finance after everything has been archived.

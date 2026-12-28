@@ -1,0 +1,2 @@
+A
+Description A sends CFO-returned corrections back through the finance manager who reviewed the statement, keeping the chain of review intact, and it closes with a formal decision notice, whereas B skips that reviewer and never communicates the outcome.

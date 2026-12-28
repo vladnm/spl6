@@ -1,0 +1,17 @@
+Process: month end close
+
+1. The ledger system generates the journal entry, using the gl system.
+2. The ledger system sends the journal entry to the accountant, using the gl system.
+3. The accountant receives the journal entry from the ledger system, using the gl system.
+4. The ledger system generates the reconciliation, using the gl system.
+5. The ledger system sends the reconciliation to the accountant, using the gl system.
+6. The accountant receives the reconciliation from the ledger system, using the gl system.
+7. The accountant generates the trial balance (based on the journal entry), using the gl system.
+8. The accountant compares the trial balance (based on the reconciliation), using the gl system.
+9. The accountant generates the adjusting entry (based on the trial balance), using the gl system.
+10. The accountant compares the trial balance (based on the adjusting entry), using the gl system.
+11. The accountant generates the financial statement (based on the trial balance), using the gl system.
+12. The accountant sends the financial statement to the finance manager, using the gl system.
+13. The finance manager receives the financial statement from the accountant, using the gl system.
+14. The finance manager reviews the financial statement, using the gl system.
+15. The finance manager approves the financial statement, using the gl system.

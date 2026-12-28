@@ -1,0 +1,24 @@
+Process: expense reimbursement
+
+1. The employee generates the expense claim, using the expense system.
+2. The employee sends the expense claim to the expense system, using the expense system.
+3. The expense system receives the expense claim from the employee.
+   - Control on this step (by the expense system): concurrent review in progress. If the expense claim is duplicate review conflict instead, the case is closed.
+4. The expense system generates the expense payment (based on the expense claim).
+   - Control on this step (by the expense system): customer authorization valid. If the expense payment is unauthorized order instead, the case is escalated to a decision-maker and waits until it is resolved.
+5. The expense system sends the expense payment to the employee.
+   - Control on this step (by the expense system): clerk authorization invalid. If the expense payment is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): period alignment. If the expense payment is received wrong period instead, the expense payment is corrected and the step is repeated.
+6. The employee receives the expense payment from the expense system, using the expense system.
+   - Control on this step (by the employee): expense within policy limits. If the expense payment is policy violation flagged instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): tolerance threshold exceeded. If the expense payment is approved with variance instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): expense policy compliance. If the expense payment is policy violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The expense system generates the journal entry (based on the expense payment).
+   - Control on this step (by the expense system): receipt amount matches claim. If the journal entry is amount mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): full amount matched. If the journal entry is partial amount received instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the expense system): all accounts included. If the journal entry is incomplete coverage instead, the journal entry is corrected and the step is repeated.
+8. The expense system sends the journal entry to the ledger system.
+   - Control on this step (by the expense system): concurrent modification. If the journal entry is approval conflict instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): wms available. If the journal entry is system unresponsive instead, the case is closed.
+   - Control on this step (by the expense system): all accounts included. If the journal entry is sent incomplete instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the expense system): credit limit exceeds policy threshold. If the journal entry is activated with warnings instead, the case is escalated to a decision-maker and waits until it is resolved.

@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it includes critical operational steps such as the credit analyst importing external credit reports, the warehouse clerk receiving the order before generating a delivery note, and the AR manager explicitly approving the receipt before the journal entry is created, whereas Description B omits these necessary controls and logical handoffs.

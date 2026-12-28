@@ -1,0 +1,8 @@
+outcomes([
+  outcome(unbalanced, journal_entry_balanced, correct),
+  outcome(misclassified, account_mapping_correct, correct),
+  outcome(wrong_period, period_open, escalate),
+  outcome(orphaned, chart_of_accounts_reference_valid, correct),
+  outcome(incomplete, journal_entry_complete, retry),
+  outcome(unauthorized, accountant_has_permission, abort)
+])

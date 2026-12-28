@@ -1,0 +1,3 @@
+A
+
+Description A keeps the employee consistently on the portal and handles approval decisions with notices passed along the chain, whereas B has the employee suddenly using the ERP system in correction loops and adds an odd "payment outcome notice" from the finance manager after the process has already been archived.

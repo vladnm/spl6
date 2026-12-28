@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, wrong_recipient_address, correct),
+outcome(duplicated, duplicate_submission, correct),
+outcome(rejected, data_mismatch_with_po, correct),
+outcome(delayed, network_latency, retry),
+outcome(unacknowledged, recipient_unavailable, notify),
+outcome(corrupted, file_format_error, escalate)
+])

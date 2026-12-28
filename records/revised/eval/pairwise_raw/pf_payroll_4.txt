@@ -1,0 +1,3 @@
+B
+
+Description B includes realistic approval notifications to the employee and payroll officer and avoids A's odd steps, such as the payroll system modifying payments "using the banking system" and the bank sending a payroll run outcome notice after the run has already been archived.

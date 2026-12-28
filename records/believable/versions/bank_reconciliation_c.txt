@@ -1,0 +1,29 @@
+Process: bank reconciliation
+
+1. The banking system generates the bank statement (based on the accountant).
+2. The banking system sends the bank statement to the accountant.
+   - Control on this step (by the banking system): currency matches. If the bank statement is currency mismatch instead, the bank statement is corrected and the step is repeated.
+3. The accountant receives the bank statement from the banking system, using the banking system.
+   - Control on this step (by the accountant): recipient account invalid. If the bank statement is payment rejected instead, the bank statement is corrected and the step is repeated.
+4. The accountant generates the ledger record, using the ledger system.
+   - Control on this step (by the accountant): ledger fully posted. If the ledger record is stale data used instead, the step is repeated.
+5. The accountant compares the bank statement (based on the ledger record), using the ledger system.
+   - Control on this step (by the accountant): vendor master data incorrect. If the bank statement is wrong payee instead, the bank statement is corrected and the step is repeated.
+6. The accountant generates the reconciliation (based on the bank statement), using the ledger system.
+   - Control on this step (by the accountant): debit credit mismatch. If the reconciliation is unbalanced entry instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the accountant): debit credit mismatch. If the reconciliation is out of balance instead, the reconciliation is corrected and the step is repeated.
+7. The accountant sends the reconciliation to the treasurer, using the ledger system.
+   - Control on this step (by the accountant): employee identity verified. If the reconciliation is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): sender authorization valid. If the reconciliation is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The treasurer receives the reconciliation from the accountant, using the ledger system.
+   - Control on this step (by the treasurer): data integrity. If the reconciliation is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): analyst has permission. If the reconciliation is access denied instead, the case is closed.
+   - Control on this step (by the treasurer): payment run amount changed since review. If the reconciliation is stale data rejected instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the treasurer): control reference valid. If the reconciliation is unlinked control reference instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the treasurer): debits equal credits. If the reconciliation is received unbalanced instead, the reconciliation is corrected and the step is repeated.
+9. The treasurer reviews the reconciliation (based on the accountant), using the ledger system.
+   - Control on this step (by the treasurer): posting period open. If the reconciliation is received wrong period instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the treasurer): posting period open. If the reconciliation is received wrong period instead, the reconciliation is corrected and the step is repeated.
+10. The treasurer approves the reconciliation (based on the accountant), using the ledger system.
+   - Control on this step (by the treasurer): permission check. If the reconciliation is unauthorized record instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): permission check. If the reconciliation is unauthorized record instead, the case is escalated to a decision-maker and waits until it is resolved.

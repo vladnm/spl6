@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly models the hierarchical chain of command where the CFO returns work to the Controller (their direct report) rather than bypassing them to the GL Accountant, and it ensures the final decision notice is routed through the Controller to maintain proper reporting lines.

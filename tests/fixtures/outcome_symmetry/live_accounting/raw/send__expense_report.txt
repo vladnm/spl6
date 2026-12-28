@@ -1,0 +1,1 @@
+outcomes([outcome(duplicate_sent,idempotency_check_failed,correct),outcome(misrouted,recipient_address_correct,escalate),outcome(rejected_invalid_format,format_valid,correct),outcome(pending_authorization,approval_obtained,notify),outcome(attachment_missing,attachments_complete,correct),outcome(delayed_in_queue,portal_queue_available,retry)])

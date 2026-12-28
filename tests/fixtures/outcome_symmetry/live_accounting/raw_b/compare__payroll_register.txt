@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_reconciled, all_records_matched, correct),
+  outcome(misaligned, field_mapping_consistent, correct),
+  outcome(stale_comparison, timesheet_up_to_date, retry),
+  outcome(access_blocked, system_authorization_valid, escalate),
+  outcome(format_mismatch, file_format_compatible, correct),
+  outcome(comparison_timeout, system_responsive, retry)
+])

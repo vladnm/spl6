@@ -1,0 +1,145 @@
+Process: procure to pay
+
+1. The vendor master analyst generates the vendor master record (based on the vendor), using the erp system.
+2. The vendor master analyst compares the vendor master record (based on the vendor), using the erp system.
+   - Control on this step (by the vendor master analyst): idempotency check passed. If the vendor master record is duplicate posted instead, the vendor master record is corrected and the step is repeated.
+3. The vendor master analyst sends the vendor master record to the finance manager, using the erp system.
+   - Control on this step (by the vendor master analyst): recipient identity verified. If the vendor master record is misdirected instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The finance manager receives the vendor master record from the vendor master analyst, using the erp system.
+   - Control on this step (by the finance manager): debits equal credits. If the vendor master record is received unbalanced instead, the vendor master record is corrected and the step is repeated.
+5. The finance manager approves the vendor master record (based on the vendor master analyst), using the erp system.
+   - Control on this step (by the finance manager): currency configuration correct. If the vendor master record is currency mismatch instead, the vendor master record is corrected and the step is repeated.
+6. The cost center manager generates the purchase requisition (based on the finance manager), using the erp system.
+7. The cost center manager sends the purchase requisition to the finance manager, using the erp system.
+   - Control on this step (by the cost center manager): idempotency check passed. If the purchase requisition is duplicate posted instead, the purchase requisition is corrected and the step is repeated.
+8. The finance manager receives the purchase requisition from the cost center manager, using the erp system.
+   - Control on this step (by the finance manager): incomplete supporting documents. If the purchase requisition is partial review instead, the purchase requisition is corrected and the step is repeated.
+9. The finance manager approves the purchase requisition (based on the cost center manager), using the erp system.
+   - Control on this step (by the finance manager): wrong recipient selected. If the purchase requisition is misrouted instead, the purchase requisition is corrected and the step is repeated.
+10. The procurement officer generates the purchase order (based on the purchase requisition), using the procurement system.
+11. The procurement officer sends the purchase order to the finance manager, using the procurement system.
+12. The finance manager receives the purchase order from the procurement officer, using the erp system.
+   - Control on this step (by the finance manager): idempotency check passed. If the purchase order is duplicate posted instead, the purchase order is corrected and the step is repeated.
+   - Control on this step (by the finance manager): quantity mismatch. If the purchase order is partial match only instead, the purchase order is corrected and the step is repeated.
+13. The finance manager approves the purchase order (based on the procurement officer), using the erp system.
+   - Control on this step (by the finance manager): data integrity check failed. If the purchase order is corrupted instead, the case is closed.
+   - Control on this step (by the finance manager): posting period open. If the purchase order is received wrong period instead, the purchase order is corrected and the step is repeated.
+   - Control on this step (by the finance manager): clerk has permission. If the purchase order is generated unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): idempotency check passed. If the purchase order is duplicate posted instead, the purchase order is corrected and the step is repeated.
+   - Control on this step (by the finance manager): unique customer key enforced. If the purchase order is duplicate record created instead, the case is closed.
+14. The procurement officer sends the purchase order to the vendor, using the procurement system.
+15. The vendor receives the purchase order from the procurement officer.
+   - Control on this step (by the vendor): subset accounts matched. If the purchase order is partially tied out instead, the purchase order is corrected and the step is repeated.
+   - Control on this step (by the vendor): sender authorized. If the purchase order is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+16. The procurement officer sends the purchase order to the ap clerk, using the procurement system.
+17. The ap clerk receives the purchase order from the procurement officer, using the ap system.
+   - Control on this step (by the ap clerk): sender authorized. If the purchase order is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): severity mapping incorrect. If the purchase order is misclassified instead, the purchase order is corrected and the step is repeated.
+18. The receiving clerk generates the goods receipt note (based on the vendor), using the erp system.
+19. The receiving clerk sends the goods receipt note to the ap clerk, using the erp system.
+20. The ap clerk receives the goods receipt note from the receiving clerk, using the ap system.
+   - Control on this step (by the ap clerk): employee identity verified. If the goods receipt note is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+21. The vendor generates the vendor invoice.
+   - Control on this step (by the vendor): amount calculation correct. If the vendor invoice is overpaid instead, the case is escalated to a decision-maker and waits until it is resolved.
+22. The vendor sends the vendor invoice to the ap clerk.
+23. The ap clerk receives the vendor invoice from the vendor, using the ap system.
+   - Control on this step (by the ap clerk): sender authorization. If the vendor invoice is received unauthorized instead, the case is closed.
+24. The ap clerk generates the invoice coding (based on the vendor invoice), using the ap system.
+   - Control on this step (by the ap clerk): customer account unblocked. If the invoice coding is blocked by credit hold instead, the case is escalated to a decision-maker and waits until it is resolved.
+25. The ap clerk reviews the invoice coding (based on the vendor invoice), using the ap system.
+   - Control on this step (by the ap clerk): data completeness. If the invoice coding is received incomplete instead, the invoice coding is corrected and the step is repeated.
+26. The ap clerk compares the vendor invoice (based on the vendor master record), using the ap system.
+   - Control on this step (by the ap clerk): recipient address correct. If the vendor invoice is sent to wrong recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+27. The ap clerk compares the purchase order (based on the goods receipt note), using the ap system.
+   - Control on this step (by the ap clerk): all accounts included. If the purchase order is sent incomplete instead, the purchase order is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): sender verified. If the purchase order is unauthorized sender instead, the case is escalated to a decision-maker and waits until it is resolved.
+28. The ap clerk compares the vendor invoice (based on the purchase order), using the ap system.
+   - Control on this step (by the ap clerk): source payment reference missing. If the vendor invoice is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+29. The ap clerk generates the three way match (based on the vendor invoice), using the ap system.
+   - Control on this step (by the ap clerk): receipt amount matches claim. If the three way match is amount mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): match exception flagged. If the three way match is held for review instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): all accounts included. If the three way match is incomplete instead, the three way match is corrected and the step is repeated.
+30. The ap clerk sends the three way match to the finance manager, using the ap system.
+   - Control on this step (by the ap clerk): account code valid. If the three way match is rejected by gl instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): within deadline. If the three way match is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+   - Control on this step (by the ap clerk): sender authenticated. If the three way match is received unauthorized instead, the case is closed.
+   - Control on this step (by the ap clerk): format compatible. If the three way match is received wrong format instead, the three way match is corrected and the step is repeated.
+31. The finance manager receives the three way match from the ap clerk, using the erp system.
+   - Control on this step (by the finance manager): vendor alias not captured. If the three way match is false negative match instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): sender permission. If the three way match is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): vendor registered. If the three way match is vendor unverified instead, the case is escalated to a decision-maker and waits until it is resolved.
+32. The finance manager approves the three way match (based on the ap clerk), using the erp system.
+   - Control on this step (by the finance manager): applicant identity unverified. If the three way match is identity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): three way match incomplete. If the three way match is partially matched instead, the three way match is corrected and the step is repeated.
+33. The finance manager sends the three way match to the treasury analyst, using the erp system.
+   - Control on this step (by the finance manager): sanctions list match. If the three way match is compliance hold triggered instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): transaction atomicity maintained. If the three way match is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): concurrent review session. If the three way match is duplicate approval instead, the case is closed.
+   - Control on this step (by the finance manager): account code valid. If the three way match is rejected by gl instead, the three way match is corrected and the step is repeated.
+34. The treasury analyst receives the three way match from the finance manager, using the banking system.
+   - Control on this step (by the treasury analyst): debit credit mismatch. If the three way match is unbalanced entry instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the treasury analyst): recipient authorization verified. If the three way match is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): sender permissions invalid. If the three way match is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+35. The treasury analyst generates the payment run (based on the three way match), using the banking system.
+   - Control on this step (by the treasury analyst): match validation failed. If the payment run is rejected by recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): debits equal credits. If the payment run is out of balance instead, the payment run is corrected and the step is repeated.
+36. The treasury analyst sends the payment run to the treasurer, using the banking system.
+   - Control on this step (by the treasury analyst): sample population alignment. If the payment run is mismatched population instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): population sample inconsistent. If the payment run is sample mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): stale report version. If the payment run is version conflict instead, the case is closed.
+   - Control on this step (by the treasury analyst): severity mapping incorrect. If the payment run is misclassified instead, the payment run is corrected and the step is repeated.
+   - Control on this step (by the treasury analyst): sender authorized. If the payment run is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): recipient authorized. If the payment run is unauthorized receipt instead, the case is escalated to a decision-maker and waits until it is resolved.
+37. The treasurer receives the payment run from the treasury analyst, using the banking system.
+   - Control on this step (by the treasurer): request authenticated. If the payment run is unauthorized change request instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): approval not obtained. If the payment run is unauthorized generation instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): permission valid. If the payment run is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+38. The treasurer authorizes the payment run (based on the treasury analyst), using the banking system.
+   - Control on this step (by the treasurer): data integrity. If the payment run is content corrupted instead, the payment run is corrected and the step is repeated.
+   - Control on this step (by the treasurer): balance check passed. If the payment run is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): tax rules current. If the payment run is compliance violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+39. The treasurer sends the payment run to the treasury analyst, using the banking system.
+   - Control on this step (by the treasurer): unit price mismatch. If the payment run is price discrepancy instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): permission valid. If the payment run is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): timeliness. If the payment run is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+   - Control on this step (by the treasurer): timely delivery. If the payment run is delayed instead, the step is repeated.
+   - Control on this step (by the treasurer): payment terms not honored. If the payment run is early payment instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): timeliness. If the payment run is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+40. The treasury analyst receives the payment run from the treasurer, using the banking system.
+   - Control on this step (by the treasury analyst): source payment reference missing. If the payment run is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): insufficient permissions. If the payment run is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): submission deadline met. If the payment run is received late instead, the case is escalated to a decision-maker and waits until it is resolved.
+41. The treasury analyst generates the payment (based on the payment run), using the banking system.
+   - Control on this step (by the treasury analyst): expense within policy limits. If the payment is policy violation flagged instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): within approval limit. If the payment is blocked limit exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): clerk has permission. If the payment is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): chain of custody valid. If the payment is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+42. The treasury analyst sends the payment to the vendor, using the banking system.
+   - Control on this step (by the treasury analyst): amount consistency. If the payment is received mismatched instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): data integrity check failed. If the payment is corrupted instead, the case is closed.
+   - Control on this step (by the treasury analyst): all accounts included. If the payment is sent incomplete instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the treasury analyst): debit credit mismatch. If the payment is unbalanced entry instead, the payment is corrected and the step is repeated.
+43. The vendor receives the payment from the treasury analyst.
+   - Control on this step (by the vendor): idempotency check passed. If the payment is duplicate posted instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the vendor): data completeness. If the payment is received incomplete instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the vendor): customer record ambiguous. If the payment is duplicate identity instead, the case is escalated to a decision-maker and waits until it is resolved.
+44. The treasury analyst generates the remittance advice (based on the payment), using the banking system.
+   - Control on this step (by the treasury analyst): accounting period closed. If the remittance advice is wrong period posted instead, the remittance advice is corrected and the step is repeated.
+45. The treasury analyst sends the remittance advice to the vendor, using the banking system.
+46. The treasury analyst generates the cash disbursement journal (based on the payment), using the banking system.
+47. The ap clerk generates the journal entry (based on the payment), using the ledger system.
+48. The ap clerk sends the journal entry to the controller, using the ledger system.
+   - Control on this step (by the ap clerk): timeliness. If the journal entry is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+   - Control on this step (by the ap clerk): within authorization limit. If the journal entry is approval limit exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): receipt amount matches claim. If the journal entry is amount mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): po approved. If the journal entry is unauthorized po instead, the case is escalated to a decision-maker and waits until it is resolved.
+49. The controller receives the journal entry from the ap clerk, using the ledger system.
+   - Control on this step (by the controller): approval workflow bypassed. If the journal entry is created unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): amount calculation correct. If the journal entry is underpaid instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the controller): idempotency check failed. If the journal entry is duplicate approval instead, the case is closed.
+50. The controller reviews the journal entry (based on the ap clerk), using the ledger system.
+51. The controller sends the journal entry to the ledger system, using the ledger system.
+   - Control on this step (by the controller): recipient acceptance. If the journal entry is rejected by treasurer instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the controller): recipient address correct. If the journal entry is sent to wrong recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): format compatibility confirmed. If the journal entry is rejected by recipient system instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): period alignment. If the journal entry is received wrong period instead, the journal entry is corrected and the step is repeated.

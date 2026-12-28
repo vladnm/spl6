@@ -1,0 +1,1 @@
+outcomes([outcome(misdirected, wrong_recipient, escalate), outcome(delayed, timely_delivery, notify), outcome(incomplete, complete_content, correct), outcome(illegible, legible_format, retry), outcome(mismatched, correct_customer_reference, escalate), outcome(unauthorized, recipient_authorization, escalate)])

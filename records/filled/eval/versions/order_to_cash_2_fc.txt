@@ -1,0 +1,79 @@
+Process: order to cash
+
+1. The customer generates the sales order, using the portal.
+2. The customer sends the sales order to the sales clerk, using the portal.
+   - Control on this step (by the customer): source payment reference missing. If the sales order is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the customer): balance check passed. If the sales order is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The sales clerk receives the sales order from the customer, using the crm.
+   - Control on this step (by the sales clerk): approval workflow completed. If the sales order is unauthorized invoice instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the sales clerk): balance check passed. If the sales order is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The sales clerk generates the credit check (based on the sales order), using the crm.
+   - Control on this step (by the sales clerk): posting period open. If the credit check is received wrong period instead, the credit check is corrected and the step is repeated.
+5. The sales clerk sends the credit check to the credit analyst, using the crm.
+   - Control on this step (by the sales clerk): debits equal credits. If the credit check is received unbalanced instead, the credit check is corrected and the step is repeated.
+6. The credit analyst receives the credit check from the sales clerk, using the erp system.
+   - Control on this step (by the credit analyst): sender authorized. If the credit check is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the credit analyst): clerk authorized. If the credit check is unauthorized clerk instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The credit analyst compares the credit check, using the erp system.
+   - Control on this step (by the credit analyst): record not locked. If the credit check is record locked instead, the step is repeated.
+8. The credit analyst approves the credit check, using the erp system.
+   - Control on this step (by the credit analyst): debits equal credits. If the credit check is received unbalanced instead, the credit check is corrected and the step is repeated.
+   - If declined instead: the credit analyst generates the credit check decline notice (based on the credit check), using the erp system; then the credit analyst sends the credit check decline notice to the sales clerk, using the erp system; then the sales clerk receives the credit check decline notice from the credit analyst, using the erp system; the case ends here.
+9. The sales clerk sends the sales order to the sales manager, using the crm.
+   - Control on this step (by the sales clerk): tax id not validated. If the sales order is unverified vendor created instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the sales clerk): tax rules current. If the sales order is compliance violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The sales manager receives the sales order from the sales clerk, using the crm.
+   - Control on this step (by the sales manager): severity mapping incorrect. If the sales order is misclassified instead, the sales order is corrected and the step is repeated.
+   - Control on this step (by the sales manager): sender authorization. If the sales order is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+11. The sales manager approves the sales order, using the crm.
+   - If declined instead: the sales manager generates the sales order decline notice (based on the sales order), using the crm; then the sales manager sends the sales order decline notice to the customer, using the crm; then the customer receives the sales order decline notice from the sales manager, using the crm; the case ends here.
+12. The warehouse clerk generates the delivery note (based on the sales order), using the wms.
+13. The warehouse clerk sends the delivery note to the shipping clerk, using the wms.
+14. The shipping clerk receives the delivery note from the warehouse clerk, using the wms.
+   - Control on this step (by the shipping clerk): insufficient permissions. If the delivery note is unauthorized access instead, the case is closed.
+15. The shipping clerk reviews the delivery note (based on the sales order), using the wms.
+   - Control on this step (by the shipping clerk): source payment reference missing. If the delivery note is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the shipping clerk): account code valid. If the delivery note is rejected by gl instead, the delivery note is corrected and the step is repeated.
+16. The shipping clerk sends the delivery note to the customer, using the wms.
+17. The customer receives the delivery note from the shipping clerk, using the wms.
+   - Control on this step (by the customer): correct treasurer selected. If the delivery note is wrong recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+18. The ar clerk generates the sales invoice (based on the sales order), using the erp system.
+19. The ar clerk compares the sales invoice (based on the delivery note), using the erp system.
+20. The ar clerk sends the sales invoice to the customer, using the erp system.
+   - Control on this step (by the ar clerk): all items valid. If the sales invoice is partially sent instead, the case is escalated to a decision-maker and waits until it is resolved.
+21. The customer receives the sales invoice from the ar clerk, using the erp system.
+   - Control on this step (by the customer): suspicious entries detected. If the sales invoice is flagged for fraud instead, the case is escalated to a decision-maker and waits until it is resolved.
+22. The customer generates the customer remittance (based on the sales invoice), using the bank.
+23. The customer sends the customer remittance to the ar clerk, using the bank.
+   - Control on this step (by the customer): required fields present. If the customer remittance is received incomplete instead, the problem is recorded and the people concerned are notified; the case stops here.
+24. The ar clerk receives the customer remittance from the customer, using the erp system.
+25. The ar clerk generates the customer receipt (based on the customer remittance), using the erp system.
+26. The ar clerk sends the customer receipt to the ar manager, using the erp system.
+   - Control on this step (by the ar clerk): payment run unchanged since creation. If the customer receipt is stale data instead, the case is closed.
+27. The ar manager receives the customer receipt from the ar clerk, using the erp system.
+28. The ar manager reviews the customer receipt, using the erp system.
+29. The ar clerk generates the journal entry (based on the customer receipt), using the ledger system.
+   - Control on this step (by the ar clerk): amount correct. If the journal entry is overpaid instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): within approval limit. If the journal entry is blocked limit exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): sender authorization. If the journal entry is received unauthorized instead, the case is closed.
+30. The ar clerk sends the journal entry to the controller, using the ledger system.
+   - Control on this step (by the ar clerk): expense within policy limits. If the journal entry is policy violation flagged instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): all accounts included. If the journal entry is sent incomplete instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ar clerk): latest version submitted. If the journal entry is stale version instead, the step is repeated.
+   - Control on this step (by the ar clerk): debit credit equality. If the journal entry is unbalanced instead, the journal entry is corrected and the step is repeated.
+31. The controller receives the journal entry from the ar clerk, using the ledger system.
+   - Control on this step (by the controller): purchase order exists. If the journal entry is po not found instead, the case is closed.
+   - Control on this step (by the controller): amount calculation correct. If the journal entry is underpaid instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the controller): expense within policy. If the journal entry is policy violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+32. The controller reviews the journal entry, using the ledger system.
+33. The controller sends the journal entry to the ledger system, using the ledger system.
+   - Control on this step (by the controller): permission valid. If the journal entry is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): period open for posting. If the journal entry is locked period violation instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the controller): wrong recipient selected. If the journal entry is misrouted instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the controller): ledger account incomplete. If the journal entry is review blocked missing source data instead, the case is escalated to a decision-maker and waits until it is resolved.
+34. The sales manager generates the credit check outcome notice, using the crm.
+35. The sales manager sends the credit check outcome notice to the sales clerk, using the crm.
+36. The sales clerk receives the credit check outcome notice from the sales manager, using the crm.
+37. The sales manager generates the delivery note outcome notice, using the crm.
+38. The sales manager sends the delivery note outcome notice to the warehouse clerk, using the crm.
+39. The warehouse clerk receives the delivery note outcome notice from the sales manager, using the crm.

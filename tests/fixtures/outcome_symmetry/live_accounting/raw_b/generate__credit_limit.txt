@@ -1,0 +1,8 @@
+outcomes([
+outcome(misaligned_with_customer_profile, customer_master_stale, retry),
+outcome(limit_exceeds_policy_cap, policy_threshold_not_enforced, correct),
+outcome(unlinked_to_customer_account, customer_id_mismatch, correct),
+outcome(zero_value_generated, insufficient_financial_data, notify),
+outcome(conflicting_with_manual_override, override_flag_present, escalate),
+outcome(partially_generated, batch_job_interrupted, retry)
+]).

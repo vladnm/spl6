@@ -1,0 +1,8 @@
+outcomes([
+outcome(unauthorized_review, insufficient_permissions, escalate),
+outcome(stale_entry, concurrent_modification_by_ap_clerk, retry),
+outcome(missing_documentation, supporting_docs_absent, notify),
+outcome(misclassified_entry, wrong_account_code, correct),
+outcome(period_locked, accounting_period_closed, escalate),
+outcome(review_timeout, ledger_system_unresponsive, retry)
+])

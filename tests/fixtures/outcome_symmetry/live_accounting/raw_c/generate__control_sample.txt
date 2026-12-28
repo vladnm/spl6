@@ -1,0 +1,8 @@
+outcomes([
+outcome(biased_sample, sampling_criteria_valid, correct),
+outcome(undersized_sample, sample_size_sufficient, correct),
+outcome(wrong_population, population_scope_correct, correct),
+outcome(non_reproducible, random_seed_recorded, notify),
+outcome(stale_data_snapshot, data_snapshot_current, retry),
+outcome(unauthorized_scope, access_permissions_valid, escalate)
+])

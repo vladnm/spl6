@@ -1,0 +1,1 @@
+chain([action(r1,generate,auditor,erp_system,control_finding,control_test,'control_finding:generated')])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_wrong_recipient, recipient_address_correct, correct),
+  outcome(sent_with_corrupted_data, po_data_integrity, correct),
+  outcome(blocked_pending_approval, approval_complete, escalate),
+  outcome(delayed_in_transit, system_responsive, retry),
+  outcome(rejected_by_recipient, recipient_system_accepts, notify),
+  outcome(unauthorized_send, sender_authorized, abort)
+]).

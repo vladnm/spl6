@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes essential real-world steps such as external credit bureau checks, compliance verification, contract generation and confirmation, and final notification, whereas Description A is an oversimplified internal workflow that omits these critical regulatory and customer-facing interactions.

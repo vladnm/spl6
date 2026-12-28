@@ -1,0 +1,2 @@
+B
+Description B keeps each actor on the system they would actually use (the vendor works through the vendor portal, not the ERP or bank verification system) and routes corrections through the procurement officer as the vendor's point of contact, whereas A ends with an illogical sanctions outcome notice sent after everything is already archived.

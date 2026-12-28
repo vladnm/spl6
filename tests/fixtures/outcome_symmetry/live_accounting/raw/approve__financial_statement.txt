@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_exceptions, supporting_documentation_incomplete, correct),
+  outcome(approval_blocked, accounting_period_closed, escalate),
+  outcome(stale_data_conflict, statement_modified_by_accountant_concurrently, retry),
+  outcome(approval_reverted, out_of_balance_entries_detected, correct),
+  outcome(authority_exceeded, approval_threshold_requires_higher_role, escalate),
+  outcome(system_timeout, gl_system_unresponsive, retry)
+]).

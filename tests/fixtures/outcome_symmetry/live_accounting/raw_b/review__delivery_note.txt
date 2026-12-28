@@ -1,0 +1,8 @@
+outcomes([
+  outcome(quantity_mismatched, quantity_match, correct),
+  outcome(reference_missing, sales_order_exists, escalate),
+  outcome(data_stale, data_freshness, retry),
+  outcome(record_locked, record_available, retry),
+  outcome(access_denied, user_authorized, escalate),
+  outcome(system_unavailable, system_responsive, abort)
+])

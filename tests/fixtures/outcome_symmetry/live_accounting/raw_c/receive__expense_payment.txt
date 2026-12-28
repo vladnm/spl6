@@ -1,0 +1,8 @@
+outcomes([
+outcome(underpaid, amount_matches, correct),
+outcome(overpaid, amount_matches, escalate),
+outcome(misallocated, correct_account_assigned, correct),
+outcome(delayed, processed_timely, notify),
+outcome(currency_mismatch, currency_consistent, correct),
+outcome(unauthorized_claim, approval_valid, escalate)
+])

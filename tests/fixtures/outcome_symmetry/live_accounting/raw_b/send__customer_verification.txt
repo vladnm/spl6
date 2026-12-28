@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_wrong_recipient, counterpart_identity_verified, correct),
+  outcome(sent_incomplete, document_completeness_checked, correct),
+  outcome(delayed_in_queue, system_throughput_available, retry),
+  outcome(rejected_by_recipient, recipient_acceptance_policy_met, notify),
+  outcome(sent_unauthorized, clerk_authorization_valid, escalate),
+  outcome(partially_sent, attachment_integrity_verified, retry)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(review_blocked, erp_system_unavailable, retry),
+  outcome(stale_finding_data, finding_record_locked_by_another_user, retry),
+  outcome(mismatched_evidence, supporting_documents_missing, escalate),
+  outcome(unauthorized_override, auditor_segregation_of_duties_violated, abort),
+  outcome(silent_timeout, auditor_response_not_received, notify),
+  outcome(misclassified_status, workflow_state_transition_invalid, correct)
+])

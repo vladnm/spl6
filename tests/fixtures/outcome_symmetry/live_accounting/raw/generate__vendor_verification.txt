@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_generated, existing_verification_check_skipped, correct),
+outcome(generated_with_stale_data, vendor_application_updated_after_pull, retry),
+outcome(partially_generated, erp_system_timeout_during_process, retry),
+outcome(generated_wrong_vendor, vendor_application_mismatched, correct),
+outcome(generated_unauthorized, procurement_officer_permissions_insufficient, escalate),
+outcome(orphaned_verification, vendor_application_deleted_mid_process, abort)
+]).

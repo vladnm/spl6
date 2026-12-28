@@ -1,0 +1,8 @@
+outcomes([
+outcome(misdirected, correct_recipient, notify),
+outcome(incomplete, required_fields_present, correct),
+outcome(mismatched, po_match_exists, escalate),
+outcome(unauthorized_vendor, vendor_approved, abort),
+outcome(illegible, document_readable, retry),
+outcome(late_received, within_submission_deadline, notify)
+]).

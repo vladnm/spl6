@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_generated, incomplete_match_set, correct),
+outcome(held_for_review, match_exception_detected, escalate),
+outcome(over_tolerance, amount_variance_exceeds_threshold, escalate),
+outcome(empty_run, no_eligible_invoices, notify),
+outcome(underfunded, insufficient_funds, notify),
+outcome(expired, cutoff_passed, retry)
+])

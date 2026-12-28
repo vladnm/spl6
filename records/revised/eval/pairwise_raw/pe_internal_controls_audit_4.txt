@@ -1,0 +1,2 @@
+B
+Description B closes the feedback loop after each approval by notifying the person who submitted the report: the auditor hears back from the audit manager, and the audit manager hears back from the finance manager. In A, by contrast, the audit manager is never told the finance manager's decision.

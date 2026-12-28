@@ -1,0 +1,1 @@
+chain([action(r1,generate,tax_system,tax_system,tax_payment,tax_return,'tax_payment:generated'),action(r2,send,tax_system,tax_system,tax_payment,tax_authority,'tax_payment:sent')])

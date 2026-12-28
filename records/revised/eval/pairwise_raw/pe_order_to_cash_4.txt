@@ -1,0 +1,2 @@
+A
+Description B adds a redundant step where the credit manager generates and sends a separate "credit check decision notice" right before sending the approved credit check itself, duplicating the communication without adding value.

@@ -1,0 +1,3 @@
+B
+
+Description B sends corrections and the decision notice through the controller, which matches the usual reporting hierarchy, whereas A has the CFO bypass the controller and deal directly with the GL accountant.

@@ -1,0 +1,1 @@
+chain([compare(earth,earth_source_case)])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_received, incomplete_data_transfer, correct),
+outcome(mismatched_data, data_integrity_check, escalate),
+outcome(unauthorized_source, sender_authorization, abort),
+outcome(late_received, submission_deadline, notify),
+outcome(wrong_version, version_control, retry),
+outcome(pending_verification, approval_signature, notify)
+])

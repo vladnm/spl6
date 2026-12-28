@@ -1,0 +1,8 @@
+outcomes([
+  outcome(identity_mismatch, name_fields_differ, escalate),
+  outcome(document_expired, id_document_validity_lapsed, correct),
+  outcome(data_incomplete, required_fields_missing, retry),
+  outcome(source_unavailable, kyc_check_service_down, retry),
+  outcome(sanctions_flagged, watchlist_match_found, escalate),
+  outcome(format_invalid, input_schema_mismatch, abort)
+])

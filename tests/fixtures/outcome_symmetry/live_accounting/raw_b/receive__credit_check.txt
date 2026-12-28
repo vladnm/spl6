@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_wrong_account, customer_account_match, correct),
+outcome(received_incomplete, required_fields_present, correct),
+outcome(received_stale_data, data_freshness_valid, retry),
+outcome(received_unauthorized_sender, sender_authorization_valid, escalate),
+outcome(received_mismatched_reference, sales_order_reference_match, notify),
+outcome(system_timeout, erp_system_responsive, retry)
+]).

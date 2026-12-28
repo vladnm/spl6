@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_claim, duplicate_check_passed, notify),
+outcome(misclassified_claim, expense_category_correct, correct),
+outcome(claim_stuck_pending, workflow_routing_configured, escalate),
+outcome(incomplete_claim, required_fields_populated, correct),
+outcome(unauthorized_claim, policy_compliance_checked, abort),
+outcome(delayed_generation, system_response_timely, retry)
+])

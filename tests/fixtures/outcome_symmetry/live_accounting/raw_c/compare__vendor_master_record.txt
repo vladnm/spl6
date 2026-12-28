@@ -1,0 +1,1 @@
+outcomes([outcome(partial_match, field_mapping_incomplete, correct), outcome(stale_data, source_data_outdated, retry), outcome(access_denied, insufficient_permissions, escalate), outcome(mismatched_identifiers, identifier_inconsistent, correct), outcome(flagged_suspicious, fraud_pattern_detected, escalate), outcome(comparison_timeout, system_overload, retry)])

@@ -1,0 +1,3 @@
+A
+
+Description A describes a logical and consistent correction loop where the treasurer returns the reconciliation to the accountant for modification, whereas Description B introduces unrelated roles and systems (compliance, payroll, vendors) that do not belong in a standard bank reconciliation process.

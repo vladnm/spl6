@@ -1,0 +1,2 @@
+B
+Description B moves the approved document straight to the next step, whereas A adds a separate "decision notice" after every approval that duplicates the approved document being forwarded anyway.

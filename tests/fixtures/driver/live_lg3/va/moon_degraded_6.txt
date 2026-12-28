@@ -1,0 +1,1 @@
+chain([action(a1, compare, researcher, analogy, moon_source_case, unknown, 'slot:moon_phases'), action(a2, generate, researcher, analogy, moon_source_case, unknown, 'slot:tidal_cycle')])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_discrepancy, amount_mismatch, correct),
+  outcome(stale_register, data_modified_since_review, retry),
+  outcome(unauthorized_approval, approver_authority_invalid, escalate),
+  outcome(approval_timeout, system_unresponsive, retry),
+  outcome(locked_for_edit, concurrent_lock_held, retry),
+  outcome(compliance_hold, regulatory_check_failed, escalate)
+]).

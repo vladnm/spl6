@@ -1,0 +1,1 @@
+chain([action(a1, compare, researcher, analogy, comet, comet_source_case, 'source_case:dirty_snowball'), action(a2, generate, researcher, analogy, comet_source_case, comet, 'result:source_case_identified')])

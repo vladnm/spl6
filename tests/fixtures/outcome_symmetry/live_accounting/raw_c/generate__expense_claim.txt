@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misclassified, category_mapping_incorrect, correct),
+  outcome(incomplete, mandatory_fields_missing, correct),
+  outcome(policy_violating, expense_policy_check_failed, escalate),
+  outcome(unauthorized, approver_not_assigned, escalate),
+  outcome(mismatched_currency, exchange_rate_unavailable, retry),
+  outcome(orphaned, cost_center_invalid, notify)
+]).

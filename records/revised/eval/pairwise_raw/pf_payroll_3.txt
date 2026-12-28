@@ -1,0 +1,2 @@
+A
+Description A sends decision notices right after each approval (manager to employee, finance manager to payroll officer). Description B instead has the bank issue a "payroll run outcome notice" after the run is already archived, which is odd because the bank only handles the salary payment, not the internal payroll run.

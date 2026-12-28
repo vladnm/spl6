@@ -1,0 +1,1 @@
+chain([action(a1, compare, system, analogy_engine, comet_observation, source_cases, 'comparison:comet_vs_known_objects'), action(a2, select, system, analogy_engine, best_match, comparison_result, 'selection:closest_source_case'), action(a3, generate, system, analogy_engine, comet_source_case, best_match, 'result:comet_source_case_generated')])

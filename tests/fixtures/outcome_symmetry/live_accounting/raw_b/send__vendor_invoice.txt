@@ -1,0 +1,8 @@
+outcomes([
+outcome(misdirected, recipient_address_correct, correct),
+outcome(rejected, invoice_format_valid, correct),
+outcome(delayed, transmission_channel_available, retry),
+outcome(corrupted, data_integrity_maintained, retry),
+outcome(flagged_as_fraud, sender_identity_verified, escalate),
+outcome(unacknowledged, recipient_system_responsive, notify)
+]).

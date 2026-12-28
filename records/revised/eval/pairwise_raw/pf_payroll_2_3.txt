@@ -1,0 +1,2 @@
+A
+Description A keeps realistic controls: rework is routed back through the proper chain of hand-offs, each actor works in their own system (e.g., the payroll officer edits the payroll run in the payroll system, not the banking system), and decision notices follow each approval. B, by contrast, has the HR manager bypass the clerk and supervisor to

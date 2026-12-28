@@ -1,0 +1,1 @@
+outcomes([outcome(mismatched, data_fields_conflict, correct), outcome(missing_counterpart, vendor_record_not_found, abort), outcome(stale_data, source_record_outdated, retry), outcome(access_denied, insufficient_permissions, escalate), outcome(flagged_suspicious, anomaly_pattern_detected, escalate), outcome(record_locked, concurrent_edit_in_progress, retry)])

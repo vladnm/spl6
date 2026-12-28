@@ -1,0 +1,35 @@
+Process: internal controls audit
+
+1. The audit manager generates the audit plan, using the erp system.
+2. The audit manager sends the audit plan to the auditor, using the erp system.
+3. The auditor receives the audit plan from the audit manager, using the erp system.
+4. The auditor sends the audit plan to the erp system, using the erp system.
+5. The erp system receives the audit plan from the auditor.
+6. The erp system generates the control sample (based on the audit plan).
+7. The erp system sends the control sample to the auditor.
+8. The auditor receives the control sample from the erp system, using the erp system.
+9. The auditor generates the control test (based on the control sample), using the erp system.
+10. The auditor compares the control sample (based on the control test), using the erp system.
+11. The auditor detects the control exception (based on the control test), using the erp system.
+12. The auditor generates the control finding (based on the control exception), using the erp system.
+13. The auditor generates the audit report (based on the control finding), using the erp system.
+14. The auditor sends the audit report to the audit manager, using the erp system.
+15. The audit manager receives the audit report from the auditor, using the erp system.
+16. The audit manager reviews the audit report, using the erp system.
+17. The audit manager approves the audit report, using the erp system.
+   - If returned for correction instead: the audit manager sends the audit report to the auditor, using the erp system; then the auditor receives the audit report from the audit manager, using the erp system; then the auditor modifies the audit report, using the erp system; then the auditor sends the audit report to the audit manager, using the erp system; then the audit manager receives the audit report from the auditor, using the erp system; then it comes back to step 17 for a new decision.
+18. The audit manager generates the audit report decision notice (based on the audit report), using the erp system.
+19. The audit manager sends the audit report decision notice to the auditor, using the erp system.
+20. The auditor receives the audit report decision notice from the audit manager, using the erp system.
+21. The audit manager sends the audit report to the finance manager, using the erp system.
+22. The finance manager receives the audit report from the audit manager, using the erp system.
+23. The finance manager reviews the audit report, using the erp system.
+24. The finance manager approves the audit report, using the erp system.
+   - If returned for correction instead: the finance manager sends the audit report to the audit manager, using the erp system; then the audit manager receives the audit report from the finance manager, using the erp system; then the audit manager sends the audit report to the auditor, using the erp system; then the auditor receives the audit report from the audit manager, using the erp system; then the auditor modifies the audit report, using the erp system; then the auditor sends the audit report to the audit manager, using the erp system; then the audit manager receives the audit report from the auditor, using the erp system; then the audit manager sends the audit report to the finance manager, using the erp system; then the finance manager receives the audit report from the audit manager, using the erp system; then it comes back to step 24 for a new decision.
+25. The finance manager generates the audit report decision notice (based on the audit report), using the erp system.
+26. The finance manager sends the audit report decision notice to the audit manager, using the erp system.
+27. The audit manager receives the audit report decision notice from the finance manager, using the erp system.
+28. The finance manager generates the notification (based on the audit report), using the erp system.
+29. The finance manager sends the notification to the auditor, using the erp system.
+30. The auditor receives the notification from the finance manager, using the erp system.
+31. The auditor archives the audit report, using the audit archive.

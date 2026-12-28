@@ -1,0 +1,2 @@
+B
+Description B is more realistic: the employee consistently uses the portal, corrections and decision notices are routed back through the actual chain of handlers, and it avoids A's illogical final step of the finance manager sending a payment outcome notice

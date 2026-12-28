@@ -1,0 +1,1 @@
+outcomes([outcome(misrouted,approver_assignment_correct,correct),outcome(rejected_policy_violation,expense_policy_compliant,correct),outcome(incomplete_attachment,all_receipts_attached,retry),outcome(stuck_in_queue,approver_available,escalate),outcome(currency_mismatch,currency_code_valid,correct),outcome(wrong_period_posted,reporting_period_correct,correct)])

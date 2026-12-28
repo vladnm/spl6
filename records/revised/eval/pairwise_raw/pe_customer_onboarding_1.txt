@@ -1,0 +1,2 @@
+B
+Description B moves straight from approval to the next real action. Description A adds redundant "decision notice" steps that duplicate what already happens next: the finance manager sending the customer master,

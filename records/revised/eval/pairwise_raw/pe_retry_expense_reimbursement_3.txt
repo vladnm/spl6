@@ -1,0 +1,3 @@
+B
+
+Description B avoids the redundant steps in A, where the manager both sends a formal decision notice and separately notifies the employee of the same approval, and where finance sends an extra decision notice back to the manager even though the claim simply moves on to the cost center manager.

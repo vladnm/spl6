@@ -1,0 +1,8 @@
+outcomes([
+outcome(unbalanced_entry, debit_credit_mismatch, correct),
+outcome(wrong_period_posted, period_not_locked, correct),
+outcome(misclassified_account, account_mapping_invalid, correct),
+outcome(premature_generation, trial_balance_not_finalized, abort),
+outcome(stale_data_used, trial_balance_outdated, retry),
+outcome(unauthorized_entry, approval_missing, escalate)
+])

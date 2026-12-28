@@ -1,0 +1,8 @@
+outcomes([
+  outcome(unmatched_no_delivery_note, delivery_note_exists, escalate),
+  outcome(quantity_discrepancy, quantities_equal, correct),
+  outcome(wrong_delivery_note_linked, correct_reference_linked, correct),
+  outcome(comparison_timeout, erp_system_available, retry),
+  outcome(invoice_locked, record_unlocked, retry),
+  outcome(already_matched, not_already_matched, notify)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_verified, incomplete_timesheet_data, correct),
+outcome(fraudulently_altered, timesheet_integrity, escalate),
+outcome(duplicate_submission, uniqueness_constraint, notify),
+outcome(stuck_pending, hr_system_availability, retry),
+outcome(misattributed_hours, employee_identity_match, correct),
+outcome(policy_violation_detected, labor_rule_compliance, abort)
+]).

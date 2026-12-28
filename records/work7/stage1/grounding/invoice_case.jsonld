@@ -1,0 +1,30 @@
+{
+  "@context": {"@vocab": "http://schema.org/", "ex": "http://example.org/case#"},
+  "@graph": [
+    {"@id": "ex:supplier", "@type": "Organization", "name": "Supplier Ltd"},
+    {"@id": "ex:buyer", "@type": "Organization", "name": "Buyer plc"},
+    {"@id": "ex:clerk", "@type": "Person", "name": "AP clerk", "worksFor": {"@id": "ex:buyer"}},
+    {"@id": "ex:controller", "@type": "Person", "name": "Financial controller", "worksFor": {"@id": "ex:buyer"}},
+    {"@id": "ex:invoice1", "@type": "Invoice", "identifier": "INV-1",
+     "provider": {"@id": "ex:supplier"}, "customer": {"@id": "ex:buyer"},
+     "totalPaymentDue": {"@type": "PriceSpecification", "price": 1200, "priceCurrency": "EUR"}},
+    {"@id": "ex:invoice2", "@type": "Invoice", "identifier": "INV-2",
+     "provider": {"@id": "ex:supplier"}, "customer": {"@id": "ex:buyer"},
+     "totalPaymentDue": {"@type": "PriceSpecification", "price": 1200, "priceCurrency": "EUR"}},
+    {"@id": "ex:approval1", "@type": "AuthorizeAction", "agent": {"@id": "ex:controller"},
+     "object": {"@id": "ex:invoice1"}, "recipient": {"@id": "ex:clerk"},
+     "actionStatus": {"@id": "http://schema.org/CompletedActionStatus"}, "endTime": "2026-03-02T10:00:00Z"},
+    {"@id": "ex:payment1", "@type": "PayAction", "agent": {"@id": "ex:clerk"},
+     "recipient": {"@id": "ex:supplier"}, "object": {"@id": "ex:invoice1"},
+     "price": 1200, "priceCurrency": "EUR",
+     "actionStatus": {"@id": "http://schema.org/CompletedActionStatus"}, "startTime": "2026-03-03T09:00:00Z"},
+    {"@id": "ex:payment2", "@type": "PayAction", "agent": {"@id": "ex:clerk"},
+     "recipient": {"@id": "ex:supplier"}, "object": {"@id": "ex:invoice2"},
+     "price": 1200, "priceCurrency": "EUR",
+     "actionStatus": {"@id": "http://schema.org/CompletedActionStatus"}, "startTime": "2026-03-03T09:05:00Z"},
+    {"@id": "ex:payment3", "@type": "PayAction", "agent": {"@id": "ex:clerk"},
+     "recipient": {"@id": "ex:supplier"}, "object": {"@id": "ex:invoice1"},
+     "price": 1200, "priceCurrency": "EUR", "description": "duplicate payment of INV-1",
+     "actionStatus": {"@id": "http://schema.org/CompletedActionStatus"}, "startTime": "2026-03-04T09:00:00Z"}
+  ]
+}

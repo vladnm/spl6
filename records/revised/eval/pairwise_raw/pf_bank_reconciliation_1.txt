@@ -1,0 +1,2 @@
+A
+Description A explicitly ties the decision notice to the reconciliation it concerns, which reflects how a real approval notice depends on the document reviewed, while B leaves the outcome notice unconnected to any input.

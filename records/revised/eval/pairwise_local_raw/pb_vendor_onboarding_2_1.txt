@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it includes the necessary exception handling paths (such as returning applications for correction or declining them) that are standard in actual organizational processes, whereas Description B only describes the ideal "happy path" without any contingencies.

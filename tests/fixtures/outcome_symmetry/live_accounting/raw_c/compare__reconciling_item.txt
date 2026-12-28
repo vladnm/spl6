@@ -1,0 +1,1 @@
+outcomes([outcome(mismatched_amount, amount_within_tolerance, correct), outcome(record_not_found, ledger_record_exists, escalate), outcome(stale_snapshot, data_up_to_date, retry), outcome(access_denied, permission_granted, abort), outcome(comparison_timeout, system_responsive, retry), outcome(misclassified_item, category_mapping_correct, correct)]).

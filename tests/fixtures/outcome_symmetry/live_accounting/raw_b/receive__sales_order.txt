@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, wrong_recipient, correct),
+  outcome(mismatched, order_reference_invalid, correct),
+  outcome(incomplete, missing_line_items, retry),
+  outcome(unauthorized, customer_not_verified, escalate),
+  outcome(expired, order_validity_lapsed, abort),
+  outcome(misclassified, wrong_order_type, notify)
+])

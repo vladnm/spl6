@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_duplicate, idempotency_check, correct),
+outcome(received_wrong_customer, counterpart_identity_match, escalate),
+outcome(received_incomplete_data, data_completeness, correct),
+outcome(received_unauthorized, sender_authorization, escalate),
+outcome(received_system_mismatch, erp_record_exists, notify),
+outcome(received_delayed, timeliness_constraint, retry)
+]).

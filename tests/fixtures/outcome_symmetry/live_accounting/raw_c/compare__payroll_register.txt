@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_reconciled, all_records_matched, correct),
+  outcome(stale_comparison, timesheet_current, retry),
+  outcome(access_denied, system_permissions_valid, escalate),
+  outcome(data_corrupted, data_integrity_maintained, abort),
+  outcome(mismatched_period, pay_period_aligned, correct),
+  outcome(system_unavailable, payroll_system_online, retry)
+])

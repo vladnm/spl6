@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete, required_fields_present, correct),
+  outcome(delayed, system_responsive, retry),
+  outcome(misapplied, application_matches_customer, escalate),
+  outcome(unauthorized, clerk_authorized, abort),
+  outcome(stale, application_data_current, correct),
+  outcome(orphaned, application_reference_valid, notify)
+]).

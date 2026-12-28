@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_match, incomplete_data_set, correct),
+  outcome(mismatched_totals, balance_discrepancy, escalate),
+  outcome(timing_difference, unposted_transactions, retry),
+  outcome(format_incompatible, incompatible_file_format, correct),
+  outcome(access_denied, insufficient_permissions, escalate),
+  outcome(stale_data, outdated_ledger_record, retry)
+])

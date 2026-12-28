@@ -1,0 +1,2 @@
+B
+Description B closes the feedback loops by having approvers notify the submitter of their decision (manager to employee, finance manager to payroll officer), which is how real approval workflows typically keep requesters informed rather than leaving them unaware that their submission was approved.

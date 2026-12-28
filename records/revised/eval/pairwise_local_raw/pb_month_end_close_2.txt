@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes a conditional loop for corrections, acknowledging that financial statements are often returned for review and modification before final approval, whereas Description A depicts a linear process where approval always leads directly to archiving without the possibility of rejection.

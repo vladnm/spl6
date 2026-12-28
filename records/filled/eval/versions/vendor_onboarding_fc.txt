@@ -1,0 +1,39 @@
+Process: vendor onboarding
+
+1. The vendor generates the vendor application, using the erp system.
+2. The vendor sends the vendor application to the procurement officer, using the erp system.
+3. The procurement officer receives the vendor application from the vendor, using the erp system.
+   - Control on this step (by the procurement officer): account code valid. If the vendor application is rejected by gl instead, the vendor application is corrected and the step is repeated.
+4. The procurement officer sends the vendor application to the compliance officer, using the erp system.
+5. The compliance officer receives the vendor application from the procurement officer, using the erp system.
+   - Control on this step (by the compliance officer): debits equal credits. If the vendor application is received unbalanced instead, the vendor application is corrected and the step is repeated.
+6. The compliance officer generates the sanctions screening (based on the vendor application), using the erp system.
+   - Control on this step (by the compliance officer): recipient authentication. If the sanctions screening is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The compliance officer approves the sanctions screening (based on the vendor application), using the erp system.
+   - Control on this step (by the compliance officer): currency configuration correct. If the sanctions screening is currency mismatch instead, the sanctions screening is corrected and the step is repeated.
+   - Control on this step (by the compliance officer): access permission. If the sanctions screening is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - If declined instead: the compliance officer generates the sanctions screening decline notice (based on the sanctions screening), using the erp system; then the compliance officer sends the sanctions screening decline notice to the vendor, using the erp system; then the vendor receives the sanctions screening decline notice from the compliance officer, using the erp system; the case ends here.
+8. The compliance officer sends the sanctions screening to the procurement officer, using the erp system.
+   - Control on this step (by the compliance officer): idempotency check failed. If the sanctions screening is duplicate approval instead, the case is closed.
+9. The procurement officer receives the sanctions screening from the compliance officer, using the erp system.
+   - Control on this step (by the procurement officer): treasurer authorised. If the sanctions screening is rejected authoriser invalid instead, the sanctions screening is corrected and the step is repeated.
+10. The procurement officer generates the vendor verification (based on the vendor application), using the erp system.
+11. The procurement officer compares the vendor application (based on the vendor verification), using the erp system.
+   - Control on this step (by the procurement officer): name similarity threshold too low. If the vendor application is false positive match instead, the case is escalated to a decision-maker and waits until it is resolved.
+12. The procurement officer sends the vendor application to the finance manager, using the erp system.
+13. The finance manager receives the vendor application from the procurement officer, using the erp system.
+   - Control on this step (by the finance manager): format valid. If the vendor application is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+14. The finance manager approves the vendor application, using the erp system.
+   - If declined instead: the finance manager generates the vendor application decline notice (based on the vendor application), using the erp system; then the finance manager sends the vendor application decline notice to the vendor, using the erp system; then the vendor receives the vendor application decline notice from the finance manager, using the erp system; the case ends here.
+15. The finance manager sends the vendor application to the master data steward, using the erp system.
+16. The master data steward receives the vendor application from the finance manager, using the erp system.
+   - Control on this step (by the master data steward): tin matches vendor record. If the vendor application is tin mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+17. The master data steward generates the vendor master (based on the vendor application), using the erp system.
+   - Control on this step (by the master data steward): recipient authentication. If the vendor master is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the master data steward): control reference valid. If the vendor master is unlinked control reference instead, the vendor master is corrected and the step is repeated.
+   - Control on this step (by the master data steward): period parameter valid. If the vendor master is wrong period selected instead, the vendor master is corrected and the step is repeated.
+   - Control on this step (by the master data steward): sender verified. If the vendor master is unauthorized sender instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the master data steward): wrong recipient selected. If the vendor master is misrouted instead, the vendor master is corrected and the step is repeated.
+18. The master data steward activates the vendor master (based on the vendor application), using the erp system.
+   - Control on this step (by the master data steward): sender authorized. If the vendor master is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the master data steward): auditor authorization valid. If the vendor master is blocked permission denied instead, the case is escalated to a decision-maker and waits until it is resolved.

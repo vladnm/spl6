@@ -1,0 +1,1 @@
+chain([step(compare, earth_source_case, generate, earth_source_case_candidate, earth_reasoner)])

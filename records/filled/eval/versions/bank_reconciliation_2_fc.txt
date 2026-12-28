@@ -1,0 +1,46 @@
+Process: bank reconciliation
+
+1. The banking system generates the bank statement.
+2. The banking system sends the bank statement to the reconciliation analyst.
+   - Control on this step (by the banking system): balance check passed. If the bank statement is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The reconciliation analyst receives the bank statement from the banking system, using the banking system.
+   - Control on this step (by the reconciliation analyst): account not on hold. If the bank statement is generated on hold account instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The reconciliation analyst generates the ledger record (based on the bank statement), using the ledger system.
+   - Control on this step (by the reconciliation analyst): accountant unresponsive. If the ledger record is blocked instead, the case is escalated to a decision-maker and waits until it is resolved.
+5. The reconciliation analyst compares the bank statement (based on the ledger record), using the ledger system.
+   - Control on this step (by the reconciliation analyst): incomplete supporting documents. If the bank statement is partial review instead, the bank statement is corrected and the step is repeated.
+6. The reconciliation analyst generates the reconciling item (based on the bank statement), using the ledger system.
+   - Control on this step (by the reconciliation analyst): format valid. If the reconciling item is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the reconciliation analyst): unit price within tolerance. If the reconciling item is price mismatch instead, the reconciling item is corrected and the step is repeated.
+7. The reconciliation analyst compares the reconciling item (based on the ledger record), using the ledger system.
+   - Control on this step (by the reconciliation analyst): three way match tolerance exceeded. If the reconciling item is mismatched amount instead, the reconciling item is corrected and the step is repeated.
+8. The reconciliation analyst generates the reconciliation (based on the reconciling item), using the ledger system.
+   - Control on this step (by the reconciliation analyst): all sections present. If the reconciliation is received incomplete instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the reconciliation analyst): receipt amount matches claim. If the reconciliation is amount mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The reconciliation analyst sends the reconciliation to the treasurer, using the ledger system.
+   - Control on this step (by the reconciliation analyst): recipient not authorized. If the reconciliation is rejected instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the reconciliation analyst): vendor registered. If the reconciliation is vendor unverified instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The treasurer receives the reconciliation from the reconciliation analyst, using the ledger system.
+   - Control on this step (by the treasurer): unit price mismatch. If the reconciliation is price discrepancy instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): file format invalid. If the reconciliation is data corrupted instead, the case is closed.
+   - Control on this step (by the treasurer): debit credit equality. If the reconciliation is unbalanced instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the treasurer): officer has permission. If the reconciliation is unauthorized run instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): idempotency check passed. If the reconciliation is duplicate posted instead, the reconciliation is corrected and the step is repeated.
+11. The treasurer reviews the reconciliation, using the ledger system.
+   - Control on this step (by the treasurer): actor role authorized. If the reconciliation is unauthorized receipt instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): format compliance. If the reconciliation is invalid format instead, the reconciliation is corrected and the step is repeated.
+12. The treasurer sends the reconciliation to the controller, using the ledger system.
+   - Control on this step (by the treasurer): sender is authorized accountant. If the reconciliation is unauthorized source instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): all accounts included. If the reconciliation is incomplete instead, the reconciliation is corrected and the step is repeated.
+13. The controller receives the reconciliation from the treasurer, using the ledger system.
+   - Control on this step (by the controller): accounting period open. If the reconciliation is period closed instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): already sent. If the reconciliation is duplicate submission instead, the case is closed.
+   - Control on this step (by the controller): line items unreconciled. If the reconciliation is incomplete match instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the controller): idempotency check passed. If the reconciliation is duplicate posted instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the controller): approval threshold exceeded. If the reconciliation is held for approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+14. The controller approves the reconciliation, using the ledger system.
+   - Control on this step (by the controller): dual control threshold not met. If the reconciliation is partially authorised instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - If declined instead: the controller generates the reconciliation decline notice (based on the reconciliation), using the ledger system; then the controller sends the reconciliation decline notice to the reconciliation analyst, using the ledger system; then the reconciliation analyst receives the reconciliation decline notice from the controller, using the ledger system; the case ends here.
+15. The controller generates the reconciliation outcome notice, using the ledger system.
+16. The controller sends the reconciliation outcome notice to the reconciliation analyst, using the ledger system.
+17. The reconciliation analyst receives the reconciliation outcome notice from the controller, using the ledger system.

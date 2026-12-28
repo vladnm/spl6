@@ -1,0 +1,619 @@
+You are an experienced ontology engineer reviewing whether a published vocabulary is fit
+to describe a set of business processes.
+
+Below are (1) the terms of the vocabulary schema.org (its Action types, their properties and ActionStatusType), each as kind, name, domain, range and
+definition, and (2) twenty accounting processes, each step written as
+"id: actor verb object (tool; counterpart or input) -> result".
+
+Task: identify what these processes need to state about their steps that this vocabulary
+CANNOT express with its own terms (no extensions, no free text, no external
+vocabularies). Consider what an auditor would need to record about each step. List at
+most 15 findings, most important first, one per line, in the form:
+<what cannot be expressed><TAB><two or three example step ids><TAB><why the vocabulary's terms do not cover it>
+Then a line containing only END.
+
+(1) VOCABULARY TERMS
+class	AcceptAction			The act of committing to/adopting an object.\n\nRelated actions:\n\n* [[RejectAction]]: The antonym of AcceptAction.
+class	AchieveAction			The act of accomplishing something via previous efforts. It is an instantaneous action rather than an ongoing process.
+class	Action			An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with the help of an inanimate instrument. The execution of the action may produce
+class	ActivateAction			The act of starting or activating a device or application (e.g. starting a timer or turning on a flashlight).
+status	ActiveActionStatus			An in-progress action (e.g., while watching the movie, or driving to a location).
+class	AddAction			The act of editing by adding an object to a collection.
+class	AgreeAction			The act of expressing a consistency of opinion with the object. An agent agrees to/about an object (a proposition, topic or theme) with participants.
+class	AllocateAction			The act of organizing tasks/objects/events by associating resources to it.
+class	AppendAction			The act of inserting at the end if an ordered collection.
+class	ApplyAction			The act of registering to an organization/service without the guarantee to receive it.\n\nRelated actions:\n\n* [[RegisterAction]]: Unlike RegisterAction, ApplyAction has no guarantees that the applic
+class	ArriveAction			The act of arriving at a place. An agent arrives at a destination from a fromLocation, optionally with participants.
+class	AskAction			The act of posing a question / favor to someone.\n\nRelated actions:\n\n* [[ReplyAction]]: Appears generally as a response to AskAction.
+class	AssessAction			The act of forming one's opinion, reaction or sentiment.
+class	AssignAction			The act of allocating an action/event/task to some destination (someone or something).
+class	AuthenticateAction			The action of authenticating into a device or application.
+class	AuthorizeAction			The act of granting permission to an object.
+class	BefriendAction			The act of forming a personal connection with someone (object) mutually/bidirectionally/symmetrically.\n\nRelated actions:\n\n* [[FollowAction]]: Unlike FollowAction, BefriendAction implies that the c
+class	BookmarkAction			An agent bookmarks/flags/labels/tags/marks an object.
+class	BorrowAction			The act of obtaining an object under an agreement to return it at a later date. Reciprocal of LendAction.\n\nRelated actions:\n\n* [[LendAction]]: Reciprocal of BorrowAction.
+class	BuyAction			The act of giving money to a seller in exchange for goods or services rendered. An agent buys an object, product, or service from a seller for a price. Reciprocal of SellAction.
+class	CancelAction			The act of asserting that a future event/action is no longer going to happen.\n\nRelated actions:\n\n* [[ConfirmAction]]: The antonym of CancelAction.
+class	CheckAction			An agent inspects, determines, investigates, inquires, or examines an object's accuracy, quality, condition, or state.
+class	CheckInAction			The act of an agent communicating (service provider, social media, etc) their arrival by registering/confirming for a previously reserved service (e.g. flight check-in) or at a place (e.g. hotel), pos
+class	CheckOutAction			The act of an agent communicating (service provider, social media, etc) their departure of a previously reserved service (e.g. flight check-in) or place (e.g. hotel).\n\nRelated actions:\n\n* [[CheckI
+class	ChooseAction			The act of expressing a preference from a set of options or a large or unbounded set of choices/options.
+class	CommentAction			The act of generating a comment about a subject.
+class	CommunicateAction			The act of conveying information to another person via a communication medium (instrument) such as speech, email, or telephone conversation.
+status	CompletedActionStatus			An action that has already taken place.
+class	ConfirmAction			The act of notifying someone that a future event/action is going to happen as expected.\n\nRelated actions:\n\n* [[CancelAction]]: The antonym of ConfirmAction.
+class	ConsumeAction			The act of ingesting information/resources/food.
+class	ControlAction			An agent controls a device or application.
+class	CookAction			The act of producing/preparing food.
+class	CreateAction			The act of deliberately creating/producing/generating/building a result out of the agent.
+class	DeactivateAction			The act of stopping or deactivating a device or application (e.g. stopping a timer or turning off a flashlight).
+class	DeleteAction			The act of editing a recipient by removing one of its objects.
+class	DepartAction			The act of departing from a place. An agent departs from a fromLocation for a destination, optionally with participants.
+class	DisagreeAction			The act of expressing a difference of opinion with the object. An agent disagrees to/about an object (a proposition, topic or theme) with participants.
+class	DiscoverAction			The act of discovering/finding an object.
+class	DislikeAction			The act of expressing a negative sentiment about the object. An agent dislikes an object (a proposition, topic or theme) with participants.
+class	DonateAction			The act of providing goods, services, or money without compensation, often for philanthropic reasons.
+class	DownloadAction			The act of downloading an object.
+class	DrawAction			The act of producing a visual/graphical representation of an object, typically with a pen/pencil and paper as instruments.
+class	DrinkAction			The act of swallowing liquids.
+class	EatAction			The act of swallowing solid objects.
+class	EndorseAction			An agent approves/certifies/likes/supports/sanctions an object.
+class	ExerciseAction			The act of participating in exertive activity for the purposes of improving health and fitness.
+status	FailedActionStatus			An action that failed to complete. The action's error property and the HTTP return code contain more information about the failure.
+class	FilmAction			The act of capturing sound and moving images on film, video, or digitally.
+class	FindAction			The act of finding an object.\n\nRelated actions:\n\n* [[SearchAction]]: FindAction is generally lead by a SearchAction, but not necessarily.
+class	FollowAction			The act of forming a personal connection with someone/something (object) unidirectionally/asymmetrically to get updates polled from.\n\nRelated actions:\n\n* [[BefriendAction]]: Unlike BefriendAction,
+class	GiveAction			The act of transferring ownership of an object to a destination. Reciprocal of TakeAction.\n\nRelated actions:\n\n* [[TakeAction]]: Reciprocal of GiveAction.\n* [[SendAction]]: Unlike SendAction, Give
+class	IgnoreAction			The act of intentionally disregarding the object. An agent ignores an object.
+class	InformAction			The act of notifying someone of information pertinent to them, with no expectation of a response.
+class	InsertAction			The act of adding at a specific location in an ordered collection.
+class	InstallAction			The act of installing an application.
+class	InteractAction			The act of interacting with another person or organization.
+class	InviteAction			The act of asking someone to attend an event. Reciprocal of RsvpAction.
+class	JoinAction			An agent joins an event/group with participants/friends at a location.\n\nRelated actions:\n\n* [[RegisterAction]]: Unlike RegisterAction, JoinAction refers to joining a group/team of people.\n* [[Sub
+class	LeaveAction			An agent leaves an event / group with participants/friends at a location.\n\nRelated actions:\n\n* [[JoinAction]]: The antonym of LeaveAction.\n* [[UnRegisterAction]]: Unlike UnRegisterAction, LeaveAc
+class	LendAction			The act of providing an object under an agreement that it will be returned at a later date. Reciprocal of BorrowAction.\n\nRelated actions:\n\n* [[BorrowAction]]: Reciprocal of LendAction.
+class	LikeAction			The act of expressing a positive sentiment about the object. An agent likes an object (a proposition, topic or theme) with participants.
+class	ListenAction			The act of consuming audio content.
+class	LoginAction			The action of logging into a device or application.
+class	LoseAction			The act of being defeated in a competitive activity.
+class	MarryAction			The act of marrying a person.
+class	MoneyTransfer			The act of transferring money from one place to another place. This may occur electronically or physically.
+class	MoveAction			The act of an agent relocating to a place.\n\nRelated actions:\n\n* [[TransferAction]]: Unlike TransferAction, the subject of the move is a living Person or Organization rather than an inanimate objec
+class	OrderAction			An agent orders an object/product/service to be delivered/sent.
+class	OrganizeAction			The act of manipulating/administering/supervising/controlling one or more objects.
+class	PaintAction			The act of producing a painting, typically with paint and canvas as instruments.
+class	PayAction			An agent pays a price to a participant.
+class	PerformAction			The act of participating in performance arts.
+class	PhotographAction			The act of capturing still images of objects using a camera.
+class	PlanAction			The act of planning the execution of an event/task/action/reservation/plan to a future date.
+class	PlayAction			The act of playing/exercising/training/performing for enjoyment, leisure, recreation, competition or exercise.\n\nRelated actions:\n\n* [[ListenAction]]: Unlike ListenAction (which is under ConsumeAct
+class	PlayGameAction			The act of playing a video game.
+status	PotentialActionStatus			A description of an action that is supported.
+class	PreOrderAction			An agent orders a (not yet released) object/product/service to be delivered/sent.
+class	PrependAction			The act of inserting at the beginning if an ordered collection.
+class	QuoteAction			An agent quotes/estimates/appraises an object/product/service with a price at a location/store.
+class	ReactAction			The act of responding instinctively and emotionally to an object, expressing a sentiment.
+class	ReadAction			The act of consuming written content.
+class	ReceiveAction			The act of physically/electronically taking delivery of an object that has been transferred from an origin to a destination. Reciprocal of SendAction.\n\nRelated actions:\n\n* [[SendAction]]: The reci
+class	RegisterAction			The act of registering to be a user of a service, product or web page.\n\nRelated actions:\n\n* [[JoinAction]]: Unlike JoinAction, RegisterAction implies you are registering to be a user of a service,
+class	RejectAction			The act of rejecting to/adopting an object.\n\nRelated actions:\n\n* [[AcceptAction]]: The antonym of RejectAction.
+class	RentAction			The act of giving money in return for temporary use, but not ownership, of an object such as a vehicle or property. For example, an agent rents a property from a landlord in exchange for a periodic pa
+class	ReplaceAction			The act of editing a recipient by replacing an old object with a new object.
+class	ReplyAction			The act of responding to a question/message asked/sent by the object. Related to [[AskAction]].\n\nRelated actions:\n\n* [[AskAction]]: Appears generally as an origin of a ReplyAction.
+class	ReserveAction			Reserving a concrete object.\n\nRelated actions:\n\n* [[ScheduleAction]]: Unlike ScheduleAction, ReserveAction reserves concrete objects (e.g. a table, a hotel) towards a time slot / spatial allocatio
+class	ResetPasswordAction			The action of resetting the password of a device or application.
+class	ResumeAction			The act of resuming a device or application which was formerly paused (e.g. resume music playback or resume a timer).
+class	ReturnAction			The act of returning to the origin that which was previously received (concrete objects) or taken (ownership).
+class	ReviewAction			The act of producing a balanced opinion about the object for an audience. An agent reviews an object with participants resulting in a review.
+class	RsvpAction			The act of notifying an event organizer as to whether you expect to attend the event.
+class	ScheduleAction			Scheduling future actions, events, or tasks.\n\nRelated actions:\n\n* [[ReserveAction]]: Unlike ReserveAction, ScheduleAction allocates future actions (e.g. an event, a task, etc) towards a time slot 
+class	SearchAction			The act of searching for an object.\n\nRelated actions:\n\n* [[FindAction]]: SearchAction generally leads to a FindAction, but not necessarily.
+class	SeekToAction			This is the [[Action]] of navigating to a specific [[startOffset]] timestamp within a [[VideoObject]], typically represented with a URL template structure.
+class	SellAction			The act of taking money from a buyer in exchange for goods or services rendered. An agent sells an object, product, or service to a buyer for a price. Reciprocal of BuyAction.
+class	SendAction			The act of physically/electronically dispatching an object for transfer from an origin to a destination. Related actions:\n\n* [[ReceiveAction]]: The reciprocal of SendAction.\n* [[GiveAction]]: Unlik
+class	ShareAction			The act of distributing content to people for their amusement or edification.
+class	SolveMathAction			The action that takes in a math expression and directs users to a page potentially capable of solving/simplifying that expression.
+class	SubscribeAction			The act of forming a personal connection with someone/something (object) unidirectionally/asymmetrically to get updates pushed to.\n\nRelated actions:\n\n* [[FollowAction]]: Unlike FollowAction, Subsc
+class	SuspendAction			The act of momentarily pausing a device or application (e.g. pause music playback or pause a timer).
+class	TakeAction			The act of gaining ownership of an object from an origin. Reciprocal of GiveAction.\n\nRelated actions:\n\n* [[GiveAction]]: The reciprocal of TakeAction.\n* [[ReceiveAction]]: Unlike ReceiveAction, T
+class	TieAction			The act of reaching a draw in a competitive activity.
+class	TipAction			The act of giving money voluntarily to a beneficiary in recognition of services rendered.
+class	TrackAction			An agent tracks an object for updates.\n\nRelated actions:\n\n* [[FollowAction]]: Unlike FollowAction, TrackAction refers to the interest on the location of innanimates objects.\n* [[SubscribeAction]]
+class	TradeAction			The act of participating in an exchange of goods and services for monetary compensation. An agent trades an object, product or service with a participant in exchange for a one time or periodic payment
+class	TransferAction			The act of transferring/moving (abstract or concrete) animate or inanimate objects from one place to another.
+class	TravelAction			The act of traveling from a fromLocation to a destination by a specified mode of transport, optionally with participants.
+class	UnRegisterAction			The act of un-registering from a service.\n\nRelated actions:\n\n* [[RegisterAction]]: antonym of UnRegisterAction.\n* [[LeaveAction]]: Unlike LeaveAction, UnRegisterAction implies that you are unregi
+class	UpdateAction			The act of managing by changing/editing the state of the object.
+class	UseAction			The act of applying an object to its intended purpose.
+class	ViewAction			The act of consuming static visual content.
+class	VoteAction			The act of expressing a preference from a fixed/finite/structured set of choices/options.
+class	WantAction			The act of expressing a desire about the object. An agent wants an object.
+class	WatchAction			The act of consuming dynamic/moving visual content.
+class	WearAction			The act of dressing oneself in clothing.
+class	WinAction			The act of achieving victory in a competitive activity.
+class	WriteAction			The act of authoring written creative content.
+property	about	CommunicateAction	Thing	The subject matter of an object.
+property	actionAccessibilityRequirement	ConsumeAction	ActionAccessSpecification	A set of requirements that must be fulfilled in order to perform an Action. If more than one value is specified, fulfilling one set of requirements will allow the Action to be performed.
+property	actionOption	ChooseAction	Text,Thing	A sub property of object. The options subject to this action.
+property	actionProcess	Action	HowTo	Description of the process by which the action was performed.
+property	actionStatus	Action	ActionStatusType	Indicates the current disposition of the Action.
+property	additionalNumberOfGuests	RsvpAction	Number	If responding yes, the number of guests who will attend in addition to the invitee.
+property	agent	Action	Organization,Person	The direct performer or driver of the action (animate or inanimate). E.g. *John* wrote a book.
+property	amount	MoneyTransfer	MonetaryAmount,Number	The amount of money.
+property	audience	PlayAction	Audience	An intended audience, i.e. a group for whom something was created.
+property	beneficiaryBank	MoneyTransfer	BankOrCreditUnion,Text	A bank or bank’s branch, financial institution or international financial institution operating the beneficiary’s bank account or releasing funds for the beneficiary.
+property	borrower	LendAction	Person	A sub property of participant. The person that borrows the object being lent.
+property	buyer	SellAction	Organization,Person	A sub property of participant. The participant/person/organization that bought the object.
+property	candidate	VoteAction	Person	A sub property of object. The candidate subject of this action.
+property	collection	UpdateAction	Thing	A sub property of object. The collection target of the action.
+property	comment	RsvpAction	Comment	Comments, typically from users.
+property	course	ExerciseAction	Place	A sub property of location. The course where this action was taken.
+property	deliveryMethod	OrderAction,ReceiveAction,SendAction,TrackAction	DeliveryMethod	A sub property of instrument. The method of delivery.
+property	diet	ExerciseAction	Diet	A sub property of instrument. The diet used in this action.
+property	distance	ExerciseAction,TravelAction	Distance	The distance travelled, e.g. exercising or travelling.
+property	eduQuestionType	SolveMathAction	Text	For questions that are part of learning resources (e.g. Quiz), eduQuestionType indicates the format of question being given. Example: "Multiple choice", "Open ended", "Flashcard".
+property	endTime	Action	DateTime,Time	The endTime of something. For a reserved event or service (e.g. FoodEstablishmentReservation), the time that it is expected to end. For actions that span a period of time, when the action was performe
+property	endorsee	EndorseAction	Organization,Person	A sub property of participant. The person/organization being supported.
+property	entertainmentBusiness	PerformAction	EntertainmentBusiness	A sub property of location. The entertainment business where the action occurred.
+property	error	Action	Thing	For failed actions, more information on the cause of the failure. Consider using the Error type.
+property	event	InformAction,InviteAction,JoinAction,LeaveAction,PlayAction	Event	Upcoming or past event associated with this place, organization, or action.
+property	exerciseCourse	ExerciseAction	Place	A sub property of location. The course where this action was taken.
+property	exercisePlan	ExerciseAction	ExercisePlan	A sub property of instrument. The exercise plan used on this action.
+property	exerciseRelatedDiet	ExerciseAction	Diet	A sub property of instrument. The diet used in this action.
+property	exerciseType	ExerciseAction	Text	Type(s) of exercise or activity, such as strength training, flexibility training, aerobics, cardiac rehabilitation, etc.
+property	expectsAcceptanceOf	ConsumeAction	Offer	An Offer which must be accepted before the user can perform the Action. For example, the user may need to buy a movie before being able to watch it.
+property	followee	FollowAction	Organization,Person	A sub property of object. The person or organization being followed.
+property	foodEstablishment	CookAction	FoodEstablishment,Place	A sub property of location. The specific food establishment where the action occurred.
+property	foodEvent	CookAction	FoodEvent	A sub property of location. The specific food event where the action occurred.
+property	fromLocation	ExerciseAction,MoveAction,TransferAction	Place	A sub property of location. The original location of the object or the agent before the action.
+property	gameAvailabilityType	PlayGameAction	GameAvailabilityEnumeration,Text	Indicates the availability type of the game content associated with this action, such as whether it is a full version or a demo.
+property	inLanguage	CommunicateAction,WriteAction	Language,Text	The language of the content or performance or used in an action. Please use one of the language codes from the [IETF BCP 47 standard](http://tools.ietf.org/html/bcp47). See also [[availableLanguage]].
+property	instrument	Action	Thing	The object that helped the agent perform the action. E.g. John wrote a book with *a pen*.
+property	landlord	RentAction	Organization,Person	A sub property of participant. The owner of the real estate property.
+property	language	CommunicateAction,WriteAction	Language	A sub property of instrument. The language used on this action.
+property	lender	BorrowAction	Organization,Person	A sub property of participant. The person that lends the object being borrowed.
+property	location	Action	Place,PostalAddress,Text,VirtualLocation	The location of, for example, where an event is happening, where an organization is located, or where an action takes place.
+property	loser	WinAction	Person	A sub property of participant. The loser of the action.
+property	object	Action	Thing	The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn
+property	opponent	ExerciseAction	Person	A sub property of participant. The opponent on this action.
+property	option	ChooseAction	Text,Thing	A sub property of object. The options subject to this action.
+property	participant	Action	Organization,Person	Other co-agents that participated in the action indirectly. E.g. John wrote a book with *Steve*.
+property	price	DonateAction,TradeAction	Number,Text	The offer price of a product, or of a price component when attached to PriceSpecification and its subtypes.\n\nUsage guidelines:\n\n* Use the [[priceCurrency]] property (with standard formats: [ISO 42
+property	priceCurrency	DonateAction,TradeAction	Text	The currency of the price, or a price component when attached to [[PriceSpecification]] and its subtypes.\n\nUse standard formats: [ISO 4217 currency format](http://en.wikipedia.org/wiki/ISO_4217), e.
+property	priceSpecification	DonateAction,TradeAction	PriceSpecification	One or more detailed price specifications, indicating the unit price and delivery or payment charges.
+property	provider	Action	Organization,Person	The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the
+property	query	SearchAction	Text	A sub property of instrument. The query used on this action.
+property	question	AskAction	Question	A sub property of object. A question.
+property	realEstateAgent	RentAction	RealEstateAgent	A sub property of participant. The real estate agent involved in the action.
+property	recipe	CookAction	Recipe	A sub property of instrument. The recipe/instructions used to perform the action.
+property	recipient	AuthorizeAction,CommunicateAction,DonateAction,GiveAction,PayAction,ReturnAction,SendAction,TipAction	Audience,ContactPoint,Organization,Person	A sub property of participant. The participant who is at the receiving end of the action.
+property	replacee	ReplaceAction	Thing	A sub property of object. The object that is being replaced.
+property	replacer	ReplaceAction	Thing	A sub property of object. The object that replaces.
+property	result	Action	Thing	The result produced in the action. E.g. John wrote *a book*.
+property	resultComment	CommentAction,ReplyAction	Comment	A sub property of result. The Comment created or sent as a result of this action.
+property	resultReview	ReviewAction	Review	A sub property of result. The review that resulted in the performing of the action.
+property	rsvpResponse	RsvpAction	RsvpResponseType	The response (yes, no, maybe) to the RSVP.
+property	scheduledTime	PlanAction	Date,DateTime	The time the object is scheduled to.
+property	seller	BuyAction	Organization,Person	An entity which offers (sells / leases / lends / loans) the services / goods. A seller may also be a provider.
+property	sender	ReceiveAction	Audience,Organization,Person	A sub property of participant. The participant who is at the sending end of the action.
+property	sportsActivityLocation	ExerciseAction	SportsActivityLocation	A sub property of location. The sports activity location where this action occurred.
+property	sportsEvent	ExerciseAction	SportsEvent	A sub property of location. The sports event where this action occurred.
+property	sportsTeam	ExerciseAction	SportsTeam	A sub property of participant. The sports team that participated on this action.
+property	startOffset	SeekToAction	HyperTocEntry,Number	The start time of the clip expressed as the number of seconds from the beginning of the work.
+property	startTime	Action	DateTime,Time	The startTime of something. For a reserved event or service (e.g. FoodEstablishmentReservation), the time that it is expected to start. For actions that span a period of time, when the action was perf
+property	target	Action	EntryPoint,URL	Indicates a target EntryPoint, or url, for an Action.
+property	targetCollection	UpdateAction	Thing	A sub property of object. The collection target of the action.
+property	toLocation	ExerciseAction,InsertAction,MoveAction,TransferAction	Place	A sub property of location. The final location of the object or the agent after the action.
+property	vendor	BuyAction	Organization,Person	'vendor' is an earlier term for 'seller'.
+property	warrantyPromise	BuyAction,SellAction	WarrantyPromise	The warranty promise(s) included in the offer.
+property	winner	LoseAction	Person	A sub property of participant. The winner of the action.
+
+(2) PROCESSES
+PROCESS bank_reconciliation
+  br1: banking_system generate bank_statement (tool banking_system; counterpart or input accountant) -> bank_statement:generated
+  br2: banking_system send bank_statement (tool banking_system; counterpart or input accountant) -> bank_statement:sent
+  br3: accountant receive bank_statement (tool banking_system; counterpart or input banking_system) -> bank_statement:received
+  br4: accountant generate ledger_record (tool ledger_system; counterpart or input accountant) -> ledger_record:generated
+  br5: accountant compare bank_statement (tool ledger_system; counterpart or input ledger_record) -> bank_statement:compared_to_ledger
+  br6: accountant generate reconciliation (tool ledger_system; counterpart or input bank_statement) -> reconciliation:generated
+  br7: accountant send reconciliation (tool ledger_system; counterpart or input treasurer) -> reconciliation:sent
+  br8: treasurer receive reconciliation (tool ledger_system; counterpart or input accountant) -> reconciliation:received
+  br9: treasurer review reconciliation (tool ledger_system; counterpart or input accountant) -> reconciliation:reviewed
+  br10: treasurer approve reconciliation (tool ledger_system; counterpart or input accountant) -> reconciliation:approved
+PROCESS bank_reconciliation_2
+  br1: banking_system generate bank_statement (tool banking_system; counterpart or input reconciliation_analyst) -> bank_statement:generated
+  br2: banking_system send bank_statement (tool banking_system; counterpart or input reconciliation_analyst) -> bank_statement:sent
+  br3: reconciliation_analyst receive bank_statement (tool banking_system; counterpart or input banking_system) -> bank_statement:received
+  br4: reconciliation_analyst generate ledger_record (tool ledger_system; counterpart or input bank_statement) -> ledger_record:generated
+  br5: reconciliation_analyst compare bank_statement (tool ledger_system; counterpart or input ledger_record) -> bank_statement:compared_to_ledger
+  br6: reconciliation_analyst generate reconciling_item (tool ledger_system; counterpart or input bank_statement) -> reconciling_item:generated
+  br7: reconciliation_analyst compare reconciling_item (tool ledger_system; counterpart or input ledger_record) -> reconciling_item:investigated
+  br8: reconciliation_analyst generate reconciliation (tool ledger_system; counterpart or input reconciling_item) -> reconciliation:generated
+  br9: reconciliation_analyst send reconciliation (tool ledger_system; counterpart or input treasurer) -> reconciliation:sent
+  br10: treasurer receive reconciliation (tool ledger_system; counterpart or input reconciliation_analyst) -> reconciliation:received
+  br11: treasurer review reconciliation (tool ledger_system; counterpart or input reconciliation_analyst) -> reconciliation:reviewed
+  br12: treasurer send reconciliation (tool ledger_system; counterpart or input controller) -> reconciliation:sent_for_signoff
+  br13: controller receive reconciliation (tool ledger_system; counterpart or input treasurer) -> reconciliation:received
+  br14: controller approve reconciliation (tool ledger_system; counterpart or input treasurer) -> reconciliation:approved
+PROCESS customer_onboarding
+  cu1: customer generate customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:generated
+  cu2: customer send customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:sent
+  cu3: ar_clerk receive customer_application (tool ar_system; counterpart or input customer) -> customer_application:received
+  cu4: ar_clerk generate credit_assessment (tool ar_system; counterpart or input customer_application) -> credit_assessment:generated
+  cu5: ar_clerk compare customer_application (tool ar_system; counterpart or input credit_assessment) -> customer_application:assessed
+  cu6: ar_clerk send customer_application (tool ar_system; counterpart or input finance_manager) -> customer_application:sent_for_approval
+  cu7: finance_manager receive customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:received_for_approval
+  cu8: finance_manager approve customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:approved
+  cu9: finance_manager generate customer_master (tool ar_system; counterpart or input customer_application) -> customer_master:generated
+  cu10: finance_manager generate credit_limit (tool ar_system; counterpart or input customer_master) -> credit_limit:generated
+  cu11: finance_manager activate customer_master (tool ar_system; counterpart or input credit_limit) -> customer_master:activated
+PROCESS customer_onboarding_2
+  co1: customer generate customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:generated
+  co2: customer send customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:sent
+  co3: ar_clerk receive customer_application (tool ar_system; counterpart or input customer) -> customer_application:received
+  co4: ar_clerk send customer_application (tool ar_system; counterpart or input compliance_officer) -> customer_application:sent_for_screening
+  co5: compliance_officer receive customer_application (tool ar_system; counterpart or input ar_clerk) -> customer_application:received_for_screening
+  co6: compliance_officer generate kyc_check (tool ar_system; counterpart or input customer_application) -> kyc_check:generated
+  co7: compliance_officer compare kyc_check (tool ar_system; counterpart or input customer_application) -> kyc_check:screened
+  co8: compliance_officer approve kyc_check (tool ar_system; counterpart or input customer_application) -> kyc_check:cleared
+  co9: compliance_officer send kyc_check (tool ar_system; counterpart or input ar_clerk) -> kyc_check:sent
+  co10: ar_clerk receive kyc_check (tool ar_system; counterpart or input compliance_officer) -> kyc_check:received
+  co11: ar_clerk generate credit_assessment (tool ar_system; counterpart or input customer_application) -> credit_assessment:generated
+  co12: ar_clerk compare credit_assessment (tool ar_system; counterpart or input customer_application) -> credit_assessment:assessed
+  co13: ar_clerk send credit_assessment (tool ar_system; counterpart or input credit_analyst) -> credit_assessment:sent_for_approval
+  co14: credit_analyst receive credit_assessment (tool ar_system; counterpart or input ar_clerk) -> credit_assessment:received
+  co15: credit_analyst approve credit_assessment (tool ar_system; counterpart or input customer_application) -> credit_assessment:approved
+  co16: credit_analyst send credit_assessment (tool ar_system; counterpart or input ar_clerk) -> credit_assessment:returned
+  co17: ar_clerk receive credit_assessment (tool ar_system; counterpart or input credit_analyst) -> credit_assessment:received_back
+  co18: ar_clerk generate customer_verification (tool ar_system; counterpart or input customer_application) -> customer_verification:generated
+  co19: ar_clerk compare customer_verification (tool ar_system; counterpart or input kyc_check) -> customer_verification:kyc_checked
+  co20: ar_clerk compare customer_verification (tool ar_system; counterpart or input credit_assessment) -> customer_verification:credit_checked
+  co21: ar_clerk send customer_verification (tool ar_system; counterpart or input finance_manager) -> customer_verification:sent_for_approval
+  co22: finance_manager receive customer_verification (tool ar_system; counterpart or input ar_clerk) -> customer_verification:received
+  co23: finance_manager approve customer_verification (tool ar_system; counterpart or input ar_clerk) -> customer_verification:approved
+  co24: finance_manager generate customer_master_record (tool ar_system; counterpart or input customer_verification) -> customer_master_record:generated
+  co25: finance_manager generate credit_limit (tool ar_system; counterpart or input customer_master_record) -> credit_limit:generated
+  co26: finance_manager activate customer_master_record (tool ar_system; counterpart or input credit_limit) -> customer_master_record:activated
+PROCESS expense_reimbursement
+  ex1: employee generate expense_claim (tool expense_system; counterpart or input expense_system) -> expense_claim:generated
+  ex2: employee send expense_claim (tool expense_system; counterpart or input expense_system) -> expense_claim:sent
+  ex3: expense_system receive expense_claim (tool expense_system; counterpart or input employee) -> expense_claim:received
+  ex4: expense_system generate expense_payment (tool expense_system; counterpart or input expense_claim) -> expense_payment:generated
+  ex5: expense_system send expense_payment (tool expense_system; counterpart or input employee) -> expense_payment:sent
+  ex6: employee receive expense_payment (tool expense_system; counterpart or input expense_system) -> expense_payment:received
+  ex7: expense_system generate journal_entry (tool expense_system; counterpart or input expense_payment) -> journal_entry:generated
+  ex8: expense_system send journal_entry (tool expense_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS expense_reimbursement_2
+  et1: employee generate expense_report (tool portal; counterpart or input finance_clerk) -> expense_report:generated
+  et2: employee generate expense_receipt (tool portal; counterpart or input expense_report) -> expense_receipt:generated
+  et3: employee send expense_report (tool portal; counterpart or input finance_clerk) -> expense_report:sent
+  et4: finance_clerk receive expense_report (tool erp_system; counterpart or input employee) -> expense_report:received
+  et5: employee send expense_receipt (tool portal; counterpart or input finance_clerk) -> expense_receipt:sent
+  et6: finance_clerk receive expense_receipt (tool erp_system; counterpart or input employee) -> expense_receipt:received
+  et7: finance_clerk compare expense_report (tool erp_system; counterpart or input expense_receipt) -> expense_report:receipts_validated
+  et8: finance_clerk review expense_report (tool erp_system; counterpart or input expense_receipt) -> expense_report:policy_checked
+  et9: finance_clerk compare expense_receipt (tool erp_system; counterpart or input expense_report) -> expense_receipt:duplicate_checked
+  et10: finance_clerk send expense_report (tool erp_system; counterpart or input cost_center_manager) -> expense_report:sent_for_approval
+  et11: cost_center_manager receive expense_report (tool erp_system; counterpart or input finance_clerk) -> expense_report:received_by_manager
+  et12: cost_center_manager approve expense_report (tool erp_system; counterpart or input finance_clerk) -> expense_report:approved
+  et13: cost_center_manager send expense_report (tool erp_system; counterpart or input finance_manager) -> expense_report:sent_to_finance
+  et14: finance_manager receive expense_report (tool erp_system; counterpart or input cost_center_manager) -> expense_report:received_by_finance
+  et15: finance_manager approve expense_report (tool erp_system; counterpart or input cost_center_manager) -> expense_report:authorised_for_payment
+  et16: finance_manager send expense_report (tool erp_system; counterpart or input ap_clerk) -> expense_report:sent_to_ap
+  et17: ap_clerk receive expense_report (tool ap_system; counterpart or input finance_manager) -> expense_report:received_by_ap
+  et18: ap_clerk generate expense_payment (tool banking_system; counterpart or input expense_report) -> expense_payment:generated
+  et19: ap_clerk send expense_payment (tool banking_system; counterpart or input employee) -> expense_payment:disbursed
+  et20: employee receive expense_payment (tool banking_system; counterpart or input ap_clerk) -> expense_payment:received
+  et21: ap_clerk generate journal_entry (tool ledger_system; counterpart or input expense_payment) -> journal_entry:generated
+  et22: ap_clerk send journal_entry (tool ledger_system; counterpart or input controller) -> journal_entry:sent_for_review
+  et23: controller receive journal_entry (tool ledger_system; counterpart or input ap_clerk) -> journal_entry:received
+  et24: controller review journal_entry (tool ledger_system; counterpart or input ap_clerk) -> journal_entry:reviewed
+  et25: controller send journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS general_ledger_posting
+  gl1: ledger_system generate journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:generated
+  gl2: ledger_system send journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:sent
+  gl3: accountant receive journal_entry (tool gl_system; counterpart or input ledger_system) -> journal_entry:received
+  gl4: accountant generate ledger_account (tool gl_system; counterpart or input journal_entry) -> ledger_account:generated
+  gl5: accountant compare journal_entry (tool gl_system; counterpart or input ledger_account) -> journal_entry:posted
+  gl6: accountant generate trial_balance (tool gl_system; counterpart or input ledger_account) -> trial_balance:generated
+  gl7: accountant send trial_balance (tool gl_system; counterpart or input finance_manager) -> trial_balance:sent
+  gl8: finance_manager receive trial_balance (tool gl_system; counterpart or input accountant) -> trial_balance:received
+  gl9: finance_manager review trial_balance (tool gl_system; counterpart or input ledger_account) -> trial_balance:reviewed
+PROCESS general_ledger_posting_2
+  gl1: ledger_system generate journal_entry (tool ledger_system; counterpart or input gl_accountant) -> journal_entry:posted_by_subledger
+  gl2: ledger_system send journal_entry (tool ledger_system; counterpart or input gl_accountant) -> journal_entry:sent_for_consolidation
+  gl3: gl_accountant receive journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:consolidated
+  gl4: gl_accountant generate ledger_account (tool ledger_system; counterpart or input journal_entry) -> ledger_account:posted
+  gl5: gl_accountant compare ledger_account (tool ledger_system; counterpart or input journal_entry) -> ledger_account:posting_matched
+  gl6: gl_accountant generate trial_balance (tool ledger_system; counterpart or input ledger_account) -> trial_balance:generated
+  gl7: gl_accountant compare trial_balance (tool ledger_system; counterpart or input ledger_account) -> trial_balance:tied_out
+  gl8: gl_accountant send trial_balance (tool ledger_system; counterpart or input controller) -> trial_balance:sent_for_review
+  gl9: controller receive trial_balance (tool ledger_system; counterpart or input gl_accountant) -> trial_balance:received
+  gl10: controller review trial_balance (tool ledger_system; counterpart or input gl_accountant) -> trial_balance:reviewed
+  gl11: controller send trial_balance (tool ledger_system; counterpart or input cfo) -> trial_balance:sent_for_approval
+  gl12: cfo receive trial_balance (tool ledger_system; counterpart or input controller) -> trial_balance:received_by_cfo
+  gl13: cfo approve trial_balance (tool ledger_system; counterpart or input controller) -> trial_balance:approved
+  gl14: cfo send trial_balance (tool ledger_system; counterpart or input gl_accountant) -> trial_balance:closed
+PROCESS internal_controls_audit
+  ia1: erp_system generate control_sample (tool erp_system; counterpart or input auditor) -> control_sample:generated
+  ia2: erp_system send control_sample (tool erp_system; counterpart or input auditor) -> control_sample:sent
+  ia3: auditor receive control_sample (tool erp_system; counterpart or input erp_system) -> control_sample:received
+  ia4: auditor generate control_test (tool erp_system; counterpart or input control_sample) -> control_test:generated
+  ia5: auditor compare control_sample (tool erp_system; counterpart or input control_test) -> control_sample:tested
+  ia6: auditor generate control_finding (tool erp_system; counterpart or input control_test) -> control_finding:generated
+  ia7: auditor generate audit_report (tool erp_system; counterpart or input control_finding) -> audit_report:generated
+  ia8: auditor send audit_report (tool erp_system; counterpart or input finance_manager) -> audit_report:sent
+  ia9: finance_manager receive audit_report (tool erp_system; counterpart or input auditor) -> audit_report:received
+  ia10: finance_manager review audit_report (tool erp_system; counterpart or input auditor) -> audit_report:reviewed
+  ia11: finance_manager approve audit_report (tool erp_system; counterpart or input auditor) -> audit_report:approved
+PROCESS internal_controls_audit_2
+  ia1: erp_system generate control_sample (tool erp_system; counterpart or input auditor) -> control_sample:generated
+  ia2: erp_system send control_sample (tool erp_system; counterpart or input auditor) -> control_sample:sent
+  ia3: auditor receive control_sample (tool erp_system; counterpart or input erp_system) -> control_sample:received
+  ia4: auditor generate control_test (tool erp_system; counterpart or input control_sample) -> control_test:generated
+  ia5: auditor compare control_sample (tool erp_system; counterpart or input control_test) -> control_sample:tested
+  ia6: auditor generate control_finding (tool erp_system; counterpart or input control_test) -> control_finding:generated
+  ia7: auditor send control_finding (tool erp_system; counterpart or input audit_manager) -> control_finding:sent_for_qa
+  ia8: audit_manager receive control_finding (tool erp_system; counterpart or input auditor) -> control_finding:received
+  ia9: audit_manager review control_finding (tool erp_system; counterpart or input auditor) -> control_finding:qa_reviewed
+  ia10: audit_manager send control_finding (tool erp_system; counterpart or input auditor) -> control_finding:cleared
+  ia11: auditor receive control_finding (tool erp_system; counterpart or input audit_manager) -> control_finding:received_back
+  ia12: auditor generate audit_report (tool erp_system; counterpart or input control_finding) -> audit_report:generated
+  ia13: auditor send audit_report (tool erp_system; counterpart or input finance_manager) -> audit_report:sent
+  ia14: finance_manager receive audit_report (tool erp_system; counterpart or input auditor) -> audit_report:received
+  ia15: finance_manager review audit_report (tool erp_system; counterpart or input auditor) -> audit_report:management_response_recorded
+  ia16: finance_manager send audit_report (tool erp_system; counterpart or input audit_committee) -> audit_report:sent_for_approval
+  ia17: audit_committee receive audit_report (tool erp_system; counterpart or input finance_manager) -> audit_report:received
+  ia18: audit_committee approve audit_report (tool erp_system; counterpart or input finance_manager) -> audit_report:approved
+PROCESS month_end_close
+  mc1: ledger_system generate journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:generated
+  mc2: ledger_system send journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:sent
+  mc3: accountant receive journal_entry (tool gl_system; counterpart or input ledger_system) -> journal_entry:received
+  mc4: ledger_system generate reconciliation (tool gl_system; counterpart or input accountant) -> reconciliation:generated
+  mc5: ledger_system send reconciliation (tool gl_system; counterpart or input accountant) -> reconciliation:sent
+  mc6: accountant receive reconciliation (tool gl_system; counterpart or input ledger_system) -> reconciliation:received
+  mc7: accountant generate trial_balance (tool gl_system; counterpart or input journal_entry) -> trial_balance:generated
+  mc8: accountant compare trial_balance (tool gl_system; counterpart or input reconciliation) -> trial_balance:reconciled
+  mc9: accountant generate adjusting_entry (tool gl_system; counterpart or input trial_balance) -> adjusting_entry:generated
+  mc10: accountant compare trial_balance (tool gl_system; counterpart or input adjusting_entry) -> trial_balance:adjusted
+  mc11: accountant generate financial_statement (tool gl_system; counterpart or input trial_balance) -> financial_statement:generated
+  mc12: accountant send financial_statement (tool gl_system; counterpart or input finance_manager) -> financial_statement:sent
+  mc13: finance_manager receive financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:received
+  mc14: finance_manager review financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:reviewed
+  mc15: finance_manager approve financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:approved
+PROCESS month_end_close_2
+  mc1: ledger_system generate journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:generated
+  mc2: ledger_system send journal_entry (tool gl_system; counterpart or input accountant) -> journal_entry:sent
+  mc3: accountant receive journal_entry (tool gl_system; counterpart or input ledger_system) -> journal_entry:received
+  mc4: ledger_system generate reconciliation (tool gl_system; counterpart or input accountant) -> reconciliation:generated
+  mc5: ledger_system send reconciliation (tool gl_system; counterpart or input accountant) -> reconciliation:sent
+  mc6: accountant receive reconciliation (tool gl_system; counterpart or input ledger_system) -> reconciliation:received
+  mc7: accountant generate trial_balance (tool gl_system; counterpart or input journal_entry) -> trial_balance:generated
+  mc8: accountant compare trial_balance (tool gl_system; counterpart or input reconciliation) -> trial_balance:tied_out
+  mc9: accountant send trial_balance (tool gl_system; counterpart or input controller) -> trial_balance:sent_for_review
+  mc10: controller receive trial_balance (tool gl_system; counterpart or input accountant) -> trial_balance:received
+  mc11: controller review trial_balance (tool gl_system; counterpart or input accountant) -> trial_balance:reviewed
+  mc12: controller send trial_balance (tool gl_system; counterpart or input accountant) -> trial_balance:returned
+  mc13: accountant receive trial_balance (tool gl_system; counterpart or input controller) -> trial_balance:received_back
+  mc14: accountant generate adjusting_entry (tool gl_system; counterpart or input trial_balance) -> adjusting_entry:generated
+  mc15: accountant compare trial_balance (tool gl_system; counterpart or input adjusting_entry) -> trial_balance:adjusted
+  mc16: accountant generate financial_statement (tool gl_system; counterpart or input trial_balance) -> financial_statement:generated
+  mc17: accountant send financial_statement (tool gl_system; counterpart or input finance_manager) -> financial_statement:sent
+  mc18: finance_manager receive financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:received
+  mc19: finance_manager review financial_statement (tool gl_system; counterpart or input accountant) -> financial_statement:reviewed
+  mc20: finance_manager send financial_statement (tool gl_system; counterpart or input cfo) -> financial_statement:sent_for_approval
+  mc21: cfo receive financial_statement (tool gl_system; counterpart or input finance_manager) -> financial_statement:received
+  mc22: cfo approve financial_statement (tool gl_system; counterpart or input finance_manager) -> financial_statement:approved
+PROCESS order_to_cash
+  oc1: customer generate sales_order (tool ar_system; counterpart or input ar_clerk) -> sales_order:generated
+  oc2: customer send sales_order (tool ar_system; counterpart or input ar_clerk) -> sales_order:sent
+  oc3: ar_clerk receive sales_order (tool ar_system; counterpart or input customer) -> sales_order:received
+  oc4: ar_clerk generate credit_check (tool ar_system; counterpart or input sales_order) -> credit_check:generated
+  oc5: ar_clerk approve sales_order (tool ar_system; counterpart or input credit_check) -> sales_order:credit_approved
+  oc6: ar_clerk generate delivery_note (tool ar_system; counterpart or input sales_order) -> delivery_note:generated
+  oc7: ar_clerk send delivery_note (tool ar_system; counterpart or input customer) -> delivery_note:sent
+  oc8: customer receive delivery_note (tool ar_system; counterpart or input ar_clerk) -> delivery_note:received
+  oc9: ar_clerk generate ar_invoice (tool ar_system; counterpart or input sales_order) -> ar_invoice:generated
+  oc10: ar_clerk send ar_invoice (tool ar_system; counterpart or input customer) -> ar_invoice:sent
+  oc11: customer receive ar_invoice (tool ar_system; counterpart or input ar_clerk) -> ar_invoice:received
+  oc12: customer generate customer_receipt (tool ar_system; counterpart or input ar_invoice) -> customer_receipt:generated
+  oc13: customer send customer_receipt (tool ar_system; counterpart or input ar_clerk) -> customer_receipt:sent
+  oc14: ar_clerk receive customer_receipt (tool ar_system; counterpart or input customer) -> customer_receipt:received
+  oc15: ar_clerk compare customer_receipt (tool ar_system; counterpart or input sales_order) -> customer_receipt:reconciled
+  oc16: ar_clerk generate journal_entry (tool ar_system; counterpart or input customer_receipt) -> journal_entry:generated
+  oc17: ar_clerk send journal_entry (tool ar_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS order_to_cash_2
+  ot1: customer generate sales_order (tool portal; counterpart or input sales_clerk) -> sales_order:generated
+  ot2: customer send sales_order (tool portal; counterpart or input sales_clerk) -> sales_order:sent
+  ot3: sales_clerk receive sales_order (tool crm; counterpart or input customer) -> sales_order:received
+  ot4: sales_clerk generate credit_check (tool crm; counterpart or input sales_order) -> credit_check:generated
+  ot5: sales_clerk send credit_check (tool crm; counterpart or input credit_analyst) -> credit_check:sent
+  ot6: credit_analyst receive credit_check (tool erp_system; counterpart or input sales_clerk) -> credit_check:received
+  ot7: credit_analyst compare credit_check (tool erp_system; counterpart or input customer) -> credit_check:assessed
+  ot8: credit_analyst approve credit_check (tool erp_system; counterpart or input sales_clerk) -> credit_check:approved
+  ot9: sales_clerk send sales_order (tool crm; counterpart or input sales_manager) -> sales_order:sent_for_approval
+  ot10: sales_manager receive sales_order (tool crm; counterpart or input sales_clerk) -> sales_order:received_by_manager
+  ot11: sales_manager approve sales_order (tool crm; counterpart or input credit_analyst) -> sales_order:approved
+  ot12: warehouse_clerk generate delivery_note (tool wms; counterpart or input sales_order) -> delivery_note:generated
+  ot13: warehouse_clerk send delivery_note (tool wms; counterpart or input shipping_clerk) -> delivery_note:sent
+  ot14: shipping_clerk receive delivery_note (tool wms; counterpart or input warehouse_clerk) -> delivery_note:received
+  ot15: shipping_clerk review delivery_note (tool wms; counterpart or input sales_order) -> delivery_note:shipment_verified
+  ot16: shipping_clerk send delivery_note (tool wms; counterpart or input customer) -> delivery_note:sent_to_customer
+  ot17: customer receive delivery_note (tool wms; counterpart or input shipping_clerk) -> delivery_note:received_by_customer
+  ot18: ar_clerk generate sales_invoice (tool erp_system; counterpart or input sales_order) -> sales_invoice:generated
+  ot19: ar_clerk compare sales_invoice (tool erp_system; counterpart or input delivery_note) -> sales_invoice:matched_to_delivery
+  ot20: ar_clerk send sales_invoice (tool erp_system; counterpart or input customer) -> sales_invoice:sent
+  ot21: customer receive sales_invoice (tool erp_system; counterpart or input ar_clerk) -> sales_invoice:received
+  ot22: customer generate customer_remittance (tool bank; counterpart or input sales_invoice) -> customer_remittance:generated
+  ot23: customer send customer_remittance (tool bank; counterpart or input ar_clerk) -> customer_remittance:sent
+  ot24: ar_clerk receive customer_remittance (tool erp_system; counterpart or input customer) -> customer_remittance:received
+  ot25: ar_clerk generate customer_receipt (tool erp_system; counterpart or input customer_remittance) -> customer_receipt:generated
+  ot26: ar_clerk send customer_receipt (tool erp_system; counterpart or input ar_manager) -> customer_receipt:sent_for_review
+  ot27: ar_manager receive customer_receipt (tool erp_system; counterpart or input ar_clerk) -> customer_receipt:received
+  ot28: ar_manager review customer_receipt (tool erp_system; counterpart or input ar_clerk) -> customer_receipt:cash_application_reviewed
+  ot29: ar_clerk generate journal_entry (tool ledger_system; counterpart or input customer_receipt) -> journal_entry:generated
+  ot30: ar_clerk send journal_entry (tool ledger_system; counterpart or input controller) -> journal_entry:sent_for_review
+  ot31: controller receive journal_entry (tool ledger_system; counterpart or input ar_clerk) -> journal_entry:received
+  ot32: controller review journal_entry (tool ledger_system; counterpart or input ar_clerk) -> journal_entry:reviewed
+  ot33: controller send journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS payroll
+  pay1: employee generate timesheet (tool payroll_system; counterpart or input payroll_officer) -> timesheet:generated
+  pay2: employee send timesheet (tool payroll_system; counterpart or input payroll_officer) -> timesheet:sent
+  pay3: payroll_officer receive timesheet (tool payroll_system; counterpart or input employee) -> timesheet:received
+  pay4: payroll_officer generate payroll_run (tool payroll_system; counterpart or input timesheet) -> payroll_run:generated
+  pay5: payroll_officer send payroll_run (tool payroll_system; counterpart or input finance_manager) -> payroll_run:sent
+  pay6: finance_manager receive payroll_run (tool payroll_system; counterpart or input payroll_officer) -> payroll_run:received
+  pay7: finance_manager approve payroll_run (tool payroll_system; counterpart or input payroll_system) -> payroll_run:approved
+  pay8: finance_manager send payroll_run (tool payroll_system; counterpart or input payroll_system) -> payroll_run:sent_to_payroll
+  pay9: payroll_system receive payroll_run (tool payroll_system; counterpart or input finance_manager) -> payroll_run:received_for_disbursement
+  pay10: payroll_system generate salary_payment (tool payroll_system; counterpart or input payroll_run) -> salary_payment:generated
+  pay11: payroll_system send salary_payment (tool payroll_system; counterpart or input employee) -> salary_payment:sent
+  pay12: employee receive salary_payment (tool payroll_system; counterpart or input payroll_system) -> salary_payment:received
+  pay13: payroll_system generate journal_entry (tool payroll_system; counterpart or input salary_payment) -> journal_entry:generated
+  pay14: payroll_system send journal_entry (tool payroll_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS payroll_2
+  pt1: employee generate timesheet (tool hr_system; counterpart or input payroll_officer) -> timesheet:generated
+  pt2: employee send timesheet (tool hr_system; counterpart or input hr_clerk) -> timesheet:sent
+  pt3: hr_clerk receive timesheet (tool hr_system; counterpart or input employee) -> timesheet:received
+  pt4: hr_clerk review timesheet (tool hr_system; counterpart or input employee) -> timesheet:hours_verified
+  pt5: hr_clerk send timesheet (tool hr_system; counterpart or input hr_manager) -> timesheet:sent_for_approval
+  pt6: hr_manager receive timesheet (tool hr_system; counterpart or input hr_clerk) -> timesheet:received_by_manager
+  pt7: hr_manager approve timesheet (tool hr_system; counterpart or input hr_clerk) -> timesheet:approved
+  pt8: hr_manager send timesheet (tool hr_system; counterpart or input payroll_officer) -> timesheet:sent_to_payroll
+  pt9: payroll_officer receive timesheet (tool payroll_system; counterpart or input hr_manager) -> timesheet:received_by_payroll
+  pt10: payroll_officer generate payroll_register (tool payroll_system; counterpart or input timesheet) -> payroll_register:generated
+  pt11: payroll_officer compare payroll_register (tool payroll_system; counterpart or input timesheet) -> payroll_register:reconciled
+  pt12: payroll_officer send payroll_register (tool payroll_system; counterpart or input finance_manager) -> payroll_register:sent_for_approval
+  pt13: finance_manager receive payroll_register (tool payroll_system; counterpart or input payroll_officer) -> payroll_register:received
+  pt14: finance_manager approve payroll_register (tool payroll_system; counterpart or input payroll_officer) -> payroll_register:approved
+  pt15: payroll_officer generate payroll_run (tool payroll_system; counterpart or input payroll_register) -> payroll_run:generated
+  pt16: payroll_officer send payroll_run (tool payroll_system; counterpart or input treasurer) -> payroll_run:sent_for_authorisation
+  pt17: treasurer receive payroll_run (tool banking_system; counterpart or input payroll_officer) -> payroll_run:received
+  pt18: treasurer authorize payroll_run (tool banking_system; counterpart or input payroll_officer) -> payroll_run:authorised
+  pt19: treasurer send payroll_run (tool banking_system; counterpart or input treasury_analyst) -> payroll_run:authorisation_returned
+  pt20: treasury_analyst receive payroll_run (tool banking_system; counterpart or input treasurer) -> payroll_run:received_authorised
+  pt21: treasury_analyst generate salary_payment (tool banking_system; counterpart or input payroll_run) -> salary_payment:generated
+  pt22: treasury_analyst send salary_payment (tool banking_system; counterpart or input employee) -> salary_payment:disbursed
+  pt23: employee receive salary_payment (tool banking_system; counterpart or input treasury_analyst) -> salary_payment:received
+  pt24: payroll_officer generate journal_entry (tool ledger_system; counterpart or input salary_payment) -> journal_entry:generated
+  pt25: payroll_officer send journal_entry (tool ledger_system; counterpart or input controller) -> journal_entry:sent_for_review
+  pt26: controller receive journal_entry (tool ledger_system; counterpart or input payroll_officer) -> journal_entry:received
+  pt27: controller review journal_entry (tool ledger_system; counterpart or input payroll_officer) -> journal_entry:reviewed
+  pt28: controller send journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS procure_to_pay
+  pr1: procurement_officer generate purchase_requisition (tool procurement_system; counterpart or input finance_manager) -> purchase_requisition:generated
+  pr2: procurement_officer send purchase_requisition (tool procurement_system; counterpart or input finance_manager) -> purchase_requisition:sent
+  pr3: finance_manager receive purchase_requisition (tool erp_system; counterpart or input procurement_officer) -> purchase_requisition:received
+  pr4: finance_manager approve purchase_requisition (tool erp_system; counterpart or input procurement_officer) -> purchase_requisition:approved
+  pr5: procurement_officer generate purchase_order (tool procurement_system; counterpart or input purchase_requisition) -> purchase_order:generated
+  pr6: procurement_officer send purchase_order (tool procurement_system; counterpart or input ap_clerk) -> purchase_order:sent
+  pr7: ap_clerk receive purchase_order (tool ap_system; counterpart or input procurement_officer) -> purchase_order:received
+  pr8: vendor generate vendor_invoice (tool vendor; counterpart or input vendor) -> vendor_invoice:generated
+  pr9: vendor send vendor_invoice (tool vendor; counterpart or input ap_clerk) -> vendor_invoice:sent
+  pr10: ap_clerk receive vendor_invoice (tool ap_system; counterpart or input vendor) -> vendor_invoice:received
+  pr11: receiving_clerk generate goods_receipt (tool erp_system; counterpart or input vendor) -> goods_receipt:generated
+  pr12: receiving_clerk send goods_receipt (tool erp_system; counterpart or input ap_clerk) -> goods_receipt:sent
+  pr13: ap_clerk receive goods_receipt (tool ap_system; counterpart or input receiving_clerk) -> goods_receipt:received
+  pr14: ap_clerk compare purchase_order (tool ap_system; counterpart or input goods_receipt) -> purchase_order:compared_to_receipt
+  pr15: ap_clerk compare vendor_invoice (tool ap_system; counterpart or input purchase_order) -> vendor_invoice:compared_to_order
+  pr16: ap_clerk generate three_way_match (tool ap_system; counterpart or input vendor_invoice) -> three_way_match:generated
+  pr17: ap_clerk send three_way_match (tool ap_system; counterpart or input finance_manager) -> three_way_match:sent
+  pr18: finance_manager receive three_way_match (tool erp_system; counterpart or input ap_clerk) -> three_way_match:received
+  pr19: finance_manager approve three_way_match (tool erp_system; counterpart or input ap_system) -> three_way_match:approved_for_payment
+  pr20: finance_manager send three_way_match (tool erp_system; counterpart or input ap_system) -> three_way_match:sent_to_ap
+  pr21: ap_system receive three_way_match (tool ap_system; counterpart or input finance_manager) -> three_way_match:received_by_ap
+  pr22: ap_system generate payment (tool ap_system; counterpart or input three_way_match) -> payment:generated
+  pr23: ap_system send payment (tool ap_system; counterpart or input vendor) -> payment:sent
+  pr24: vendor receive payment (tool vendor; counterpart or input ap_system) -> payment:received
+  pr25: ap_system generate journal_entry (tool ap_system; counterpart or input payment) -> journal_entry:generated
+  pr26: ap_system send journal_entry (tool ap_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS procure_to_pay_2
+  tb1: vendor_master_analyst generate vendor_master_record (tool erp_system; counterpart or input vendor) -> vendor_master_record:generated
+  tb2: vendor_master_analyst compare vendor_master_record (tool erp_system; counterpart or input vendor) -> vendor_master_record:validated
+  tb3: vendor_master_analyst send vendor_master_record (tool erp_system; counterpart or input finance_manager) -> vendor_master_record:sent
+  tb4: finance_manager receive vendor_master_record (tool erp_system; counterpart or input vendor_master_analyst) -> vendor_master_record:received
+  tb5: finance_manager approve vendor_master_record (tool erp_system; counterpart or input vendor_master_analyst) -> vendor_master_record:approved
+  tb6: cost_center_manager generate purchase_requisition (tool erp_system; counterpart or input finance_manager) -> purchase_requisition:generated
+  tb7: cost_center_manager send purchase_requisition (tool erp_system; counterpart or input finance_manager) -> purchase_requisition:sent
+  tb8: finance_manager receive purchase_requisition (tool erp_system; counterpart or input cost_center_manager) -> purchase_requisition:received
+  tb9: finance_manager approve purchase_requisition (tool erp_system; counterpart or input cost_center_manager) -> purchase_requisition:approved
+  tb10: procurement_officer generate purchase_order (tool procurement_system; counterpart or input purchase_requisition) -> purchase_order:generated
+  tb11: procurement_officer send purchase_order (tool procurement_system; counterpart or input finance_manager) -> purchase_order:sent_for_approval
+  tb12: finance_manager receive purchase_order (tool erp_system; counterpart or input procurement_officer) -> purchase_order:received
+  tb13: finance_manager approve purchase_order (tool erp_system; counterpart or input procurement_officer) -> purchase_order:approved
+  tb14: procurement_officer send purchase_order (tool procurement_system; counterpart or input vendor) -> purchase_order:issued_to_vendor
+  tb15: vendor receive purchase_order (tool vendor; counterpart or input procurement_officer) -> purchase_order:received_by_vendor
+  tb16: procurement_officer send purchase_order (tool procurement_system; counterpart or input ap_clerk) -> purchase_order:sent_to_ap
+  tb17: ap_clerk receive purchase_order (tool ap_system; counterpart or input procurement_officer) -> purchase_order:received_by_ap
+  tb18: receiving_clerk generate goods_receipt_note (tool erp_system; counterpart or input vendor) -> goods_receipt_note:generated
+  tb19: receiving_clerk send goods_receipt_note (tool erp_system; counterpart or input ap_clerk) -> goods_receipt_note:sent
+  tb20: ap_clerk receive goods_receipt_note (tool ap_system; counterpart or input receiving_clerk) -> goods_receipt_note:received
+  tb21: vendor generate vendor_invoice (tool vendor; counterpart or input vendor) -> vendor_invoice:generated
+  tb22: vendor send vendor_invoice (tool vendor; counterpart or input ap_clerk) -> vendor_invoice:sent
+  tb23: ap_clerk receive vendor_invoice (tool ap_system; counterpart or input vendor) -> vendor_invoice:received
+  tb24: ap_clerk generate invoice_coding (tool ap_system; counterpart or input vendor_invoice) -> invoice_coding:generated
+  tb25: ap_clerk review invoice_coding (tool ap_system; counterpart or input vendor_invoice) -> invoice_coding:reviewed
+  tb26: ap_clerk compare vendor_invoice (tool ap_system; counterpart or input vendor_master_record) -> vendor_invoice:duplicate_checked
+  tb27: ap_clerk compare purchase_order (tool ap_system; counterpart or input goods_receipt_note) -> purchase_order:matched_to_receipt
+  tb28: ap_clerk compare vendor_invoice (tool ap_system; counterpart or input purchase_order) -> vendor_invoice:matched_to_order
+  tb29: ap_clerk generate three_way_match (tool ap_system; counterpart or input vendor_invoice) -> three_way_match:generated
+  tb30: ap_clerk send three_way_match (tool ap_system; counterpart or input finance_manager) -> three_way_match:sent_for_approval
+  tb31: finance_manager receive three_way_match (tool erp_system; counterpart or input ap_clerk) -> three_way_match:received
+  tb32: finance_manager approve three_way_match (tool erp_system; counterpart or input ap_clerk) -> three_way_match:approved_for_payment
+  tb33: finance_manager send three_way_match (tool erp_system; counterpart or input treasury_analyst) -> three_way_match:sent_to_treasury
+  tb34: treasury_analyst receive three_way_match (tool banking_system; counterpart or input finance_manager) -> three_way_match:received_by_treasury
+  tb35: treasury_analyst generate payment_run (tool banking_system; counterpart or input three_way_match) -> payment_run:generated
+  tb36: treasury_analyst send payment_run (tool banking_system; counterpart or input treasurer) -> payment_run:sent_for_authorisation
+  tb37: treasurer receive payment_run (tool banking_system; counterpart or input treasury_analyst) -> payment_run:received
+  tb38: treasurer authorize payment_run (tool banking_system; counterpart or input treasury_analyst) -> payment_run:authorised
+  tb39: treasurer send payment_run (tool banking_system; counterpart or input treasury_analyst) -> payment_run:authorisation_returned
+  tb40: treasury_analyst receive payment_run (tool banking_system; counterpart or input treasurer) -> payment_run:received_authorised
+  tb41: treasury_analyst generate payment (tool banking_system; counterpart or input payment_run) -> payment:generated
+  tb42: treasury_analyst send payment (tool banking_system; counterpart or input vendor) -> payment:disbursed
+  tb43: vendor receive payment (tool vendor; counterpart or input treasury_analyst) -> payment:received
+  tb44: treasury_analyst generate remittance_advice (tool banking_system; counterpart or input payment) -> remittance_advice:generated
+  tb45: treasury_analyst send remittance_advice (tool banking_system; counterpart or input vendor) -> remittance_advice:sent
+  tb46: treasury_analyst generate cash_disbursement_journal (tool banking_system; counterpart or input payment) -> cash_disbursement_journal:generated
+  tb47: ap_clerk generate journal_entry (tool ledger_system; counterpart or input payment) -> journal_entry:generated
+  tb48: ap_clerk send journal_entry (tool ledger_system; counterpart or input controller) -> journal_entry:sent_for_review
+  tb49: controller receive journal_entry (tool ledger_system; counterpart or input ap_clerk) -> journal_entry:received
+  tb50: controller review journal_entry (tool ledger_system; counterpart or input ap_clerk) -> journal_entry:reviewed
+  tb51: controller send journal_entry (tool ledger_system; counterpart or input ledger_system) -> journal_entry:sent_to_gl
+PROCESS vendor_onboarding
+  vo1: vendor generate vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:generated
+  vo2: vendor send vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:sent
+  vo3: procurement_officer receive vendor_application (tool erp_system; counterpart or input vendor) -> vendor_application:received
+  vo4: procurement_officer generate vendor_verification (tool erp_system; counterpart or input vendor_application) -> vendor_verification:generated
+  vo5: procurement_officer compare vendor_application (tool erp_system; counterpart or input vendor_verification) -> vendor_application:verified
+  vo6: procurement_officer send vendor_application (tool erp_system; counterpart or input finance_manager) -> vendor_application:sent_for_approval
+  vo7: finance_manager receive vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:received_for_approval
+  vo8: finance_manager approve vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:approved
+  vo9: finance_manager generate vendor_master (tool erp_system; counterpart or input vendor_application) -> vendor_master:generated
+  vo10: finance_manager activate vendor_master (tool erp_system; counterpart or input vendor_application) -> vendor_master:activated
+PROCESS vendor_onboarding_2
+  va1: vendor generate vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:generated
+  va2: vendor send vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:sent
+  va3: procurement_officer receive vendor_application (tool erp_system; counterpart or input vendor) -> vendor_application:received
+  va4: procurement_officer send vendor_application (tool erp_system; counterpart or input compliance_officer) -> vendor_application:sent_for_screening
+  va5: compliance_officer receive vendor_application (tool erp_system; counterpart or input procurement_officer) -> vendor_application:received_for_screening
+  va6: compliance_officer generate sanctions_screening (tool erp_system; counterpart or input vendor_application) -> sanctions_screening:generated
+  va7: compliance_officer compare sanctions_screening (tool erp_system; counterpart or input vendor_application) -> sanctions_screening:checked
+  va8: compliance_officer approve sanctions_screening (tool erp_system; counterpart or input vendor_application) -> sanctions_screening:cleared
+  va9: compliance_officer send sanctions_screening (tool erp_system; counterpart or input procurement_officer) -> sanctions_screening:sent
+  va10: procurement_officer receive sanctions_screening (tool erp_system; counterpart or input compliance_officer) -> sanctions_screening:received
+  va11: vendor generate vendor_tax_form (tool erp_system; counterpart or input procurement_officer) -> vendor_tax_form:generated
+  va12: vendor send vendor_tax_form (tool erp_system; counterpart or input procurement_officer) -> vendor_tax_form:sent
+  va13: procurement_officer receive vendor_tax_form (tool erp_system; counterpart or input vendor) -> vendor_tax_form:received
+  va14: vendor generate vendor_bank_details (tool erp_system; counterpart or input procurement_officer) -> vendor_bank_details:generated
+  va15: vendor send vendor_bank_details (tool erp_system; counterpart or input procurement_officer) -> vendor_bank_details:sent
+  va16: procurement_officer receive vendor_bank_details (tool erp_system; counterpart or input vendor) -> vendor_bank_details:received
+  va17: procurement_officer generate vendor_verification (tool erp_system; counterpart or input vendor_application) -> vendor_verification:generated
+  va18: procurement_officer compare vendor_verification (tool erp_system; counterpart or input vendor_tax_form) -> vendor_verification:tax_form_checked
+  va19: procurement_officer compare vendor_verification (tool erp_system; counterpart or input vendor_bank_details) -> vendor_verification:bank_details_checked
+  va20: procurement_officer send vendor_verification (tool erp_system; counterpart or input finance_manager) -> vendor_verification:sent_for_approval
+  va21: finance_manager receive vendor_verification (tool erp_system; counterpart or input procurement_officer) -> vendor_verification:received
+  va22: finance_manager approve vendor_verification (tool erp_system; counterpart or input procurement_officer) -> vendor_verification:approved
+  va23: finance_manager generate vendor_master_record (tool erp_system; counterpart or input vendor_verification) -> vendor_master_record:generated
+  va24: finance_manager activate vendor_master_record (tool erp_system; counterpart or input vendor_verification) -> vendor_master_record:activated
+

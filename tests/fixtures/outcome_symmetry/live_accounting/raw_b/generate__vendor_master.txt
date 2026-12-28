@@ -1,0 +1,8 @@
+outcomes([
+outcome(unauthorized_creation, segregation_of_duties_violated, escalate),
+outcome(incomplete_data, mandatory_fields_missing, correct),
+outcome(misclassified, vendor_category_invalid, correct),
+outcome(blocked_for_payment, bank_details_unverified, notify),
+outcome(orphaned_record, application_reference_missing, correct),
+outcome(compliance_flagged, sanctions_screening_failed, escalate)
+])

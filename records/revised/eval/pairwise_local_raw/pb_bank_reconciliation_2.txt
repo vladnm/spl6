@@ -1,0 +1,3 @@
+B
+
+Real-world processes typically include feedback loops or exception handling (such as returning a document for correction) rather than assuming a single, linear path to approval.

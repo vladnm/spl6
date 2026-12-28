@@ -1,0 +1,8 @@
+outcomes([
+outcome(quantity_mismatch, quantity_matches_po, correct),
+outcome(wrong_item, item_matches_po, correct),
+outcome(po_reference_missing, po_reference_valid, escalate),
+outcome(partial_receipt, full_quantity_delivered, notify),
+outcome(unauthorized_receipt, clerk_authorized, escalate),
+outcome(system_timeout, system_available, retry)
+]).

@@ -1,0 +1,29 @@
+Process: internal controls audit
+
+1. The erp system generates the control sample (based on the auditor).
+2. The erp system sends the control sample to the auditor.
+   - Control on this step (by the erp system): ar system available. If the control sample is system rejected instead, the case is closed.
+3. The auditor receives the control sample from the erp system, using the erp system.
+   - Control on this step (by the auditor): debits equal credits. If the control sample is received unbalanced instead, the control sample is corrected and the step is repeated.
+4. The auditor generates the control test (based on the control sample), using the erp system.
+   - Control on this step (by the auditor): all accounts included. If the control test is sent incomplete instead, the control test is corrected and the step is repeated.
+5. The auditor compares the control sample (based on the control test), using the erp system.
+   - Control on this step (by the auditor): sender authorization. If the control sample is unauthorized send instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): population sample inconsistent. If the control sample is sample mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The auditor generates the control finding (based on the control test), using the erp system.
+   - Control on this step (by the auditor): source data inconsistent. If the control finding is data mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): all sections present. If the control finding is received incomplete instead, the control finding is corrected and the step is repeated.
+   - Control on this step (by the auditor): cost center budget available. If the control finding is budget exceeded flag instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): data integrity. If the control finding is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The auditor generates the audit report (based on the control finding), using the erp system.
+   - Control on this step (by the auditor): debit credit mismatch. If the audit report is out of balance instead, the audit report is corrected and the step is repeated.
+8. The auditor sends the audit report to the finance manager, using the erp system.
+   - Control on this step (by the auditor): actor authorization valid. If the audit report is unauthorized record generated instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The finance manager receives the audit report from the auditor, using the erp system.
+   - Control on this step (by the finance manager): recipient account invalid. If the audit report is payment rejected instead, the audit report is corrected and the step is repeated.
+10. The finance manager reviews the audit report (based on the auditor), using the erp system.
+   - Control on this step (by the finance manager): sender authorization valid. If the audit report is unauthorized submission instead, the case is closed.
+   - Control on this step (by the finance manager): expense within policy. If the audit report is policy violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+11. The finance manager approves the audit report (based on the auditor), using the erp system.
+   - Control on this step (by the finance manager): line items unreconciled. If the audit report is incomplete match instead, the audit report is corrected and the step is repeated.
+   - Control on this step (by the finance manager): amount verified. If the audit report is wrong amount instead, the audit report is corrected and the step is repeated.

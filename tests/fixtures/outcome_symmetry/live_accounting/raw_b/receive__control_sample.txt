@@ -1,0 +1,8 @@
+outcomes([
+outcome(misidentified, barcode_mismatch, correct),
+outcome(unlogged, system_sync_failure, retry),
+outcome(delayed, shipment_delay, notify),
+outcome(mislabeled, label_mismatch, correct),
+outcome(unauthorized, chain_of_custody_broken, escalate),
+outcome(incomplete, missing_documentation, notify)
+])

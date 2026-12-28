@@ -1,0 +1,8 @@
+outcomes([
+outcome(generated_with_missing_employees, timesheet_completeness, correct),
+outcome(generated_duplicate, idempotency_check, abort),
+outcome(generated_with_incorrect_rates, pay_rate_sync, correct),
+outcome(generated_out_of_period, pay_period_alignment, correct),
+outcome(generated_pending_approval, approval_workflow, notify),
+outcome(generated_with_tax_errors, tax_table_currency, escalate)
+])

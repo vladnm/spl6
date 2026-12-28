@@ -1,0 +1,8 @@
+outcomes([
+outcome(partial_generation, mandatory_fields_incomplete, correct),
+outcome(mismatched, application_data_mismatch, correct),
+outcome(orphaned, credit_check_pending, escalate),
+outcome(delayed, system_timeout, retry),
+outcome(unauthorized, insufficient_permissions, escalate),
+outcome(misreferenced, wrong_application_reference, correct)
+])

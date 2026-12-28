@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicated, idempotency_check_missing, correct),
+  outcome(misclassified, severity_mapping_incorrect, correct),
+  outcome(orphaned, control_test_reference_invalid, abort),
+  outcome(incomplete, required_fields_missing, retry),
+  outcome(unauthorized, auditor_permission_insufficient, escalate),
+  outcome(stale, control_test_data_outdated, notify)
+])

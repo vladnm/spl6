@@ -1,0 +1,8 @@
+outcomes([
+outcome(unbalanced, debits_equal_credits, correct),
+outcome(incomplete, all_accounts_included, correct),
+outcome(wrong_period, period_matches_reporting_date, notify),
+outcome(stale_version, data_is_current, retry),
+outcome(unauthorized_source, sender_is_authorized, escalate),
+outcome(format_incompatible, file_format_supported, abort)
+])

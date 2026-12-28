@@ -1,0 +1,2 @@
+A
+Description B adds redundant "decision notice" hand-offs right before the vendor master and the signed contract are sent to the same recipient, and those artifacts already convey the decision, so A's leaner flow is more realistic.

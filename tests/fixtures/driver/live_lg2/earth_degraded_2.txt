@@ -1,0 +1,1 @@
+chain([action(earth_reasoner,compare,earth_source_case),action(earth_reasoner,generate,earth_source_case)])

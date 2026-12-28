@@ -1,0 +1,238 @@
+You are an experienced ontology engineer. A process engine describes each step of a
+business process by a verb and by the roles the step's participants play. You are asked to
+map them onto the published vocabulary W3C DPVCG Data Privacy Vocabulary (DPV) 2.3 (its Processing types and its properties), using ONLY the terms listed below
+(no extensions, no other vocabularies).
+
+(1) For each verb, name the ONE class of the vocabulary that a step with this verb would be
+an instance of, or NONE if no class fits.
+(2) For each role, name the properties of the vocabulary that would state the role's filler
+on such a step (one or more, comma-separated), or NONE if no property states it.
+
+VERBS
+generate: creation: the actor makes a new object (the step's result)
+send: movement, outbound: the actor hands an object over to another party
+receive: movement, inbound: the actor takes in an object another party handed over
+compare: information processing: the actor inspects an object against a reference object
+review: information processing: the actor forms a judgement of work another party handed in
+approve: decision gate: the actor decides to approve an object another party prepared
+authorize: decision gate: the actor grants authority for an object
+activate: process control: the actor puts an object into operation
+
+ROLES
+agent: who performs the step
+object: the thing the step acts on
+result: the thing a creation step makes
+instrument: the tool the step is performed with, when it is not the actor
+recipient: the party an object is handed over to; the party whose work a decision or a review is about
+sender: the party an object was handed over from
+input: the existing object a creation is made from
+reference: the object another object is compared against
+authorization: for a thing made from an input that another actor approved earlier: the link from the made thing to that approving decision or to its maker
+
+Answer with exactly one line per verb and per role, using the term names exactly as listed,
+and nothing else:
+CLASS<TAB><verb><TAB><ClassName or NONE>
+ROLE<TAB><role><TAB><property names, comma-separated, or NONE>
+Then a line containing only END.
+
+VOCABULARY TERMS (kind, name, domain, range, definition)
+class	Access			to access data
+class	Acquire			to come into possession or control of the data
+class	Adapt			to modify the data, often rewritten into a new form for a new use
+class	Aggregate			to aggregate data
+class	Align			to adjust the data to be in relation to another data
+class	Alter			to change the data without changing it into something else
+class	Analyse			to study or examine the data in detail
+class	Anonymise			to irreversibly alter personal data in such a way that an unique data subject can no longer be identified directly or indirectly or in combination with other data
+class	Assess			to assess data for some criteria
+class	Collect			to gather data from someone
+class	Combine			to join or merge data
+class	Consult			to consult or query data
+class	Copy			to produce an exact reproduction of the data
+class	CrossBorderTransfer			to move data from one jurisdiction (border) to another
+class	Delete			to remove data in a logical fashion i.e. with the possibility of retrieval
+class	Derive			to create new derivative data from the original data
+class	Destruct			to process data in a way it no longer exists or cannot be repaired
+class	Disclose			to make data known
+class	DiscloseByTransmission			to disclose data by means of transmission
+class	Display			to present or show data
+class	Disseminate			to spread data throughout
+class	Download			to provide a copy or to receive a copy of data over a network or internet
+class	Erase			to remove data from existence i.e. without the possibility of retrieval
+class	Export			to provide a copy of data from one system to another
+class	Filter			to filter or keep data for some criteria
+class	Format			to arrange or structure data in a specific form
+class	Generate			to generate or create data
+class	Infer			to infer data from existing data
+class	MakeAvailable			to transform or publish data to be used
+class	Match			to combine, compare, or match data from different sources
+class	Modify			to modify or change data
+class	Monitor			to monitor data for some criteria
+class	Move			to move data from one location to another including deleting the original copy
+class	Observe			to obtain data through observation
+class	Obtain			to solicit or gather data from someone
+class	Organise			to organize data for arranging or classifying
+class	Processing			Operations or 'processing' performed on data
+class	Profiling			to create a profile that describes or represents a person
+class	Pseudonymise			to replace personal identifiable information by artificial identifiers
+class	Query			to query or make enquiries over data
+class	Record			to make a record (especially media)
+class	Reformat			to rearrange or restructure data to change its form
+class	Remove			to destruct or erase data
+class	Restrict			to apply a restriction on the processing of specific records
+class	Retrieve			to retrieve data, often in an automated manner
+class	Screen			to remove data for some criteria
+class	Share			to give data (or a portion of it) to others
+class	Store			to keep data for future use
+class	Structure			to arrange data according to a structure
+class	Tracking			to use data to track a specific factor (e.g. a human or their activities) across multiple distinct contexts
+class	TrackingByFirstParty			to perform tracking where the performing entity is a first party within the context
+class	TrackingByThirdParty			to perform tracking where the performing entity is a third party within the context
+class	Transfer			to move data from one place to another
+class	Transform			to change the form or nature of data
+class	Transmit			to send out data
+class	Use			to use data
+property	hasActiveEntity		Entity	indicates the entity is actively involved in specified context
+property	hasActivityStatus		ActivityStatus	Indicates the status of activity of specified concept
+property	hasAddress	Entity		Specifies address of a legal entity such as street address or pin code
+property	hasAlgorithmicLogic		AlgorithmicLogic	Indicates the logic used in processing such as for automated decision making
+property	hasApplicability		Applicability	Indicates situations where the context is not applicable, information is not available, or this is unknown. An appropriate instance of dpv:Applicability should be used with this relation to express th
+property	hasApplicableLaw		Law	Indicates applicability of a Law
+property	hasAssessment		Assessment	Indicates a relevant assessment associated with the specific context
+property	hasAuditStatus		AuditStatus	Indicates the status of audit associated with specified concept
+property	hasAuthority		Authority	Indicates applicability of authority for a jurisdiction
+property	hasAutomationLevel		AutomationLevel	Indicates the level of automation involved in implementation of the specified context
+property	hasComplianceStatus		ComplianceStatus	Indicates the status of compliance of specified concept
+property	hasConformanceStatus		ConformanceStatus	Indicates the status of being conformant or non-conformant
+property	hasConsentControl		ConsentControl	Specific a control associated with consent
+property	hasConsentStatus		ConsentStatus	Specifies the state or status of consent
+property	hasConsequence		Consequence	Indicates consequence(s) possible or arising from specified concept
+property	hasConsequenceOn	Consequence		Indicates the thing (e.g. plan, process, or entity) affected by a consequence
+property	hasContact	Entity		Specifies contact details of a legal entity such as phone or email
+property	hasContext		Context	Indicates a purpose is restricted to the specified context(s)
+property	hasContractControl	Contract	ContractControl	Indicates the contract to be used with a contract
+property	hasContractStatus	Contract	ContractStatus	Indicates the status of the contract
+property	hasContractualClause	Contract,ContractualClause	ContractualClause	Indicates the association or involvement of specified contractual clause
+property	hasContractualFulfilmentStatus	Contract,ContractualClause	ContractStatus	Indicates the fulfilment status of a contract or a contractual clause
+property	hasCountry		Country	Indicates applicability of specified country
+property	hasData		Data	Indicates associated with Data (may or may not be personal)
+property	hasDataController		DataController	Indicates association with Data Controller
+property	hasDataExporter		DataExporter	Indicates inclusion or applicability of a LegalEntity in the role of Data Exporter
+property	hasDataImporter		DataImporter	Indicates inclusion or applicability of a LegalEntity in the role of Data Importer
+property	hasDataProcessor		DataProcessor	Indicates inclusion or applicability of a Data Processor
+property	hasDataProtectionOfficer		DataProtectionOfficer	Specifies an associated data protection officer
+property	hasDataSource		DataSource	Indicates the source or origin of data being processed
+property	hasDataSubject		DataSubject	Indicates association with Data Subject
+property	hasDataSubjectScale		DataSubjectScale	Indicates the scale of data subjects
+property	hasDataVolume		DataVolume	Indicates the volume of data
+property	hasDeterrence	Context	Deterrence	Specifies applicability or inclusion of a deterrence rule within specified context
+property	hasDuration		Duration	Indicates information about duration
+property	hasEntity		Entity	Indicates inclusion or applicability of an entity to some concept
+property	hasEntityControl		EntityInvolvement	Indicates a control or measure provided for an entity to perform the specified action
+property	hasEntityInvolvement		EntityInvolvement	Indicates involvement of an entity in specified context
+property	hasExpectation		ExpectationStatus	Indicates whether the specified context was expected or unexpected
+property	hasFee		FeeRequirement	Indicates whether a fee is required for the specified context
+property	hasFrequency		Frequency	Indicates the frequency with which something takes place
+property	hasFulfilmentStatus	Context	Rule	Specifies the fulfillment status associated with a rule
+property	hasGeographicCoverage		GeographicCoverage	Indicates the geographic coverage (of specified context)
+property	hasHumanInvolvement		HumanInvolvement	Indicates Involvement of humans in processing such as within automated decision making process
+property	hasHumanSubject		HumanSubject	Indicates association with Human Subject
+property	hasIdentifier			Indicates an identifier associated for identification or reference
+property	hasImpact		Impact	Indicates impact(s) possible or arising as consequences from specified concept
+property	hasImpactAssessment		ImpactAssessment	Indicates an impact assessment associated with the specific context
+property	hasImpactOn	Impact		Indicates the thing (e.g. plan, process, or entity) affected by an impact
+property	hasImportance		Importance	Indicates the importance for specified context or criteria
+property	hasIndicationMethod			Specifies the method by which an entity has indicated the specific context
+property	hasInformedStatus		EntityInformedStatus	Indicates whether an entity was informed or uninformed
+property	hasIntention		IntentionStatus	Indicates whether the specified context was intended or unintended
+property	hasInverseJurisdiction	Jurisdiction	InverseJurisdiction	Indicates the inverse jurisdiction for a given jurisdiction
+property	hasInvolvement		InvolvementStatus	Indicates the involvement status for the specified context
+property	hasJointDataControllers		JointDataControllers	Indicates inclusion or applicability of a Joint Data Controller
+property	hasJurisdiction		Location	Indicates applicability of specified jurisdiction
+property	hasJustification	RightExerciseActivity	Justification	Indicates a justification for specified concept or context
+property	hasLawfulness		Lawfulness	Indicates the status of being lawful or legally compliant
+property	hasLegalBasis		LegalBasis	Indicates use or applicability of a Legal Basis
+property	hasLegalMeasure		LegalMeasure	Indicates use or applicability of Legal measure
+property	hasLikelihood		Likelihood	Indicates the likelihood associated with a concept
+property	hasLocation		Location	Indicates information about location
+property	hasName	Entity		Specifies name of a legal entity
+property	hasNecessity		Necessity	Indicates the necessity for specified context or criteria
+property	hasNonInvolvedEntity		Entity	indicates the entity is not involved in specified context
+property	hasNonPersonalDataProcess		NonPersonalDataProcess	Indicates association with a Non-Personal Data Process
+property	hasNotice		Notice	Indicates the use or applicability of a Notice for the specified context
+property	hasNoticeIcon		NoticeIcon	Indicates the concept can be represented graphically using the specified icon
+property	hasNoticeLayer	Notice,NoticeLayer	NoticeLayer	Indicates the use of a notice layer within a notice or to associate a layer with another layer
+property	hasNoticeStatus	Notice	NoticeStatus	Indicates the status of the associated notice
+property	hasNotificationStatus		NotificationStatus	Indicates the status associated with a notice
+property	hasObligation	Context	Obligation	Specifies applicability or inclusion of an obligation rule within specified context
+property	hasOrganisationalMeasure		OrganisationalMeasure	Indicates use or applicability of Organisational measure
+property	hasOrganisationalUnit	Entity	OrganisationalUnit	Indicates the specified entity is a unit of the organisation
+property	hasOutcome			Indicates an outcome of specified concept or context
+property	hasParty	Contract	LegalEntity	Indicates a legal entity involved as a party in a contract
+property	hasPassiveEntity		Entity	indicates the entity is passively involved in specified context
+property	hasPermission	Context	Permission	Specifies applicability or inclusion of a permission rule within specified context
+property	hasPersonalData		PersonalData	Indicates association with Personal Data
+property	hasPersonalDataHandling		PersonalDataHandling	Indicates association with Personal Data Handling
+property	hasPersonalDataProcess		PersonalDataProcess	Indicates association with a Personal Data Process
+property	hasPhysicalMeasure		PhysicalMeasure	Indicates use or applicability of Physical measure
+property	hasPolicy		Policy	Indicates policy applicable or used
+property	hasProcess		Process	Indicates association with a Process
+property	hasProcessing		Processing	Indicates association with Processing
+property	hasProcessingCondition		ProcessingCondition	Indicates information about processing condition
+property	hasProcessingScale		ProcessingScale	Indicates the scale of processing operations
+property	hasProhibition	Context	Prohibition	Specifies applicability or inclusion of a prohibition rule within specified context
+property	hasPurpose		Purpose	Indicates association with Purpose
+property	hasRecipient	RightExerciseActivity	Recipient	Indicates Recipient of Data
+property	hasRecipientDataController		DataController	Indicates inclusion or applicability of a Data Controller as a Recipient of personal data
+property	hasRecipientThirdParty		ThirdParty	Indicates inclusion or applicability of a Third Party as a Recipient of personal data
+property	hasRecommendation	Context	Recommendation	Specifies applicability or inclusion of a recommendation rule within specified context
+property	hasRecordOfActivity		RecordsOfActivities	Indicates a relevant record of activity
+property	hasRelationWithDataSubject	Entity		Indicates the relation between specified Entity and Data Subject
+property	hasRepresentative	Entity	Representative	Specifies representative of the legal entity
+property	hasRequestStatus		RequestStatus	Indicates the status associated with a request
+property	hasResidualRisk	Risk	ResidualRisk	Indicates the associated risk is the remaining or residual risk from applying mitigation measures or treatments to this risk
+property	hasResponsibleEntity		Entity	Specifies the indicated entity is responsible within some context
+property	hasReuseCompatibility		ReuseCompatibility	Indicates the reuse compatibility for the specified context
+property	hasRight		Right	Indicates use or applicability of Right
+property	hasRisk		Risk	Indicates applicability of Risk for this concept
+property	hasRiskAssessment		RiskAssessment	Indicates an associated risk assessment
+property	hasRiskLevel	Risk	RiskLevel	Indicates the associated risk level associated with a risk
+property	hasRule	Context	Rule	Specifies applicability or inclusion of a rule within specified context
+property	hasScale		Scale	Indicates the scale of specified concept
+property	hasScope		Scope	Indicates the scope of specified concept or context
+property	hasSector		Sector	Indicates the purpose is associated with activities in the indicated (Economic) Sector(s)
+property	hasSensitivityLevel		SensitivityLevel	Indicates the associated level of sensitivity
+property	hasService		Service	Indicates associated with the specified service
+property	hasServiceConsumer	Service	ServiceConsumer	Indicates the entity that consumes or receives the associated service
+property	hasServiceProvider	Service	ServiceProvider	Indicates the entity that provides the associated service
+property	hasSeverity		Severity	Indicates the severity associated with a concept
+property	hasStatus	RightExerciseActivity	Status	Indicates the status of specified concept
+property	hasStorageCondition		StorageCondition	Indicates information about storage condition
+property	hasSubsidiary	Organisation	Organisation	Indicates this entity has the specified entity as its subsidiary
+property	hasTechnicalMeasure		TechnicalMeasure	Indicates use or applicability of Technical measure
+property	hasTechnicalOrganisationalMeasure		TechnicalOrganisationalMeasure	Indicates use or applicability of Technical or Organisational measure
+property	hasThirdCountry		ThirdCountry	Indicates applicability or relevance of a 'third country'
+property	hasThirdParty		ThirdParty	Indicates association with Third Party
+property	hasUncategorisedData		UncategorisedData	Indicates association with the specified uncategorised data
+property	hasUnstructuredData		UnstructuredData	Indicates association with the specified unstructured data
+property	isAfter	RightExerciseActivity	RightExerciseActivity	Indicates the specified concepts is 'after' this concept in some context
+property	isApplicableFor		Scope	Indicates the concept or information is applicable for specified context
+property	isAuthorityFor	Authority		Indicates area, scope, or applicability of an Authority
+property	isBefore	RightExerciseActivity	RightExerciseActivity	Indicates the specified concepts is 'before' this concept in some context
+property	isDeterminedByEntity		Entity	Indicates the context is determined by the specified entity
+property	isDuring			Indicates the specified concepts occur 'during' this concept in some context
+property	isExercisedAt	ActiveRight	RightExerciseNotice	Indicates context or information about exercising a right
+property	isImplementedByEntity	RightExerciseActivity	Entity	Indicates implementation details such as entities or agents
+property	isImplementedUsingTechnology		Technology	Indicates implementation details such as technologies or processes
+property	isIndicatedAtTime			Specifies the temporal information for when the entity has indicated the specific context
+property	isIndicatedBy		Entity	Specifies entity who indicates the specific context
+property	isMitigatedByMeasure	Risk	RiskMitigationMeasure	Indicate a risk is mitigated by specified measure
+property	isNotApplicableFor		Scope	Indicates the concept or information is not applicable for specified context
+property	isOrganisationalUnitOf	OrganisationalUnit	Entity	Indicates this entity is an organisational unit of the specified entity
+property	isOutsideOfLocation		Location	Indicates the interpretation where the location being referenced is outside of the indicated concept
+property	isPolicyFor	Policy		Indicates the context or application of policy
+property	isRepresentativeFor	Representative	Entity	Indicates the entity is a representative for specified entity
+property	isResidualRiskOf	ResidualRisk	Risk	Indicates this risk is the remaining or residual risk from applying mitigation measures or treatments to specified risk
+property	isSubsidiaryOf	Organisation	Organisation	Indicates this entity is the subsidiary of the specified entity
+property	mitigatesRisk	RiskMitigationMeasure	Risk	Indicates risks mitigated by this concept
+property	supportsComplianceWith	TechnicalOrganisationalMeasure		Indicate the measure is required for meeting specified requirement or satisfying specified condition/constraint

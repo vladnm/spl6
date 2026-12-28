@@ -1,0 +1,46 @@
+Process: payroll
+
+1. The employee generates the timesheet, using the payroll system.
+2. The employee sends the timesheet to the payroll officer, using the payroll system.
+3. The payroll officer receives the timesheet from the employee, using the payroll system.
+   - Control on this step (by the payroll officer): incomplete vendor master fields. If the timesheet is partially activated instead, the timesheet is corrected and the step is repeated.
+   - Control on this step (by the payroll officer): sender authorization. If the timesheet is unauthorized send instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The payroll officer generates the payroll run (based on the timesheet), using the payroll system.
+   - Control on this step (by the payroll officer): auditor authorization valid. If the payroll run is blocked permission denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll officer): application link missing. If the payroll run is orphaned vendor record instead, the payroll run is corrected and the step is repeated.
+5. The payroll officer sends the payroll run to the finance manager, using the payroll system.
+   - Control on this step (by the payroll officer): source documents outdated. If the payroll run is stale data sent instead, the payroll run is corrected and the step is repeated.
+   - Control on this step (by the payroll officer): purchase order exists. If the payroll run is po not found instead, the case is closed.
+6. The finance manager receives the payroll run from the payroll officer, using the payroll system.
+   - Control on this step (by the finance manager): identity verifiable. If the payroll run is received unverifiable instead, the case is closed.
+   - Control on this step (by the finance manager): currency matches. If the payroll run is currency mismatch instead, the payroll run is corrected and the step is repeated.
+7. The finance manager approves the payroll run, using the payroll system.
+   - Control on this step (by the finance manager): purchase order exists. If the payroll run is po not found instead, the case is closed.
+   - Control on this step (by the finance manager): three way match incomplete. If the payroll run is partially matched instead, the payroll run is corrected and the step is repeated.
+   - If declined instead: the finance manager generates the payroll run decline notice (based on the payroll run), using the payroll system; then the finance manager sends the payroll run decline notice to the payroll officer, using the payroll system; then the payroll officer receives the payroll run decline notice from the finance manager, using the payroll system; the case ends here.
+8. The finance manager sends the payroll run to the payroll system, using the payroll system.
+   - Control on this step (by the finance manager): correct account. If the payroll run is misapplied instead, the payroll run is corrected and the step is repeated.
+   - Control on this step (by the finance manager): vendor master outdated. If the payroll run is stale vendor data instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The payroll system receives the payroll run from the finance manager.
+   - Control on this step (by the payroll system): quantity mismatch. If the payroll run is partial match only instead, the payroll run is corrected and the step is repeated.
+   - Control on this step (by the payroll system): invoice price within tolerance. If the payroll run is price variance exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The payroll system generates the salary payment (based on the payroll run).
+   - Control on this step (by the payroll system): timeliness. If the salary payment is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+11. The payroll system sends the salary payment to the employee.
+   - Control on this step (by the payroll system): amount consistency. If the salary payment is received mismatched instead, the case is escalated to a decision-maker and waits until it is resolved.
+12. The employee receives the salary payment from the payroll system, using the payroll system.
+   - Control on this step (by the employee): account code valid. If the salary payment is rejected by gl instead, the salary payment is corrected and the step is repeated.
+   - Control on this step (by the employee): sufficient budget available. If the salary payment is budget exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): compliance check. If the salary payment is blocked compliance instead, the case is escalated to a decision-maker and waits until it is resolved.
+13. The payroll system generates the journal entry (based on the salary payment).
+   - Control on this step (by the payroll system): full amount matched. If the journal entry is partial amount received instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the payroll system): entity identity verified. If the journal entry is mismatched entity instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): sender is authorized accountant. If the journal entry is unauthorized source instead, the case is escalated to a decision-maker and waits until it is resolved.
+14. The payroll system sends the journal entry to the ledger system.
+   - Control on this step (by the payroll system): treasurer authorised. If the journal entry is rejected authoriser invalid instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the payroll system): sender authorized. If the journal entry is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): batch integrity. If the journal entry is mismatched batch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): debit credit mismatch. If the journal entry is out of balance instead, the journal entry is corrected and the step is repeated.
+15. The finance manager generates the payroll run outcome notice, using the payroll system.
+16. The finance manager sends the payroll run outcome notice to the payroll officer, using the payroll system.
+17. The payroll officer receives the payroll run outcome notice from the finance manager, using the payroll system.

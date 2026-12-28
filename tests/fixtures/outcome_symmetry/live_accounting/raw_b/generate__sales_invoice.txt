@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_invoiced, order_fully_delivered, retry),
+  outcome(blocked_by_credit_hold, customer_credit_limit_ok, escalate),
+  outcome(incorrect_tax_calculation, tax_code_configured, correct),
+  outcome(wrong_pricing_applied, price_master_current, correct),
+  outcome(posted_to_wrong_period, fiscal_period_open, correct),
+  outcome(customer_data_mismatch, customer_master_data_current, notify)
+]).

@@ -1,0 +1,5 @@
+mode	property	expected_gaps	new_gaps	true_positive	gaps_gone
+strict	hasDataExporter	96	96	96	0
+strict	isImplementedUsingTechnology	354	354	354	0
+lenient	hasLegalBasis	16	16	16	0
+lenient	isImplementedUsingTechnology	354	354	354	0

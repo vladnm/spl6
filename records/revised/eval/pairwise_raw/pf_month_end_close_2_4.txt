@@ -1,0 +1,2 @@
+B
+Description B routes corrections back through the finance manager instead of letting the CFO bypass them, and it ends by formally telling the finance manager the outcome, which matches the reporting chain and communication loop real organisations use.

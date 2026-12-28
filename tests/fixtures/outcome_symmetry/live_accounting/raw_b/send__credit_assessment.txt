@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, wrong_recipient_selected, correct),
+outcome(rejected_validation, data_incomplete, correct),
+outcome(access_denied, insufficient_permissions, escalate),
+outcome(stale_version_sent, outdated_snapshot_used, retry),
+outcome(recipient_unavailable, analyst_inactive, notify),
+outcome(corrupted_payload, serialization_error, retry)
+])

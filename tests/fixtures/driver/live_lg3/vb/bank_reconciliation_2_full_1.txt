@@ -1,0 +1,1 @@
+chain([action(a1, generate, reconciliation_analyst, ledger_system, reconciling_item, bank_statement, 'reconciling_item:generated')], deltas([add_memory(reconciling_item)]))

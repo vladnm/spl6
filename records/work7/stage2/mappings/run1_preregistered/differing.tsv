@@ -1,0 +1,13 @@
+profile	cell	proposal	hand
+odrl	role(agent)	assigner	assignee
+odrl	role(recipient)	assignee	
+odrl	role(sender)	assigner	
+org	role(membership)	member	hasMembership,memberOf
+org	role(membership)	organization	hasMembership,memberOf
+org	role(post)	heldBy	holds
+org	role(post)	postIn	holds
+provo	role(authorization)	wasInfluencedBy	
+schemaorg	class(approve)	AcceptAction	AuthorizeAction
+schemaorg	class(approve)	EndorseAction	AuthorizeAction
+schemaorg	class(review)	ReviewAction	AssessAction
+schemaorg	role(recipient)	participant	recipient

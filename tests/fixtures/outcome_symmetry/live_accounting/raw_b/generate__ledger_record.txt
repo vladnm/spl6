@@ -1,0 +1,8 @@
+outcomes([
+outcome(misperiodized, period_lock_respected, correct),
+outcome(incomplete, required_fields_present, correct),
+outcome(unauthorized, permission_granted, escalate),
+outcome(inconsistent, source_data_synced, retry),
+outcome(delayed, timely_processing, notify),
+outcome(orphaned, parent_account_linked, abort)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+outcome(stale_data_used, customer_record_not_refreshed, retry),
+outcome(partial_match_only, customer_identity_ambiguous, escalate),
+outcome(credit_check_blocked, customer_account_flagged, escalate),
+outcome(external_bureau_unavailable, bureau_service_reachable, retry),
+outcome(mismatched_customer_profile, customer_data_consistent, correct),
+outcome(unauthorized_access_attempt, analyst_permissions_valid, abort)
+]).

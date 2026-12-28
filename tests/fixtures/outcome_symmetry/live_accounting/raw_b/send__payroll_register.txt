@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_wrong_recipient, recipient_address_valid, correct),
+  outcome(sent_incomplete, register_data_complete, abort),
+  outcome(sent_unauthorized, sender_permission_valid, escalate),
+  outcome(sent_but_rejected, recipient_mailbox_accepting, notify),
+  outcome(sent_encrypted_failed, encryption_configured, retry),
+  outcome(sent_delayed, network_connection_stable, retry)
+])

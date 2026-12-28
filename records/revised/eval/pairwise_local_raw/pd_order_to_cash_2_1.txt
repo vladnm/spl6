@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly depicts the customer interacting with the organization via their own portal (rather than the internal CRM) and includes the standard step of the sales clerk relaying a sales manager's rejection back to the customer, whereas Description B incorrectly has the customer using the internal CRM and omits the necessary communication loop for order rejections.

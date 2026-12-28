@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_validated, incomplete_receipt_set, correct),
+  outcome(duplicate_flagged, duplicate_receipt_detected, notify),
+  outcome(validation_blocked, erp_system_unavailable, retry),
+  outcome(mismatched_currency, currency_code_inconsistent, correct),
+  outcome(policy_violation, expense_exceeds_policy_limit, escalate),
+  outcome(stale_comparison, receipt_data_outdated, abort)
+])

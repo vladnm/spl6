@@ -1,0 +1,3 @@
+A
+
+In a real organization, when a finance department or cost center manager returns an expense claim for correction, it is sent directly back to the employee who submitted it, rather than being routed back through the manager or finance department as described in Description B.

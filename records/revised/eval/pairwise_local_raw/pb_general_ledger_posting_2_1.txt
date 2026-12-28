@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it presents a linear, standard workflow without the convoluted and redundant "return for correction" loop in Description A, which incorrectly implies that a CFO would send a trial balance back to a GL Accountant for modification rather than simply rejecting it or requesting a corrected version through a standard exception process.

@@ -1,0 +1,33 @@
+Process: bank reconciliation
+
+1. The banking system generates the bank statement.
+2. The banking system sends the bank statement to the accountant.
+   - Control on this step (by the banking system): po quantity equals invoice quantity. If the bank statement is quantity mismatch instead, the bank statement is corrected and the step is repeated.
+3. The accountant receives the bank statement from the banking system, using the banking system.
+   - Control on this step (by the accountant): clerk permissions invalid. If the bank statement is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The accountant generates the ledger record, using the ledger system.
+   - Control on this step (by the accountant): all accounts included. If the ledger record is incomplete instead, the ledger record is corrected and the step is repeated.
+5. The accountant compares the bank statement (based on the ledger record), using the ledger system.
+   - Control on this step (by the accountant): payment terms not honored. If the bank statement is early payment instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The accountant generates the reconciliation (based on the bank statement), using the ledger system.
+   - Control on this step (by the accountant): debit credit mismatch. If the reconciliation is unbalanced entry instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the accountant): format compatible. If the reconciliation is received wrong format instead, the reconciliation is corrected and the step is repeated.
+7. The accountant sends the reconciliation to the treasurer, using the ledger system.
+   - Control on this step (by the accountant): sender permissions invalid. If the reconciliation is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): clerk has permission. If the reconciliation is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The treasurer receives the reconciliation from the accountant, using the ledger system.
+   - Control on this step (by the treasurer): data integrity. If the reconciliation is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): customer authorization valid. If the reconciliation is unauthorized order instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): three way match incomplete. If the reconciliation is partially matched instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the treasurer): recipient address correct. If the reconciliation is misrouted instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the treasurer): subset accounts matched. If the reconciliation is partially tied out instead, the reconciliation is corrected and the step is repeated.
+9. The treasurer reviews the reconciliation, using the ledger system.
+   - Control on this step (by the treasurer): period open for posting. If the reconciliation is locked period violation instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the treasurer): all accounts included. If the reconciliation is sent incomplete instead, the reconciliation is corrected and the step is repeated.
+10. The treasurer approves the reconciliation, using the ledger system.
+   - Control on this step (by the treasurer): permission check. If the reconciliation is unauthorized record instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): permission check. If the reconciliation is unauthorized record instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - If declined instead: the treasurer generates the reconciliation decline notice (based on the reconciliation), using the ledger system; then the treasurer sends the reconciliation decline notice to the accountant, using the ledger system; then the accountant receives the reconciliation decline notice from the treasurer, using the ledger system; the case ends here.
+11. The treasurer generates the reconciliation outcome notice, using the ledger system.
+12. The treasurer sends the reconciliation outcome notice to the accountant, using the ledger system.
+13. The accountant receives the reconciliation outcome notice from the treasurer, using the ledger system.

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approval_conflict, concurrent_modification, retry),
+  outcome(permission_denied, insufficient_authorization, escalate),
+  outcome(stale_version, document_changed_since_review, correct),
+  outcome(signature_failure, digital_signature_invalid, correct),
+  outcome(prerequisite_missing, auditor_signoff_absent, notify),
+  outcome(system_error, erp_system_unavailable, retry)
+]).

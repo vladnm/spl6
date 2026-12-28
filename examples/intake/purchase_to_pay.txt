@@ -1,0 +1,6 @@
+Purchase-to-pay procedure.
+A requester creates a purchase requisition in the procurement portal and sends it to the buyer.
+The buyer receives the requisition, generates a purchase order in the ERP and sends it to the supplier.
+The supplier receives the purchase order, generates an invoice and sends the invoice to accounts payable.
+Accounts payable receives the invoice, generates a payment in the ERP, and sends the payment to the supplier through the bank portal.
+Finally, accounts payable generates a journal entry for the payment.

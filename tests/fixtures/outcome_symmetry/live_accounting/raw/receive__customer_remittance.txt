@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misapplied_cash, correct_account_identified, correct),
+  outcome(short_payment, full_amount_matched, notify),
+  outcome(overpayment, amount_matches_invoice, notify),
+  outcome(unidentified_remittance, remittance_reference_valid, escalate),
+  outcome(duplicate_receipt, uniqueness_check_passed, correct),
+  outcome(currency_mismatch, currency_matches, correct)
+]).

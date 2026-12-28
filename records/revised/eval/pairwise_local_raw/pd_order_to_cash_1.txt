@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly assigns the communication of invoice corrections and payment declines to the AR system (used by the AR clerk) and customer system, whereas Description B illogically routes these business communications through the bank system, which is strictly for financial transactions.

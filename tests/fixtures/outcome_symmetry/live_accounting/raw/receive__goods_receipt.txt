@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_receipt, receipt_not_already_recorded, correct),
+  outcome(quantity_mismatch, quantity_matches_purchase_order, correct),
+  outcome(unauthorized_receipt, actor_role_authorized, escalate),
+  outcome(po_not_found, purchase_order_exists, abort),
+  outcome(partial_receipt, full_quantity_delivered, notify),
+  outcome(late_receipt, received_within_expected_window, notify)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(incomplete, completeness_check_failed, correct),
+outcome(wrong_period, document_identity_mismatch, notify),
+outcome(received_late, submission_deadline_missed, notify),
+outcome(unauthorized_source, sender_authorization_failed, escalate),
+outcome(data_mismatch, reconciliation_check_failed, correct),
+outcome(unlogged, system_recording_failed, retry)
+])

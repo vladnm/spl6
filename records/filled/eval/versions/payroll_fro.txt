@@ -1,0 +1,20 @@
+Process: payroll
+
+1. The employee generates the timesheet, using the payroll system.
+2. The employee sends the timesheet to the payroll officer, using the payroll system.
+3. The payroll officer receives the timesheet from the employee, using the payroll system.
+4. The payroll officer generates the payroll run (based on the timesheet), using the payroll system.
+5. The payroll officer sends the payroll run to the finance manager, using the payroll system.
+6. The finance manager receives the payroll run from the payroll officer, using the payroll system.
+7. The finance manager approves the payroll run, using the payroll system.
+   - If returned for correction instead: the finance manager sends the payroll run to the payroll officer, using the payroll system; then the payroll officer receives the payroll run from the finance manager, using the payroll system; then the payroll officer modifies the payroll run, using the payroll system; then the payroll officer sends the payroll run to the finance manager, using the payroll system; then the finance manager receives the payroll run from the payroll officer, using the payroll system; then it comes back to step 7 for a new decision.
+8. The finance manager sends the payroll run to the payroll system, using the payroll system.
+9. The payroll system receives the payroll run from the finance manager.
+10. The payroll system generates the salary payment (based on the payroll run).
+11. The payroll system sends the salary payment to the employee.
+12. The employee receives the salary payment from the payroll system, using the payroll system.
+13. The payroll system generates the journal entry (based on the salary payment).
+14. The payroll system sends the journal entry to the ledger system.
+15. The finance manager generates the payroll run outcome notice, using the payroll system.
+16. The finance manager sends the payroll run outcome notice to the payroll officer, using the payroll system.
+17. The payroll officer receives the payroll run outcome notice from the finance manager, using the payroll system.

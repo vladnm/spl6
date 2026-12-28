@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, payee_account_valid, correct),
+  outcome(underpaid, amount_calculation_correct, correct),
+  outcome(overpaid, amount_calculation_correct, correct),
+  outcome(unauthorized, approval_obtained, escalate),
+  outcome(delayed, funds_available, retry),
+  outcome(orphaned, claim_reference_valid, notify)
+])

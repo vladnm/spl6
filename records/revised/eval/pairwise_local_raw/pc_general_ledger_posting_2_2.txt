@@ -1,0 +1,3 @@
+B
+
+Description B describes a logical correction loop where the trial balance is returned to the original preparer (the GL accountant) for modification and resubmission, whereas Description A lists a nonsensical sequence of unrelated tasks involving vendors, payroll, and sales that has no connection to correcting a general ledger posting.

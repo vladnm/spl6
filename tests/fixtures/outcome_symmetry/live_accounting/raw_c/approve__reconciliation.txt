@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_discrepancy, balances_match, correct),
+outcome(stale_snapshot, data_current, retry),
+outcome(partially_approved, all_items_validated, correct),
+outcome(locked_by_other_user, resource_unlocked, retry),
+outcome(authority_exceeded, authority_sufficient, escalate),
+outcome(counterpart_unresponsive, accountant_confirmed, notify)
+]).

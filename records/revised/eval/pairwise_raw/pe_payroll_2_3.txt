@@ -1,0 +1,2 @@
+B
+Description B is more realistic: in a real payroll workflow the approval status inside the HR, payroll, banking or ledger system already informs the next party. Description A's separately generated and sent "decision notice" after nearly every approval is redundant paperwork, and it isn't even applied consistently, since the finance manager's approval has no notice.

@@ -1,0 +1,3 @@
+A
+
+Description A includes an explicit approval notice from the finance manager to the procurement officer, which mirrors the decline-notice path and reflects the formal, documented approval handoff real organisations typically keep before creating the vendor master record.

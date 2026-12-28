@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, wrong_vendor_contact, correct),
+  outcome(delayed, transmission_delay, retry),
+  outcome(rejected_format, invalid_file_format, correct),
+  outcome(partial_content, data_truncation, correct),
+  outcome(encryption_failed, encryption_key_mismatch, escalate),
+  outcome(unauthorized_disclosure, access_control_breach, escalate)
+])

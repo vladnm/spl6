@@ -1,0 +1,1 @@
+chain([action(a1, compare, analogy_engine, source_mapper, tide_source_case, unknown, 'result:generated')])

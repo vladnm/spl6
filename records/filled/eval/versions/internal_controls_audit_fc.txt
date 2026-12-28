@@ -1,0 +1,33 @@
+Process: internal controls audit
+
+1. The erp system generates the control sample.
+2. The erp system sends the control sample to the auditor.
+   - Control on this step (by the erp system): source data inconsistent. If the control sample is data mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The auditor receives the control sample from the erp system, using the erp system.
+   - Control on this step (by the auditor): match validation failed. If the control sample is rejected by recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The auditor generates the control test (based on the control sample), using the erp system.
+   - Control on this step (by the auditor): subset accounts matched. If the control test is partially tied out instead, the control test is corrected and the step is repeated.
+5. The auditor compares the control sample (based on the control test), using the erp system.
+   - Control on this step (by the auditor): idempotency check passed. If the control sample is duplicate posted instead, the control sample is corrected and the step is repeated.
+   - Control on this step (by the auditor): secure channel used. If the control sample is intercepted instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The auditor generates the control finding (based on the control test), using the erp system.
+   - Control on this step (by the auditor): expense within policy limits. If the control finding is policy violation flagged instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): recipient authorized. If the control finding is unauthorized receipt instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): balance check passed. If the control finding is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): debit credit mismatch. If the control finding is out of balance instead, the control finding is corrected and the step is repeated.
+7. The auditor generates the audit report (based on the control finding), using the erp system.
+   - Control on this step (by the auditor): fuzzy matching overmatch. If the audit report is false positive match instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The auditor sends the audit report to the finance manager, using the erp system.
+   - Control on this step (by the auditor): payment authorized. If the audit report is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The finance manager receives the audit report from the auditor, using the erp system.
+   - Control on this step (by the finance manager): accounting period closed. If the audit report is wrong period posted instead, the audit report is corrected and the step is repeated.
+10. The finance manager reviews the audit report, using the erp system.
+   - Control on this step (by the finance manager): clerk has permission. If the audit report is generated unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): system data outdated since review. If the audit report is stale review instead, the problem is recorded and the people concerned are notified; the case stops here.
+11. The finance manager approves the audit report, using the erp system.
+   - Control on this step (by the finance manager): wms available. If the audit report is system unresponsive instead, the case is closed.
+   - Control on this step (by the finance manager): journal entry balanced. If the audit report is unbalanced entry instead, the case is closed.
+   - If declined instead: the finance manager generates the audit report decline notice (based on the audit report), using the erp system; then the finance manager sends the audit report decline notice to the auditor, using the erp system; then the auditor receives the audit report decline notice from the finance manager, using the erp system; the case ends here.
+12. The finance manager generates the audit report outcome notice, using the erp system.
+13. The finance manager sends the audit report outcome notice to the auditor, using the erp system.
+14. The auditor receives the audit report outcome notice from the finance manager, using the erp system.

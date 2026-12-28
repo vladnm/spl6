@@ -1,0 +1,3 @@
+B
+
+Description B keeps the correction loop on the same analyst-to-treasurer-to-controller chain as the original submission, so the treasurer sees the corrected version, and it records the controller's approval in a decision notice. Description A lets the corrected reconciliation skip the treasurer's review.

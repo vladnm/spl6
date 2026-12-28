@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, wrong_account_number, correct),
+  outcome(underpaid, incorrect_amount_calculated, correct),
+  outcome(payment_delayed, bank_processing_window_missed, retry),
+  outcome(payment_frozen, compliance_hold_triggered, escalate),
+  outcome(rejected_by_bank, invalid_recipient_details, correct),
+  outcome(overpaid, duplicate_amount_entry, escalate)
+])

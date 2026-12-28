@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, correct_recipient_account, correct),
+  outcome(wrong_amount, correct_amount_calculated, correct),
+  outcome(delayed, timely_processing, retry),
+  outcome(partially_paid, sufficient_funds, escalate),
+  outcome(tax_miscalculated, correct_tax_withholding, correct),
+  outcome(compliance_blocked, compliance_check_passed, escalate)
+])

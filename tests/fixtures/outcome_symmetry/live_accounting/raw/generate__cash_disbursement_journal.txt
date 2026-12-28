@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete, missing_payment_records, retry),
+  outcome(duplicated, duplicate_payment_detection_failed, correct),
+  outcome(unbalanced, debit_credit_mismatch, escalate),
+  outcome(superseded, concurrent_journal_generation, notify),
+  outcome(misdated, posting_period_closed, correct),
+  outcome(stalled, batch_timeout, retry)
+])

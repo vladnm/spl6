@@ -1,0 +1,40 @@
+Process: general ledger posting
+
+1. The ledger system generates the journal entry, using the gl system.
+2. The ledger system sends the journal entry to the accountant, using the gl system.
+   - Control on this step (by the ledger system): vendor status active. If the journal entry is vendor on hold instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): receipt amount matches claim. If the journal entry is amount mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): post approval audit flag. If the journal entry is approval reversed instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): vendor identity verified. If the journal entry is fraudulent details submitted instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The accountant receives the journal entry from the ledger system, using the gl system.
+   - Control on this step (by the accountant): recipient account invalid. If the journal entry is payment rejected instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the accountant): population sample inconsistent. If the journal entry is sample mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): concurrent review session. If the journal entry is duplicate approval instead, the case is closed.
+   - Control on this step (by the accountant): wrong recipient selected. If the journal entry is misrouted instead, the journal entry is corrected and the step is repeated.
+4. The accountant generates the ledger account (based on the journal entry), using the gl system.
+   - Control on this step (by the accountant): balance check passed. If the ledger account is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): account not on hold. If the ledger account is generated on hold account instead, the case is escalated to a decision-maker and waits until it is resolved.
+5. The accountant compares the journal entry (based on the ledger account), using the gl system.
+   - Control on this step (by the accountant): match exception flagged. If the journal entry is held for review instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): receipt amount matches claim. If the journal entry is amount mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The accountant generates the trial balance (based on the ledger account), using the gl system.
+   - Control on this step (by the accountant): wrong customer record. If the trial balance is misapplied approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): transaction atomicity maintained. If the trial balance is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): concurrent review session. If the trial balance is duplicate approval instead, the case is closed.
+   - Control on this step (by the accountant): transaction atomicity maintained. If the trial balance is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): quantity variance exceeds tolerance. If the trial balance is quantity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The accountant sends the trial balance to the finance manager, using the gl system.
+   - Control on this step (by the accountant): sender authenticity verified. If the trial balance is unauthorized sender instead, the case is closed.
+   - Control on this step (by the accountant): amount consistency. If the trial balance is received mismatched instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): within deadline. If the trial balance is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+8. The finance manager receives the trial balance from the accountant, using the gl system.
+   - Control on this step (by the finance manager): source documents outdated. If the trial balance is stale data sent instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the finance manager): sender authorized. If the trial balance is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): request authenticated. If the trial balance is unauthorized change request instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): recipient acceptance. If the trial balance is rejected by treasurer instead, the trial balance is corrected and the step is repeated.
+9. The finance manager reviews the trial balance (based on the ledger account), using the gl system.
+   - Control on this step (by the finance manager): clerk permission level. If the trial balance is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): data integrity check failed. If the trial balance is corrupted instead, the case is closed.
+10. The finance manager generates the trial balance outcome notice, using the gl system.
+11. The finance manager sends the trial balance outcome notice to the accountant, using the gl system.
+12. The accountant receives the trial balance outcome notice from the finance manager, using the gl system.

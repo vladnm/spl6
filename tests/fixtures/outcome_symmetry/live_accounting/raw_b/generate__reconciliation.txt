@@ -1,0 +1,1 @@
+outcomes([outcome(incomplete,bank_statement_complete,correct),outcome(stale,bank_statement_current,retry),outcome(unbalanced,debits_credits_match,escalate),outcome(unmatched_transactions,transaction_matching_complete,correct),outcome(wrong_period,statement_period_aligned,correct),outcome(access_denied,tool_permission_granted,abort)])

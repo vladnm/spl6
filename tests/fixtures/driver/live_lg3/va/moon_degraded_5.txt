@@ -1,0 +1,1 @@
+chain([action(a1, compare, analyst, analogy_method, moon_source_case, unknown, 'slot:source_domain'), action(a2, generate, analyst, analogy_method, moon_source_case, unknown, 'slot:moon_source_case')])

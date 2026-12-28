@@ -1,0 +1,8 @@
+outcomes([
+  outcome(stale_sample_used, sample_outdated, correct),
+  outcome(incomplete_generation, parameters_incomplete, correct),
+  outcome(misaligned_test, sample_control_mismatch, correct),
+  outcome(unauthorized_generation, auditor_permission_missing, escalate),
+  outcome(partial_generation, erp_timeout, retry),
+  outcome(statistically_invalid, sample_size_insufficient, notify)
+])

@@ -1,0 +1,1 @@
+chain([action(sr18, generate, customer, web_browser, credit_info, at(customer, customer_device), 'credit_info:generated')])

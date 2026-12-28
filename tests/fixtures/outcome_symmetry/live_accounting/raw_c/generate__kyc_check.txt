@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete_check, missing_required_fields, correct),
+  outcome(stale_data_used, customer_application_not_refreshed, retry),
+  outcome(pending_manual_review, risk_threshold_exceeded, escalate),
+  outcome(partial_verification, external_service_unavailable, retry),
+  outcome(outdated_ruleset_applied, compliance_rules_not_updated, correct),
+  outcome(unauthorized_generation, insufficient_permissions, escalate)
+]).

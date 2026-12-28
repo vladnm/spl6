@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_period, period_correct, correct),
+  outcome(incomplete_data, data_complete, correct),
+  outcome(unauthorized_generation, permission_granted, abort),
+  outcome(delayed_generation, system_responsive, retry),
+  outcome(misrouted, recipient_correct, notify),
+  outcome(stale_data, data_current, escalate)
+])

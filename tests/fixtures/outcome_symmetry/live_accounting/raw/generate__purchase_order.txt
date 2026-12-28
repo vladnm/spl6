@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_po, duplicate_check_failed, notify),
+outcome(wrong_vendor_assigned, vendor_mapping_correct, correct),
+outcome(incorrect_pricing, price_catalog_synced, correct),
+outcome(budget_exceeded, budget_availability, escalate),
+outcome(missing_approval, requisition_approved, escalate),
+outcome(incomplete_line_items, requisition_data_complete, correct)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete_claim, required_receipts_attached, correct),
+  outcome(misdirected_claim, correct_recipient, escalate),
+  outcome(policy_violation, expense_policy_compliant, notify),
+  outcome(unauthorized_claimant, submitter_authorized, abort),
+  outcome(stale_claim, submission_within_deadline, notify),
+  outcome(currency_mismatch, currency_supported, correct)
+]).

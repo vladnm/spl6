@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_amount, three_way_match_within_tolerance, correct),
+  outcome(early_payment, due_date_respected, correct),
+  outcome(overpaid, quantity_matched_correctly, escalate),
+  outcome(wrong_payee, vendor_master_data_accurate, correct),
+  outcome(unauthorized, approval_threshold_met, escalate),
+  outcome(delayed, payment_batch_window_open, retry)
+]).

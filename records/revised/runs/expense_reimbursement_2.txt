@@ -1,0 +1,46 @@
+```prolog
+chain([
+  action(ex1,generate,employee,expense_system,expense_claim,employee,'expense_claim:generated'),
+  action(ex2,generate,employee,expense_system,receipt,expense_claim,'receipt:generated'),
+  action(ex3,send,employee,expense_system,expense_claim,expense_system,'expense_claim:sent'),
+  action(ex4,receive,expense_system,expense_system,expense_claim,employee,'expense_claim:received'),
+  action(ex5,send,employee,expense_system,receipt,expense_system,'receipt:sent'),
+  action(ex6,receive,expense_system,expense_system,receipt,employee,'receipt:received'),
+  action(ex7,review,expense_system,expense_system,expense_claim,receipt,'expense_claim:reviewed'),
+  action(ex8,compare,expense_system,expense_system,expense_claim,receipt,'expense_claim:validated'),
+  action(ex9,send,expense_system,expense_system,expense_claim,manager,'expense_claim:sent_to_manager'),
+  action(ex10,receive,manager,expense_system,expense_claim,expense_system,'expense_claim:received_by_manager'),
+  action(ex11,review,manager,expense_system,expense_claim,manager,'expense_claim:reviewed_by_manager'),
+  action(ex12,approve,manager,expense_system,expense_claim,manager,'expense_claim:approved'),
+  action(ex13,send,manager,expense_system,expense_claim,expense_system,'expense_claim:sent_back'),
+  action(ex14,receive,expense_system,expense_system,expense_claim,manager,'expense_claim:received_approved'),
+  action(ex15,send,expense_system,expense_system,expense_claim,finance_department,'expense_claim:sent_to_finance'),
+  action(ex16,receive,finance_department,expense_system,expense_claim,expense_system,'expense_claim:received_by_finance'),
+  action(ex17,review,finance_department,expense_system,expense_claim,finance_department,'expense_claim:audited'),
+  action(ex18,authorize,finance_department,expense_system,expense_claim,finance_department,'expense_claim:authorized'),
+  action(ex19,send,finance_department,expense_system,expense_claim,expense_system,'expense_claim:sent_authorized'),
+  action(ex20,receive,expense_system,expense_system,expense_claim,finance_department,'expense_claim:received_authorized'),
+  action(ex21,generate,expense_system,expense_system,expense_payment,expense_claim,'expense_payment:generated'),
+  action(ex22,send,expense_system,expense_system,expense_payment,bank_system,'expense_payment:sent'),
+  action(ex23,receive,bank_system,expense_system,expense_payment,expense_system,'expense_payment:received'),
+  action(ex24,pay,bank_system,expense_system,expense_payment,employee,'expense_payment:paid'),
+  action(ex25,receive,employee,expense_system,expense_payment,bank_system,'expense_payment:received'),
+  action(ex26,generate,expense_system,expense_system,journal_entry,expense_payment,'journal_entry:generated'),
+  action(ex27,send,expense_system,expense_system,journal_entry,ledger_system,'journal_entry:sent'),
+  action(ex28,receive,ledger_system,expense_system,journal_entry,expense_system,'journal_entry:received'),
+  action(ex29,record,ledger_system,expense_system,journal_entry,ledger_system,'journal_entry:recorded'),
+  action(ex30,archive,expense_system,expense_system,expense_claim,finance_department,'expense_claim:archived')
+]).
+entities([
+  employee-individual_person,
+  manager-individual_person,
+  finance_department-organization,
+  expense_system-system_component,
+  bank_system-system_component,
+  ledger_system-system_component,
+  expense_claim-artifact,
+  receipt-artifact,
+  expense_payment-artifact,
+  journal_entry-artifact
+]).
+```

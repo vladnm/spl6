@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misposted, account_mapping_correct, correct),
+  outcome(unbalanced, debit_credit_balance, abort),
+  outcome(wrong_period, accounting_period_open, correct),
+  outcome(currency_mismatched, exchange_rate_available, retry),
+  outcome(tax_code_missing, tax_code_assigned, correct),
+  outcome(orphaned, expense_payment_reference_valid, escalate)
+])

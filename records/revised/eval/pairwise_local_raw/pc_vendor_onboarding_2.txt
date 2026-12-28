@@ -1,0 +1,3 @@
+B
+
+Description B outlines a logical and coherent workflow where the "returned for correction" and "declined" branches involve the relevant parties (vendor, procurement, finance) interacting with the specific documents in question (vendor application, vendor contract), whereas Description A contains nonsensical steps involving unrelated roles and documents (such as treasurers, payroll officers, and expense reports) that do not fit the context of vendor onboarding.

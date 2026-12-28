@@ -1,0 +1,1 @@
+outcomes([outcome(stale_data_used, credit_data_current, retry), outcome(wrong_record_approved, correct_record_selected, correct), outcome(approval_timeout, system_responsive, retry), outcome(limit_override_blocked, within_credit_limit, escalate), outcome(concurrent_update_conflict, record_unlocked, retry), outcome(session_expired, session_valid, abort)]).

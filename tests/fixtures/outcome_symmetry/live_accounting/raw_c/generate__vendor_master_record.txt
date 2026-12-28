@@ -1,0 +1,8 @@
+outcomes([
+outcome(incomplete, mandatory_fields_missing, correct),
+outcome(misclassified, wrong_account_group_selected, correct),
+outcome(unauthorized, approval_workflow_bypassed, escalate),
+outcome(blocked, compliance_screening_failed, escalate),
+outcome(unsynchronized, replication_to_subsystems_failed, retry),
+outcome(inconsistent, data_validation_rules_violated, correct)
+])

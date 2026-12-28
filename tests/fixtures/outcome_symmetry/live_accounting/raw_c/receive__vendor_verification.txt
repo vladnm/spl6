@@ -1,0 +1,8 @@
+outcomes([
+  outcome(received_incomplete, all_fields_present, correct),
+  outcome(received_wrong_vendor, vendor_identity_matches, correct),
+  outcome(received_unauthorized_source, sender_authenticated, escalate),
+  outcome(received_outdated, document_current, notify),
+  outcome(received_malformed, format_compliant, correct),
+  outcome(received_fraudulent, document_authentic, escalate)
+]).

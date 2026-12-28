@@ -1,0 +1,8 @@
+outcomes([
+outcome(incomplete_findings, control_finding_complete, correct),
+outcome(outdated_template, template_current, correct),
+outcome(misattributed, audit_engagement_matched, correct),
+outcome(access_denied, user_permissions_valid, escalate),
+outcome(stuck_in_draft, workflow_triggered, retry),
+outcome(stale_data, control_finding_current, notify)
+])

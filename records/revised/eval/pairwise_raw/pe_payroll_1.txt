@@ -1,0 +1,2 @@
+A
+Description A includes the notifications real payroll systems typically send after approvals: the employee learns the timesheet was approved, and the payroll officer learns the payroll run was approved.

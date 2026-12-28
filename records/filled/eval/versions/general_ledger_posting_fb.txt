@@ -1,0 +1,40 @@
+Process: general ledger posting
+
+1. The ledger system generates the journal entry, using the gl system.
+2. The ledger system sends the journal entry to the accountant, using the gl system.
+   - Control on this step (by the ledger system): balance check passed. If the journal entry is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): transaction atomicity maintained. If the journal entry is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): idempotency check passed. If the journal entry is duplicate posted instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ledger system): account code valid. If the journal entry is rejected by gl instead, the journal entry is corrected and the step is repeated.
+3. The accountant receives the journal entry from the ledger system, using the gl system.
+   - Control on this step (by the accountant): sender authorized. If the journal entry is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): debits equal credits. If the journal entry is received unbalanced instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the accountant): posting period open. If the journal entry is received wrong period instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the accountant): required fields present. If the journal entry is received incomplete instead, the problem is recorded and the people concerned are notified; the case stops here.
+4. The accountant generates the ledger account (based on the journal entry), using the gl system.
+   - Control on this step (by the accountant): journal entry balanced. If the ledger account is unbalanced entry instead, the case is closed.
+   - Control on this step (by the accountant): correct fiscal period. If the ledger account is wrong period posting instead, the case is escalated to a decision-maker and waits until it is resolved.
+5. The accountant compares the journal entry (based on the ledger account), using the gl system.
+   - Control on this step (by the accountant): accounting period open. If the journal entry is period closed instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): actor has permission. If the journal entry is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The accountant generates the trial balance (based on the ledger account), using the gl system.
+   - Control on this step (by the accountant): all accounts included. If the trial balance is incomplete coverage instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): period open for posting. If the trial balance is locked period violation instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): period parameter valid. If the trial balance is wrong period selected instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): debits equal credits. If the trial balance is out of balance instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): ledger fully posted. If the trial balance is stale data used instead, the step is repeated.
+7. The accountant sends the trial balance to the finance manager, using the gl system.
+   - Control on this step (by the accountant): sender authorized. If the trial balance is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): all accounts included. If the trial balance is sent incomplete instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): recipient address correct. If the trial balance is sent to wrong recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The finance manager receives the trial balance from the accountant, using the gl system.
+   - Control on this step (by the finance manager): sender is authorized accountant. If the trial balance is unauthorized source instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): all accounts included. If the trial balance is incomplete instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the finance manager): correct period reference. If the trial balance is wrong period instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the finance manager): debit credit equality. If the trial balance is unbalanced instead, the trial balance is corrected and the step is repeated.
+9. The finance manager reviews the trial balance (based on the ledger account), using the gl system.
+   - Control on this step (by the finance manager): ledger account incomplete. If the trial balance is review blocked missing source data instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): system data outdated since review. If the trial balance is stale review instead, the problem is recorded and the people concerned are notified; the case stops here.
+10. The finance manager generates the trial balance outcome notice, using the gl system.
+11. The finance manager sends the trial balance outcome notice to the accountant, using the gl system.
+12. The accountant receives the trial balance outcome notice from the finance manager, using the gl system.

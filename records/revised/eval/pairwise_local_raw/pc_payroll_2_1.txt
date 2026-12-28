@@ -1,0 +1,3 @@
+A
+
+Description A describes a logical and coherent workflow where the correction loops involve the relevant parties (e.g., the supervisor or HR clerk) sending the document back to the person who created or last modified it, whereas Description B contains nonsensical steps involving unrelated roles (like customers, vendors, and procurement officers) and documents (like purchase orders and credit checks) that have no place in a payroll process.

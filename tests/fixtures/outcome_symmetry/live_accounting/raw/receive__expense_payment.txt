@@ -1,0 +1,8 @@
+outcomes([
+outcome(partial_amount_received, full_amount_matched, correct),
+outcome(duplicate_received, uniqueness_checked, escalate),
+outcome(wrong_amount_received, amount_matches_invoice, correct),
+outcome(misrouted_received, correct_account_targeted, escalate),
+outcome(delayed_received, processed_within_sla, retry),
+outcome(unauthorized_received, payment_authorized, abort)
+])

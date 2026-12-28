@@ -1,0 +1,8 @@
+outcomes([
+  outcome(out_of_balance, debits_equal_credits, correct),
+  outcome(stale_data, period_closed, retry),
+  outcome(unauthorized_access, permission_granted, escalate),
+  outcome(missing_accounts, ledger_account_complete, notify),
+  outcome(system_timeout, gl_system_responsive, retry),
+  outcome(partially_reviewed, review_uninterrupted, correct)
+])

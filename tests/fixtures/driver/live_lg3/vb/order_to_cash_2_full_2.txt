@@ -1,0 +1,1 @@
+chain([action(r1,send,ar_clerk,erp_system,customer_receipt,customer,'customer_receipt:sent')])

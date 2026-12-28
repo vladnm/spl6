@@ -1,0 +1,16 @@
+Process: general ledger posting
+
+1. The ledger system generates the journal entry (based on the gl accountant).
+2. The ledger system sends the journal entry to the gl accountant.
+3. The gl accountant receives the journal entry from the ledger system, using the ledger system.
+4. The gl accountant generates the ledger account (based on the journal entry), using the ledger system.
+5. The gl accountant compares the ledger account (based on the journal entry), using the ledger system.
+6. The gl accountant generates the trial balance (based on the ledger account), using the ledger system.
+7. The gl accountant compares the trial balance (based on the ledger account), using the ledger system.
+8. The gl accountant sends the trial balance to the controller, using the ledger system.
+9. The controller receives the trial balance from the gl accountant, using the ledger system.
+10. The controller reviews the trial balance (based on the gl accountant), using the ledger system.
+11. The controller sends the trial balance to the cfo, using the ledger system.
+12. The cfo receives the trial balance from the controller, using the ledger system.
+13. The cfo approves the trial balance (based on the controller), using the ledger system.
+14. The cfo sends the trial balance to the gl accountant, using the ledger system.

@@ -1,0 +1,12 @@
+concept	sources_both	convergent	terms_both
+amount	1	False	schemaorg:amount; schemaorg:price; schemaorg:priceCurrency; schemaorg:priceSpecification
+delegation	3	True	odrl:assigneeOf; odrl:assigner; odrl:assignerOf; provo:actedOnBehalfOf; schemaorg:AssignAction
+execution_status	2	True	pplan:Activity; pplan:correspondsToStep; pplan:correspondsToVariable; schemaorg:ActiveActionStatus; schemaorg:PotentialActionStatus; schemaorg:actionStatus
+invalidation	1	False	provo:invalidated; provo:wasInvalidatedBy
+obligation	1	False	odrl:Duty; odrl:consequence; odrl:duty; odrl:failure; odrl:obligation; odrl:remedy
+organisational_structure	1	False	org:Membership; org:OrganizationalUnit; org:Post; org:hasMember; org:hasMembership; org:hasPost; org:hasSubOrganization; org:hasUnit; org:headOf; org:heldBy; org:holds; org:member; org:memberDuring; org:memberOf; org:organization; org:postIn; org:reportsTo; org:subOrganizationOf; org:transitiveSubOrganizationOf; org:unitOf
+prohibition	1	False	odrl:Prohibition; odrl:prohibition
+rule_conflict	1	False	odrl:ConflictTerm; odrl:conflict
+sub_process	1	False	pplan:MultiStep; pplan:isDecomposedAsPlan; pplan:isSubPlanOfPlan
+temporary_custody	1	False	schemaorg:BorrowAction; schemaorg:LendAction; schemaorg:RentAction; schemaorg:borrower; schemaorg:lender
+verb_relation	1	False	odrl:implies; odrl:includedIn

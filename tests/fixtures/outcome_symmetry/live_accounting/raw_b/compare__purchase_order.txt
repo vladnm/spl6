@@ -1,0 +1,1 @@
+outcomes([outcome(quantity_mismatch, quantity_variance_exceeds_tolerance, correct), outcome(price_variance, unit_price_mismatch, escalate), outcome(receipt_missing, goods_receipt_not_found, notify), outcome(po_already_closed, purchase_order_closed, abort), outcome(system_unavailable, ap_system_timeout, retry), outcome(vendor_mismatch, vendor_id_inconsistent, correct)])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, correct_recipient_verified, correct),
+  outcome(duplicated, idempotency_check_passed, notify),
+  outcome(delayed, timely_dispatch, retry),
+  outcome(malformed, data_integrity_verified, correct),
+  outcome(rejected, reference_matches_invoice, escalate),
+  outcome(unreadable, format_compatible, correct)
+])

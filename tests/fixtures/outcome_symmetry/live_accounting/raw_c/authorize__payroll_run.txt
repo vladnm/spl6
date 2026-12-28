@@ -1,0 +1,8 @@
+outcomes([
+  outcome(expired, authorization_window_elapsed, escalate),
+  outcome(partially_authorised, insufficient_approvers, notify),
+  outcome(insufficient_funds, funding_account_balance_too_low, escalate),
+  outcome(locked, payroll_run_locked_by_other_process, retry),
+  outcome(authorization_mismatch, authoriser_limit_exceeded, escalate),
+  outcome(system_timeout, banking_system_unavailable, retry)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, correct_recipient_configured, correct),
+  outcome(incomplete, all_pages_present, retry),
+  outcome(wrong_version, latest_version_sent, notify),
+  outcome(unauthorized_source, sender_verified, escalate),
+  outcome(format_unsupported, file_format_compatible, correct),
+  outcome(late_arrival, within_deadline, notify)
+]).

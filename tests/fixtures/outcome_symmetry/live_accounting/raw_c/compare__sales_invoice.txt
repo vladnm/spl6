@@ -1,0 +1,8 @@
+outcomes([
+  outcome(delivery_note_missing, delivery_note_not_found, notify),
+  outcome(quantity_mismatch, quantity_discrepancy, correct),
+  outcome(price_mismatch, price_tolerance_exceeded, escalate),
+  outcome(comparison_timeout, system_unavailable, retry),
+  outcome(stale_reference, delivery_note_not_posted, retry),
+  outcome(access_denied, insufficient_permissions, escalate)
+])

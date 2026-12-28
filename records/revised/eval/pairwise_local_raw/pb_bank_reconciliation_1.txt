@@ -1,0 +1,3 @@
+A
+
+Real-world processes typically include feedback loops and exception handling, such as returning documents for correction if errors are found, which Description A explicitly details while Description B omits.

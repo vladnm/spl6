@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_wrong_analyst, recipient_correct, correct),
+  outcome(sent_incomplete, data_completeness, correct),
+  outcome(blocked_by_permissions, sender_authorization, escalate),
+  outcome(rejected_invalid_format, format_validity, correct),
+  outcome(delayed_in_queue, system_availability, retry),
+  outcome(flagged_for_review, compliance_check, notify)
+]).

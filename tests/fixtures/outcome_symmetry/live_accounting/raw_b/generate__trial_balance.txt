@@ -1,0 +1,8 @@
+outcomes([
+  outcome(unbalanced, ledger_balanced, correct),
+  outcome(incomplete, all_accounts_included, correct),
+  outcome(stale_data, period_closed, retry),
+  outcome(wrong_period, period_correctly_specified, correct),
+  outcome(includes_inactive_accounts, account_status_filtered, correct),
+  outcome(partial_generation, system_resources_available, retry)
+])

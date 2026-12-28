@@ -1,0 +1,1 @@
+chain([action(gl5_0,generate,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:posted'),action(gl5,compare,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:posting_matched')])

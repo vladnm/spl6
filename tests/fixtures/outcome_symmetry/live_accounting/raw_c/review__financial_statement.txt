@@ -1,0 +1,1 @@
+outcomes([outcome(flagged_for_correction, material_misstatement_found, correct), outcome(access_denied, insufficient_permissions, escalate), outcome(incomplete, subledger_data_missing, retry), outcome(pending_clarification, supporting_docs_mismatch, notify), outcome(locked, concurrent_review_in_progress, retry), outcome(review_failed, system_timeout, retry)])

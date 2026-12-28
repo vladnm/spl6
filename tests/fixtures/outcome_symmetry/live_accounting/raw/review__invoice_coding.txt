@@ -1,0 +1,8 @@
+outcomes([
+  outcome(miscoded, gl_account_mismatch, correct),
+  outcome(duplicate_detected, invoice_uniqueness_check, escalate),
+  outcome(coding_blocked, po_match_failure, correct),
+  outcome(pending_approval, authorization_limit_exceeded, escalate),
+  outcome(stalled, system_unavailable, retry),
+  outcome(fraud_suspected, vendor_validity_check, abort)
+])

@@ -1,0 +1,1 @@
+outcomes([outcome(misdirected,wrong_recipient_address,correct),outcome(duplicated,duplicate_submission,notify),outcome(rejected_invalid_format,unsupported_file_format,correct),outcome(flagged_for_review,compliance_check_failed,escalate),outcome(delayed,system_outage,retry),outcome(corrupted,file_corruption_during_transfer,retry)]).

@@ -1,0 +1,1 @@
+chain([action(gen_payrec1, generate, accounting_system, accounting_system, payment_record, payment_authorization, 'payment_record:generated')])

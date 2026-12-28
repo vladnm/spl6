@@ -1,0 +1,1 @@
+outcomes([outcome(partial_received,full_amount_available,correct),outcome(delayed,timely_processing,retry),outcome(misdirected,correct_account_number,escalate),outcome(underpaid,correct_salary_calculation,correct),outcome(overpaid,correct_salary_calculation,notify),outcome(currency_mismatch,correct_currency_setting,correct)]).

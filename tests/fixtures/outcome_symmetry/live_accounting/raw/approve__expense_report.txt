@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approval_blocked, missing_receipts, correct),
+  outcome(duplicate_approval, already_approved, notify),
+  outcome(budget_exceeded_flag, cost_center_budget_available, escalate),
+  outcome(sync_failed, downstream_system_sync, retry),
+  outcome(wrong_cost_center, cost_center_match, correct),
+  outcome(approval_timeout, erp_system_availability, retry)
+])

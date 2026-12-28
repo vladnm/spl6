@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_tested, control_sample_incomplete, correct),
+  outcome(mismatched_population, sample_population_alignment, escalate),
+  outcome(stale_data, erp_system_data_refresh_failed, retry),
+  outcome(access_denied, auditor_permissions_valid, escalate),
+  outcome(duplicate_test, control_sample_already_tested, notify),
+  outcome(system_timeout, erp_system_availability, retry)
+])

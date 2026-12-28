@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_match, date_range_misaligned, correct),
+  outcome(false_match, transaction_id_collision, escalate),
+  outcome(data_corrupted, file_format_invalid, abort),
+  outcome(access_denied, insufficient_permissions, escalate),
+  outcome(stale_data, ledger_not_updated, retry),
+  outcome(currency_mismatch, multi_currency_unconverted, correct)
+])

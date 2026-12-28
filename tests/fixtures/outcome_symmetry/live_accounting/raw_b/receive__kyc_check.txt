@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_incomplete, document_completeness, correct),
+outcome(received_wrong_subject, identity_match, escalate),
+outcome(received_expired, validity_period, abort),
+outcome(misdirected, correct_recipient, notify),
+outcome(unauthorized_sender, sender_authorization, escalate),
+outcome(received_unverifiable, source_verifiability, retry)
+])

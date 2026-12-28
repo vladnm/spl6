@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_wrong_recipient, counterpart_identity_verified, correct),
+  outcome(partially_sent, data_completeness_checked, retry),
+  outcome(rejected_by_system, recipient_mailbox_valid, escalate),
+  outcome(mismatched_data, goods_receipt_matches_po, correct),
+  outcome(delayed, network_connectivity_stable, retry),
+  outcome(unauthorized_send, sender_permission_granted, abort)
+])

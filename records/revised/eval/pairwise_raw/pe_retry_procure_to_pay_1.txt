@@ -1,0 +1,2 @@
+A
+Description A closes the loop by having the finance manager notify the AP clerk once the three-way match is approved, mirroring the decline path and the requisition outcome notice, which is how real approval workflows typically keep the submitter informed.

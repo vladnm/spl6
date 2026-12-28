@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_record, duplicate_check, correct),
+  outcome(mismatched_beneficiary, identity_verification, escalate),
+  outcome(unauthorized_submission, authorization_granted, abort),
+  outcome(incomplete_details, mandatory_fields_complete, correct),
+  outcome(generation_timeout, system_availability, retry),
+  outcome(review_notification_lost, notification_delivery, notify)
+])

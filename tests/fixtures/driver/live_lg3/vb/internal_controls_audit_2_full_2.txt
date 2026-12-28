@@ -1,0 +1,1 @@
+chain([action(a1,generate,auditor,erp_system,control_finding,control_test,'control_finding:generated'),action(a2,send,auditor,erp_system,control_finding,audit_manager,'control_finding:sent_for_qa')])

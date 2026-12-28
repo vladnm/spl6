@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_application, application_uniqueness, correct),
+  outcome(vendor_unverified, vendor_registered, escalate),
+  outcome(incomplete_submission, required_fields_present, correct),
+  outcome(late_submission, deadline_met, notify),
+  outcome(mismatched_vendor_id, vendor_id_matches_record, correct),
+  outcome(system_timeout, erp_system_availability, retry)
+])

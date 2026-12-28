@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_incomplete, missing_fields, correct),
+outcome(received_duplicate, duplicate_check, notify),
+outcome(received_wrong_type, document_type_valid, correct),
+outcome(received_unverified, identity_verified, escalate),
+outcome(received_late, submission_deadline, notify),
+outcome(system_rejected, system_available, retry)
+]).

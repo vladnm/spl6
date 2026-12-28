@@ -1,0 +1,1 @@
+outcomes([outcome(misdirected,vendor_account_correct,correct),outcome(underpaid,amount_matches_invoice,escalate),outcome(overpaid,amount_matches_invoice,escalate),outcome(rejected_by_bank,compliance_check_passed,escalate),outcome(delayed,processing_within_sla,notify),outcome(held_for_review,fraud_check_passed,escalate)]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(generated_incomplete, sample_population_incomplete, correct),
+  outcome(generated_wrong_period, control_period_mismatch, correct),
+  outcome(generated_unauthorized, sample_not_approved, escalate),
+  outcome(generated_stale, sample_data_outdated, retry),
+  outcome(generated_misaligned, control_attributes_mismatched, correct),
+  outcome(generated_orphaned, control_sample_link_missing, abort)
+]).

@@ -1,0 +1,23 @@
+#!/bin/sh
+# sempl — command-line entry point.
+#   sempl analyse <process-file> [options]        see scripts/sempl_analyse.pl
+#   sempl review list|accept <id>|reject <id> [--note TEXT] --out DIR
+#   sempl apply  --out DIR
+#   sempl export [--to table,bpmn,dot,png,changes] --out DIR
+#   sempl api                JSON Lines requests on stdin, responses on stdout
+#   sempl serve [PORT]       the same contract over HTTP: POST /api (default 8765)
+# See scripts/sempl_review.pl for review, apply and export.
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cmd="$1"; shift 2>/dev/null
+case "$cmd" in
+  analyse|analyze) exec swipl -q "$DIR/scripts/sempl_analyse.pl" -- "$@" ;;
+  review|apply|export) exec swipl -q "$DIR/scripts/sempl_review.pl" -- "$cmd" "$@" ;;
+  api) exec swipl -q "$DIR/scripts/sempl_api.pl" -- lines ;;
+  serve) exec swipl -q "$DIR/scripts/sempl_api.pl" -- serve "$@" ;;
+  *) echo "usage: sempl analyse <process.csv|.bpmn|.txt|workspace.pl> [--log events.csv] [--llm none|replay:FILE|live] [--out DIR]" >&2
+     echo "       sempl review list|accept <id>|reject <id> [--note TEXT] --out DIR" >&2
+     echo "       sempl apply --out DIR" >&2
+     echo "       sempl export [--to table,bpmn,dot,png,changes] --out DIR" >&2
+     echo "       sempl api | sempl serve [PORT]   (the semantic contract, src/api.pl)" >&2
+     exit 2 ;;
+esac

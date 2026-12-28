@@ -1,0 +1,3 @@
+A
+
+Description A keeps each actor on their own system (the AR clerk works in the AR system, for example) and ends with the sales order archived. Description B has the AR clerk working in the customer's bank system and tacks an unrelated "shipment outcome notice" onto the end, after the process has already closed.

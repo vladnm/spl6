@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_exceptions, budget_threshold_exceeded, escalate),
+outcome(auto_escalated, approval_authority_insufficient, escalate),
+outcome(stalled, approver_unavailable, notify),
+outcome(data_mismatch, requisition_data_inconsistent, correct),
+outcome(system_error, erp_system_unreachable, retry),
+outcome(cancelled, requisition_withdrawn_by_requester, abort)
+]).

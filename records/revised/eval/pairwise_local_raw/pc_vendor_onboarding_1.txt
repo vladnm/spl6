@@ -1,0 +1,3 @@
+A
+
+Description A follows a logical and consistent workflow where the actors, documents, and systems involved in the vendor onboarding process (such as the vendor, procurement officer, and finance manager using the ERP and vendor portal) remain relevant and coherent throughout the main steps and exception handling, whereas Description B introduces completely unrelated roles (like payroll officers and AR clerks) and documents (like payroll registers and customer applications) that have no place in a standard vendor onboarding process.

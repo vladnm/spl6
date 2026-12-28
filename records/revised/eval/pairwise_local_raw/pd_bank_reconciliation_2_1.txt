@@ -1,0 +1,3 @@
+B
+
+In a real organizational hierarchy, a controller typically returns work directly to the person who performed it (the reconciliation analyst) for correction, rather than routing it back through an intermediate manager (the treasurer) who did not perform the work.

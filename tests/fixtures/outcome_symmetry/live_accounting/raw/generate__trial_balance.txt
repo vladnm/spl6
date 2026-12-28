@@ -1,0 +1,8 @@
+outcomes([
+  outcome(out_of_balance, debits_equal_credits, correct),
+  outcome(stale_data_used, ledger_fully_posted, retry),
+  outcome(incomplete_coverage, all_accounts_included, correct),
+  outcome(duplicate_generated, idempotency_check, abort),
+  outcome(wrong_period_selected, period_parameter_valid, correct),
+  outcome(locked_period_violation, period_open_for_posting, escalate)
+]).

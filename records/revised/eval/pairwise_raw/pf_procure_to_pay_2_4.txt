@@ -1,0 +1,2 @@
+B
+Description B has each approver promptly notify the submitter of its decision and keeps each role on its own system (e.g., the procurement officer reworks POs in the procurement system), whereas A has the treasurer send unrelated outcome notices for requisitions, POs and goods receipts to everyone at the very end via the banking system.

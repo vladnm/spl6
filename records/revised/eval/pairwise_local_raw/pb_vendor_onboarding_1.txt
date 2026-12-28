@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it includes the necessary decision points and exception handling paths (such as returning applications for correction or declining them), which are standard in actual organizational workflows, whereas Description B depicts a linear process that assumes every step succeeds without any possibility of rejection or revision.

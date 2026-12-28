@@ -1,0 +1,3 @@
+B
+
+Description B describes a logical and coherent correction loop where the finance manager returns the financial statement to the accountant for modification, whereas Description A contains nonsensical steps involving unrelated roles (sales clerk, credit analyst) and systems (CRM, expense system) that have no place in a standard month-end close process.

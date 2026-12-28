@@ -1,0 +1,1 @@
+outcomes([outcome(out_of_balance,debit_credit_mismatch,correct),outcome(partially_tied_out,subset_accounts_matched,correct),outcome(stale_comparison,ledger_not_synced,retry),outcome(access_denied,insufficient_permissions,escalate),outcome(timing_difference,period_cutoff_mismatch,notify),outcome(tool_unavailable,ledger_system_connection_failed,retry)])

@@ -1,0 +1,20 @@
+chain([
+  action(br1,generate,banking_system,banking_system,bank_statement,accountant,'bank_statement:generated'),
+  action(br2,send,banking_system,banking_system,bank_statement,accountant,'bank_statement:sent'),
+  action(br3,receive,accountant,banking_system,bank_statement,banking_system,'bank_statement:received'),
+  action(br4,generate,accountant,ledger_system,ledger_record,accountant,'ledger_record:generated'),
+  action(br5,compare,accountant,ledger_system,bank_statement,ledger_record,'bank_statement:compared_to_ledger'),
+  action(br6,detect,accountant,ledger_system,discrepancy,bank_statement,'discrepancy:detected'),
+  action(br7,record,accountant,ledger_system,discrepancy,accountant,'discrepancy:recorded'),
+  action(br8,resolve,accountant,ledger_system,discrepancy,accountant,'discrepancy:resolved'),
+  action(br9,generate,accountant,ledger_system,reconciliation,discrepancy,'reconciliation:generated'),
+  action(br10,send,accountant,ledger_system,reconciliation,treasurer,'reconciliation:sent'),
+  action(br11,receive,treasurer,ledger_system,reconciliation,accountant,'reconciliation:received'),
+  action(br12,review,treasurer,ledger_system,reconciliation,accountant,'reconciliation:reviewed'),
+  action(br13,approve,treasurer,ledger_system,reconciliation,accountant,'reconciliation:approved'),
+  action(br14,send,treasurer,ledger_system,reconciliation,accountant,'reconciliation:sent_back'),
+  action(br15,receive,accountant,ledger_system,reconciliation,treasurer,'reconciliation:received_approved'),
+  action(br16,archive,accountant,ledger_system,reconciliation,accountant,'reconciliation:archived'),
+  action(br17,notify,accountant,ledger_system,reconciliation,finance_manager,'reconciliation:notified')
+]).
+entities([banking_system-system_component, ledger_system-system_component, accountant-individual_person, treasurer-individual_person, finance_manager-individual_person, bank_statement-artifact, ledger_record-artifact, discrepancy-artifact, reconciliation-artifact]).

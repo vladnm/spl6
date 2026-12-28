@@ -1,0 +1,3 @@
+A
+
+Description A describes a coherent and logical Order-to-Cash workflow where the exception handling steps involve the correct roles (e.g., sales clerk, credit analyst) and systems (CRM, ERP) relevant to the specific task, whereas Description B contains nonsensical steps that involve unrelated roles (e.g., payroll officer, procurement officer) and processes (e.g., payroll runs, vendor contracts) that do not belong in an Order-to-Cash process.

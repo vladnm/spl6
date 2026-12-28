@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_conditions, credit_limit_exceeded, escalate),
+  outcome(stale_application, data_outdated_since_submission, correct),
+  outcome(system_error, ar_system_unavailable, retry),
+  outcome(unauthorized, insufficient_approval_authority, escalate),
+  outcome(conflicting_state, concurrent_clerk_modification, retry),
+  outcome(incomplete_record, missing_required_attachments, correct)
+])

@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly distinguishes between the external vendor portal used by the vendor and the internal ERP system used by employees, whereas Description B incorrectly implies that external vendors directly access and operate within the organization's internal ERP system.

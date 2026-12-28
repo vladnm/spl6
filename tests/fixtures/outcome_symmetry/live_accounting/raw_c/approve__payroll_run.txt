@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_approved, batch_integrity_check_failed, correct),
+outcome(approved_with_stale_data, payroll_data_snapshot_outdated, retry),
+outcome(approval_blocked, segregation_of_duties_violation, escalate),
+outcome(overlimit_approval, budget_threshold_exceeded, escalate),
+outcome(approved_but_unsynced, downstream_system_unavailable, retry),
+outcome(silent_failure, system_timeout_during_commit, notify)
+]).

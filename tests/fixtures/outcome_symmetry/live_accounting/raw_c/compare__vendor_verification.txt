@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_tax_id, tax_id_matches_vendor_record, escalate),
+  outcome(stale_data_compared, tax_form_data_current, retry),
+  outcome(false_positive_match, comparison_logic_accurate, correct),
+  outcome(unauthorized_override, officer_has_approval_rights, abort),
+  outcome(partial_fields_checked, all_required_fields_present, correct),
+  outcome(system_integration_failure, erp_vendor_module_available, notify)
+]).

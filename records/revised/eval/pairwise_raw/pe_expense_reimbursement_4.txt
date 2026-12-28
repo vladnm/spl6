@@ -1,0 +1,2 @@
+A
+Description B adds redundant "decision notice" steps, such as generating and sending a notice to the employee right before the manager separately notifies them, which duplicates communication that real expense systems handle with a single automatic status notification.

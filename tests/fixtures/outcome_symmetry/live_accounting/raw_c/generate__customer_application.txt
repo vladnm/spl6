@@ -1,0 +1,8 @@
+outcomes([
+outcome(incomplete, missing_required_fields, correct),
+outcome(rejected, validation_failed, correct),
+outcome(delayed, system_timeout, retry),
+outcome(misrouted, wrong_clerk_assigned, escalate),
+outcome(unauthorized, invalid_customer_credentials, abort),
+outcome(pending_review, manual_verification_required, notify)
+])

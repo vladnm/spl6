@@ -1,0 +1,8 @@
+outcomes([
+outcome(false_positive_match, name_similarity_threshold_too_low, escalate),
+outcome(false_negative_match, vendor_alias_not_captured, escalate),
+outcome(stale_watchlist_data, sanctions_list_update_overdue, correct),
+outcome(partial_record_compared, vendor_application_incomplete_fields, retry),
+outcome(duplicate_screening_entry, vendor_application_already_screened, notify),
+outcome(screening_blocked, tool_access_permission_denied, abort)
+])

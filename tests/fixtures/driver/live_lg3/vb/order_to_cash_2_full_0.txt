@@ -1,0 +1,1 @@
+chain([action(a1, generate, ar_clerk, erp_system, customer_receipt, customer_remittance, 'customer_receipt:generated')])

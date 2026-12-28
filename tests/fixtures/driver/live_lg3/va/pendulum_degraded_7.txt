@@ -1,0 +1,1 @@
+chain([action(a1, compare, agent, analogy, pendulum_source_case, none, 'relation:source_to_target'), action(a2, generate, agent, analogy, pendulum_source_case, a1, 'output:generated')])

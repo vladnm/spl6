@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_invoice, invoice_uniqueness_check, correct),
+  outcome(incorrect_amount, pricing_data_accuracy, correct),
+  outcome(missing_po_reference, purchase_order_linked, correct),
+  outcome(wrong_vendor_details, vendor_master_data_current, correct),
+  outcome(generated_late, generation_schedule_met, notify),
+  outcome(unauthorized_invoice, approval_workflow_completed, escalate)
+]).

@@ -1,0 +1,15 @@
+```prolog
+chain([
+  action(co1,generate,customer,ar_system,customer_application,ar_clerk,'customer_application:generated'),
+  action(co2,send,customer,ar_system,customer_application,ar_clerk,'customer_application:sent'),
+  action(co3,receive,ar_clerk,ar_system,customer_application,customer,'customer_application:received'),
+  action(co4,review,ar_clerk,ar_system,customer_application,customer,'customer_application:reviewed'),
+  action(co5,request,ar_clerk,ar_system,identity_document,customer,'identity_document:requested'),
+  action(co6,generate,customer,ar_system,identity_document,customer_application,'identity_document:generated'),
+  action(co7,send,customer,ar_system,identity_document,ar_clerk,'identity_document:sent'),
+  action(co8,receive,ar_clerk,ar_system,identity_document,customer,'identity_document:received'),
+  action(co9,authenticate,ar_clerk,ar_system,identity_document,customer,'identity_document:authenticated'),
+  action(co10,send,ar_clerk,ar_system,customer_application,compliance_officer,'customer_application:sent_for_screening'),
+  action(co11,receive,compliance_officer,ar_system,customer_application,ar_clerk,'customer_application:received_for_screening'),
+  action(co12,generate,compliance_officer,ar_system,kyc_check,customer_application,'kyc_check:generated'),
+  action(co13,import,compliance_offic

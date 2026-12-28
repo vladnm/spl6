@@ -1,0 +1,1 @@
+outcomes([outcome(mismatched_quantity, quantity_matches_po, correct), outcome(wrong_po_reference, po_number_valid, correct), outcome(posted_to_wrong_vendor, vendor_match_confirmed, correct), outcome(late_entry, received_within_window, notify), outcome(system_timeout, ap_system_available, retry), outcome(unauthorized_entry, clerk_has_permission, escalate)]).

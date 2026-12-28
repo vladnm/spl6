@@ -1,0 +1,24 @@
+Process: vendor onboarding
+
+1. The vendor generates the vendor application (based on the procurement officer), using the erp system.
+2. The vendor sends the vendor application to the procurement officer, using the erp system.
+3. The procurement officer receives the vendor application from the vendor, using the erp system.
+   - Control on this step (by the procurement officer): sender authorized. If the vendor application is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The procurement officer generates the vendor verification (based on the vendor application), using the erp system.
+5. The procurement officer compares the vendor application (based on the vendor verification), using the erp system.
+   - Control on this step (by the procurement officer): expense exceeds policy limit. If the vendor application is policy violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The procurement officer sends the vendor application to the finance manager, using the erp system.
+7. The finance manager receives the vendor application from the procurement officer, using the erp system.
+   - Control on this step (by the finance manager): currency configuration correct. If the vendor application is currency mismatch instead, the vendor application is corrected and the step is repeated.
+8. The finance manager approves the vendor application (based on the procurement officer), using the erp system.
+9. The finance manager generates the vendor master (based on the vendor application), using the erp system.
+   - Control on this step (by the finance manager): figures reconciled. If the vendor master is received unreconciled instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): correct engagement mapping. If the vendor master is misrouted finding instead, the vendor master is corrected and the step is repeated.
+   - Control on this step (by the finance manager): account code valid. If the vendor master is rejected by gl instead, the vendor master is corrected and the step is repeated.
+   - Control on this step (by the finance manager): recipient address correct. If the vendor master is misrouted instead, the vendor master is corrected and the step is repeated.
+   - Control on this step (by the finance manager): entity identity verified. If the vendor master is mismatched entity instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): access permission. If the vendor master is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The finance manager activates the vendor master (based on the vendor application), using the erp system.
+   - Control on this step (by the finance manager): customer authorization valid. If the vendor master is unauthorized order instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): record count consistency. If the vendor master is mismatched received instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): approval matrix not applied. If the vendor master is generated unauthorized value instead, the case is escalated to a decision-maker and waits until it is resolved.

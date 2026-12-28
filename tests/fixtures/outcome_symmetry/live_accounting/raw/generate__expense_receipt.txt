@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicated, idempotency_check_failed, correct),
+outcome(incomplete, expense_report_complete, correct),
+outcome(mismatched, data_mapping_correct, correct),
+outcome(orphaned, report_reference_valid, correct),
+outcome(delayed, portal_responsive, retry),
+outcome(misformatted, template_rendering_valid, retry)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misattributed, employee_identity_correct, correct),
+  outcome(incomplete, required_fields_present, correct),
+  outcome(policy_violation, amount_within_policy, escalate),
+  outcome(suspected_fraud, receipt_authenticity_verified, escalate),
+  outcome(mismatched_amount, receipt_amount_matches_claim, correct),
+  outcome(late_submission, within_submission_deadline, notify)
+])

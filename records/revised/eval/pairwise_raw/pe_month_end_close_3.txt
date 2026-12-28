@@ -1,0 +1,3 @@
+A
+Description A includes a formal approval notice from the finance manager, which gives the documented sign-off and audit trail that real month-end close controls usually require, whereas B leaves approval implied by simply returning the statement.
+

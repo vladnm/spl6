@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_match, field_consistency, correct),
+  outcome(stale_verification, data_currency, retry),
+  outcome(access_denied, authorization_valid, escalate),
+  outcome(record_not_found, counterpart_exists, abort),
+  outcome(system_timeout, system_availability, retry),
+  outcome(fraud_suspected, data_integrity, escalate)
+])

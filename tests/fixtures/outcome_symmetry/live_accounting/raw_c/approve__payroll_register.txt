@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_discrepancy, amount_mismatch, correct),
+outcome(approval_blocked, insufficient_authorization_limit, escalate),
+outcome(register_locked, concurrent_edit_in_progress, retry),
+outcome(sync_failed, downstream_system_unavailable, retry),
+outcome(stale_approval, register_modified_after_load, correct),
+outcome(approval_expired, cutoff_window_passed, escalate)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(receipt_missing, attachment_present, notify),
+  outcome(amount_mismatch, amounts_match, correct),
+  outcome(system_unavailable, erp_system_reachable, retry),
+  outcome(policy_rules_outdated, policy_ruleset_current, escalate),
+  outcome(suspected_fraud, no_fraud_indicators, escalate),
+  outcome(report_locked, record_unlocked, abort)
+])

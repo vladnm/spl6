@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it omits the redundant "reconciliation decision notice" and the unnecessary loop back through the treasurer for corrections, reflecting a more efficient and standard workflow where the controller communicates directly with the preparer for revisions and the final document is routed directly for archiving.

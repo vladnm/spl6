@@ -1,0 +1,8 @@
+outcomes([
+  outcome(received_incomplete, missing_required_fields, correct),
+  outcome(received_duplicate, duplicate_submission_check, notify),
+  outcome(received_wrong_period, pay_period_matches, correct),
+  outcome(received_unauthorized, employee_identity_verified, escalate),
+  outcome(received_late, submission_deadline_met, notify),
+  outcome(received_unreadable, data_format_valid, retry)
+])

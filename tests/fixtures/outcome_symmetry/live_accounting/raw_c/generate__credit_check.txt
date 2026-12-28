@@ -1,0 +1,8 @@
+outcomes([
+outcome(stale, current_data_available, correct),
+outcome(incomplete, sales_order_complete, correct),
+outcome(blocked, no_credit_hold, escalate),
+outcome(delayed, system_responsive, retry),
+outcome(mismatched, data_consistency, notify),
+outcome(unauthorized, actor_authorized, abort)
+])

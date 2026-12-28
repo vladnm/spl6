@@ -1,0 +1,1 @@
+outcomes([outcome(misattributed, customer_identity_verified, correct), outcome(incomplete, required_fields_complete, correct), outcome(unauthorized, customer_credit_approved, escalate), outcome(mismatched, purchase_order_reference_valid, notify), outcome(delayed, system_available, retry), outcome(rejected, product_catalog_valid, abort)])

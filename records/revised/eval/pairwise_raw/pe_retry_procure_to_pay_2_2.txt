@@ -1,0 +1,2 @@
+B
+Description B is closer to real practice because each approval sends a decision notice back to the requester, just as real ERP and workflow systems notify requesters of both approvals and rejections, whereas A only notifies on decline.

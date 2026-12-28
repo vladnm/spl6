@@ -1,0 +1,8 @@
+outcomes([
+  outcome(received_incomplete, completeness_check, correct),
+  outcome(received_unauthenticated, vendor_signature_valid, escalate),
+  outcome(received_duplicate, uniqueness_check, notify),
+  outcome(received_wrong_vendor, vendor_identity_match, correct),
+  outcome(received_expired, validity_period_current, escalate),
+  outcome(received_unlinked, procurement_record_exists, retry)
+]).

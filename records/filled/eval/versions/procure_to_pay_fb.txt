@@ -1,0 +1,110 @@
+Process: procure to pay
+
+1. The procurement officer generates the purchase requisition, using the procurement system.
+2. The procurement officer sends the purchase requisition to the finance manager, using the procurement system.
+   - Control on this step (by the procurement officer): recipient capacity. If the purchase requisition is rejected by recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The finance manager receives the purchase requisition from the procurement officer, using the erp system.
+   - Control on this step (by the finance manager): sender authorization valid. If the purchase requisition is unauthorized submission instead, the case is closed.
+4. The finance manager approves the purchase requisition, using the erp system.
+   - If declined instead: the finance manager generates the purchase requisition decline notice (based on the purchase requisition), using the erp system; then the finance manager sends the purchase requisition decline notice to the procurement officer, using the erp system; then the procurement officer receives the purchase requisition decline notice from the finance manager, using the erp system; the case ends here.
+5. The procurement officer generates the purchase order (based on the purchase requisition), using the procurement system.
+   - Control on this step (by the procurement officer): budget availability. If the purchase order is budget exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The procurement officer sends the purchase order to the ap clerk, using the procurement system.
+7. The ap clerk receives the purchase order from the procurement officer, using the ap system.
+   - Control on this step (by the ap clerk): quantity matches po. If the purchase order is quantity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The vendor generates the vendor invoice.
+   - Control on this step (by the vendor): approval workflow completed. If the vendor invoice is unauthorized invoice instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The vendor sends the vendor invoice to the ap clerk.
+10. The ap clerk receives the vendor invoice from the vendor, using the ap system.
+11. The receiving clerk generates the goods receipt, using the erp system.
+12. The receiving clerk sends the goods receipt to the ap clerk, using the erp system.
+13. The ap clerk receives the goods receipt from the receiving clerk, using the ap system.
+   - Control on this step (by the ap clerk): actor role authorized. If the goods receipt is unauthorized receipt instead, the case is escalated to a decision-maker and waits until it is resolved.
+14. The ap clerk compares the purchase order (based on the goods receipt), using the ap system.
+   - Control on this step (by the ap clerk): duplicate processing. If the purchase order is already compared instead, the case is closed.
+   - Control on this step (by the ap clerk): unit price mismatch. If the purchase order is price discrepancy instead, the case is escalated to a decision-maker and waits until it is resolved.
+15. The ap clerk compares the vendor invoice (based on the purchase order), using the ap system.
+   - Control on this step (by the ap clerk): quantity variance exceeds tolerance. If the vendor invoice is quantity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+16. The ap clerk generates the three way match (based on the vendor invoice), using the ap system.
+   - Control on this step (by the ap clerk): vendor status active. If the three way match is vendor on hold instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): invoice price within tolerance. If the three way match is price variance exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): po quantity equals invoice quantity. If the three way match is quantity mismatch instead, the three way match is corrected and the step is repeated.
+17. The ap clerk sends the three way match to the finance manager, using the ap system.
+   - Control on this step (by the ap clerk): line items unreconciled. If the three way match is incomplete match instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): wrong recipient selected. If the three way match is misrouted instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): match validation failed. If the three way match is rejected by recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): source documents outdated. If the three way match is stale data sent instead, the three way match is corrected and the step is repeated.
+18. The finance manager receives the three way match from the ap clerk, using the erp system.
+   - Control on this step (by the finance manager): purchase order exists. If the three way match is po not found instead, the case is closed.
+   - Control on this step (by the finance manager): quantity within tolerance. If the three way match is quantity mismatch instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the finance manager): unit price within tolerance. If the three way match is price mismatch instead, the three way match is corrected and the step is repeated.
+19. The finance manager approves the three way match, using the erp system.
+   - Control on this step (by the finance manager): tolerance threshold exceeded. If the three way match is approved with variance instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): quantity mismatch. If the three way match is partial match only instead, the three way match is corrected and the step is repeated.
+   - If declined instead: the finance manager generates the three way match decline notice (based on the three way match), using the erp system; then the finance manager sends the three way match decline notice to the ap clerk, using the erp system; then the ap clerk receives the three way match decline notice from the finance manager, using the erp system; the case ends here.
+20. The finance manager sends the three way match to the ap system, using the erp system.
+   - Control on this step (by the finance manager): line items unreconciled. If the three way match is incomplete match instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the finance manager): wrong recipient selected. If the three way match is misrouted instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the finance manager): match validation failed. If the three way match is rejected by recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): source documents outdated. If the three way match is stale data sent instead, the three way match is corrected and the step is repeated.
+21. The ap system receives the three way match from the finance manager.
+   - Control on this step (by the ap system): purchase order exists. If the three way match is po not found instead, the case is closed.
+   - Control on this step (by the ap system): quantity within tolerance. If the three way match is quantity mismatch instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap system): unit price within tolerance. If the three way match is price mismatch instead, the three way match is corrected and the step is repeated.
+22. The ap system sends the three way match to the treasurer.
+   - Control on this step (by the ap system): line items unreconciled. If the three way match is incomplete match instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap system): wrong recipient selected. If the three way match is misrouted instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap system): match validation failed. If the three way match is rejected by recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): source documents outdated. If the three way match is stale data sent instead, the three way match is corrected and the step is repeated.
+23. The treasurer receives the three way match from the ap system, using the ap system.
+   - Control on this step (by the treasurer): purchase order exists. If the three way match is po not found instead, the case is closed.
+   - Control on this step (by the treasurer): quantity within tolerance. If the three way match is quantity mismatch instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the treasurer): unit price within tolerance. If the three way match is price mismatch instead, the three way match is corrected and the step is repeated.
+24. The treasurer generates the payment run (based on the three way match), using the ap system.
+   - Control on this step (by the treasurer): approval threshold exceeded. If the payment run is held for approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): three way match incomplete. If the payment run is partially matched instead, the payment run is corrected and the step is repeated.
+25. The treasurer approves the payment run (based on the three way match), using the ap system.
+   - If declined instead: the treasurer generates the payment run decline notice (based on the payment run), using the ap system; then the treasurer sends the payment run decline notice to the ap clerk, using the ap system; then the ap clerk receives the payment run decline notice from the treasurer, using the ap system; the case ends here.
+26. The treasurer sends the payment run to the ap system, using the ap system.
+   - Control on this step (by the treasurer): within approval limit. If the payment run is blocked limit exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): already sent. If the payment run is duplicate submission instead, the case is closed.
+   - Control on this step (by the treasurer): all items valid. If the payment run is partially sent instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): payment run unchanged since creation. If the payment run is stale data instead, the case is closed.
+   - Control on this step (by the treasurer): correct treasurer selected. If the payment run is wrong recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): treasurer authorised. If the payment run is rejected authoriser invalid instead, the payment run is corrected and the step is repeated.
+27. The ap system receives the payment run from the treasurer.
+   - Control on this step (by the ap system): sender authorization. If the payment run is unauthorized sender instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): format compliance. If the payment run is invalid format instead, the payment run is corrected and the step is repeated.
+   - Control on this step (by the ap system): batch integrity. If the payment run is mismatched batch instead, the case is escalated to a decision-maker and waits until it is resolved.
+28. The ap system generates the payment (based on the three way match).
+   - Control on this step (by the ap system): payment terms not honored. If the payment is early payment instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): match exception flagged. If the payment is held for review instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): three way match tolerance exceeded. If the payment is mismatched amount instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the ap system): vendor master data incorrect. If the payment is wrong payee instead, the payment is corrected and the step is repeated.
+29. The ap system sends the payment to the vendor.
+   - Control on this step (by the ap system): compliance check passed. If the payment is held for review instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): vendor account valid. If the payment is misdirected instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): amount correct. If the payment is overpaid instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): amount correct. If the payment is underpaid instead, the case is escalated to a decision-maker and waits until it is resolved.
+30. The vendor receives the payment from the ap system.
+   - Control on this step (by the vendor): currency matches. If the payment is currency mismatch instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the vendor): correct account. If the payment is misapplied instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the vendor): funds cleared. If the payment is payment reversed instead, the case is escalated to a decision-maker and waits until it is resolved.
+31. The ap system generates the journal entry (based on the payment).
+   - Control on this step (by the ap system): source payment reference missing. If the journal entry is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): debit credit mismatch. If the journal entry is unbalanced entry instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ap system): accounting period closed. If the journal entry is wrong period posted instead, the journal entry is corrected and the step is repeated.
+32. The ap system sends the journal entry to the ledger system.
+   - Control on this step (by the ap system): balance check passed. If the journal entry is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): transaction atomicity maintained. If the journal entry is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): idempotency check passed. If the journal entry is duplicate posted instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ap system): account code valid. If the journal entry is rejected by gl instead, the journal entry is corrected and the step is repeated.
+33. The treasurer generates the three way match outcome notice, using the ap system.
+34. The treasurer sends the three way match outcome notice to the ap clerk, using the ap system.
+35. The ap clerk receives the three way match outcome notice from the treasurer, using the ap system.
+36. The treasurer generates the purchase requisition outcome notice, using the ap system.
+37. The treasurer sends the purchase requisition outcome notice to the procurement officer, using the ap system.
+38. The procurement officer receives the purchase requisition outcome notice from the treasurer, using the ap system.
+39. The treasurer generates the goods receipt outcome notice, using the ap system.
+40. The treasurer sends the goods receipt outcome notice to the receiving clerk, using the ap system.
+41. The receiving clerk receives the goods receipt outcome notice from the treasurer, using the ap system.

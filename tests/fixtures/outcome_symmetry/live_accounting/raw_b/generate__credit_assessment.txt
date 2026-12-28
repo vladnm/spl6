@@ -1,0 +1,8 @@
+outcomes([
+  outcome(stale_assessment, application_data_current, retry),
+  outcome(incomplete_assessment, application_fields_complete, correct),
+  outcome(unauthorized_generation, clerk_has_permission, escalate),
+  outcome(misattributed_assessment, customer_identity_matched, correct),
+  outcome(biased_assessment, scoring_model_calibrated, escalate),
+  outcome(timed_out_assessment, credit_bureau_service_available, retry)
+])

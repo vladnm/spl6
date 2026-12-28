@@ -1,0 +1,580 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix cnl:  <https://github.com/vladnm/sempl/ontology/cnl#> .
+
+# ===========================================================================
+# CNL Ontology of Semantics  —  v0.1  (June 2026)
+#
+# Canonical external specification of the Constraint Natural Language (CNL)
+# semantic framework.  Covers:
+#   • Physical vs informational space (top-level partition)
+#   • Fundamental patterns (Level 1 verb hierarchy)
+#   • Verb-patterns (Level 2 — ~200 codes with synonyms)
+#   • Semantic roles and their constraints
+#   • Agent class taxonomy (with Artifact exclusion from Actor slot)
+#   • Agent memory update rules per fundamental pattern
+#
+# This file is the single authoritative source.  The Prolog runtime
+# representation (data/cnl_ontology.pl) is derived from it mechanically.
+#
+# Companion publication: CNL_Publication_Draft.md, Sections 4.6–4.12
+# ===========================================================================
+
+cnl:CNLOntology a owl:Ontology ;
+    rdfs:label "CNL Ontology of Semantics" ;
+    owl:versionInfo "0.1" ;
+    rdfs:comment "Formal specification of the Constraint Natural Language semantic framework. Drives the SemPL semantic engine via its Prolog translation (data/cnl_ontology.pl)." .
+
+# ===========================================================================
+# 1.  TOP-LEVEL SPACE PARTITION
+# ===========================================================================
+# A local context (a fully instantiated verb pattern with all roles bound)
+# is classified as Physical or Informational.  The classification applies
+# to the context as a whole — not to the verb in isolation.
+#
+# Specificity test (all four required for Physical):
+#   Who  — Actor is a specific, individually identifiable entity
+#   What — Object is a specific, countable, material instance
+#   When — action has or implies a specific time of occurrence
+#   Where— action has or implies a specific location
+# Any condition absent → Informational.
+# ===========================================================================
+
+cnl:ContextSpace a owl:Class ;
+    rdfs:label "Context Space" ;
+    rdfs:comment "Top-level partition of all local contexts into Physical and Informational." .
+
+cnl:PhysicalContext a owl:Class ;
+    rdfs:subClassOf cnl:ContextSpace ;
+    rdfs:label "Physical Context" ;
+    rdfs:comment "All four specificity conditions satisfied: Who, What, When, Where. Objects are material, countable, individually identifiable. Physical transfer consumes the object from the sender's 'has' state." .
+
+cnl:InformationalContext a owl:Class ;
+    rdfs:subClassOf cnl:ContextSpace ;
+    rdfs:label "Informational Context" ;
+    rdfs:comment "One or more specificity conditions absent. Objects are generic, abstract, or class-level. Informational transfer does not consume the object from the sender's 'knows' state." .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( cnl:PhysicalContext cnl:InformationalContext ) .
+
+# ===========================================================================
+# 2.  FUNDAMENTAL PATTERNS  (Level 1 verb hierarchy)
+# ===========================================================================
+
+cnl:FundamentalPattern a owl:Class ;
+    rdfs:label "Fundamental Pattern" ;
+    rdfs:comment "An archetypal process action type, pre-linguistic, defined by the structure of natural processes. All verb-patterns map to exactly one fundamental pattern." .
+
+# --- Six fundamental pattern individuals ---
+
+cnl:Creation a cnl:FundamentalPattern ;
+    rdfs:label "Creation" ;
+    rdfs:comment "Origination of a new entity or state that did not previously exist. Every object used downstream must have a Creation event; absence is a structural gap." ;
+    cnl:movementDirection "source" ;
+    cnl:agentMemoryUpdatesKnows true ;
+    cnl:agentMemoryUpdatesHas   true .
+
+cnl:Destruction a cnl:FundamentalPattern ;
+    rdfs:label "Destruction" ;
+    rdfs:comment "Removal or termination of an entity or state. In physical contexts the destroyed entity is no longer available for downstream use. Engine blocks subsequent use of destroyed object in physical contexts." ;
+    cnl:movementDirection "neutral" ;
+    cnl:agentMemoryUpdatesKnows true ;
+    cnl:agentMemoryUpdatesHas   true .
+
+cnl:Movement a cnl:FundamentalPattern ;
+    rdfs:label "Movement" ;
+    rdfs:comment "Transfer of an object from one agent or location to another. Most frequently realised by verb pairs (send-receive, give-take, push-pull). Sub-case: movement of the agent itself (walk, travel)." ;
+    cnl:movementDirection "source_or_receptor" ;
+    cnl:agentMemoryUpdatesKnows true ;
+    cnl:agentMemoryUpdatesHas   true .
+
+cnl:InformationProcessing a cnl:FundamentalPattern ;
+    rdfs:label "Information Processing" ;
+    rdfs:comment "Internal cognitive operation of an agent on informational content: think, plan, decide, analyze, evaluate. Changes the informational state of the agent. Always Informational context by definition." ;
+    cnl:movementDirection "neutral" ;
+    cnl:agentMemoryUpdatesKnows true ;
+    cnl:agentMemoryUpdatesHas   false .
+
+cnl:ProcessControl a cnl:FundamentalPattern ;
+    rdfs:label "Process Control" ;
+    rdfs:comment "Verbs governing process structure rather than domain objects: repeat, stop, delay, pause, resume, abort, loop. Their object is a process step or segment, not a domain artifact. Includes the DecisionGate sub-pattern." ;
+    cnl:movementDirection "neutral" ;
+    cnl:agentMemoryUpdatesKnows false ;
+    cnl:agentMemoryUpdatesHas   false .
+
+cnl:Perception a cnl:FundamentalPattern ;
+    rdfs:label "Perception" ;
+    rdfs:comment "Acquisition of information through a sensory or intake channel: see, hear, feel, smell, read, observe, detect. Object enters the agent as informational content, not as physically possessed artifact." ;
+    cnl:movementDirection "receptor" ;
+    cnl:agentMemoryUpdatesKnows true ;
+    cnl:agentMemoryUpdatesHas   false .
+
+# --- Decision-Gate sub-pattern of ProcessControl ---
+
+cnl:DecisionGate a cnl:FundamentalPattern ;
+    rdfs:subClassOf cnl:ProcessControl ;
+    rdfs:label "Decision Gate" ;
+    rdfs:comment "Evaluative event that determines process branching. Two modes: object_directed (evaluates a domain object, attaches disposition state: approved/rejected/pending/blocked) and action_directed (evaluates a planned process step; may suppress, defer, or replace it — requires plan-as-data architecture)." .
+
+cnl:DecisionGateMode a owl:Class ;
+    rdfs:label "Decision Gate Mode" ;
+    rdfs:comment "Classifies which thing a decision gate evaluates." .
+
+cnl:ObjectDirected a cnl:DecisionGateMode ;
+    rdfs:label "Object-Directed" ;
+    rdfs:comment "Gate evaluates a domain object (confirm, approve, reject, validate, authorize, certify). Result is a disposition state attached to the Object." .
+
+cnl:ActionDirected a cnl:DecisionGateMode ;
+    rdfs:label "Action-Directed" ;
+    rdfs:comment "Gate evaluates a planned process step (cancel, postpone, escalate, skip, defer). Result is a modification of the process plan structure." .
+
+# Disposition states for object-directed gates
+cnl:DispositionState a owl:Class ;
+    rdfs:label "Disposition State" ;
+    rdfs:comment "Status attached to an Object after an object-directed decision gate fires. Acts as a precondition for downstream patterns." .
+
+cnl:Pending   a cnl:DispositionState ; rdfs:label "Pending"   ; rdfs:comment "Awaiting decision." .
+cnl:Approved  a cnl:DispositionState ; rdfs:label "Approved"  ; rdfs:comment "Object available for downstream use." .
+cnl:Rejected  a cnl:DispositionState ; rdfs:label "Rejected"  ; rdfs:comment "Object blocked from downstream use." .
+cnl:Blocked   a cnl:DispositionState ; rdfs:label "Blocked"   ; rdfs:comment "Temporarily unusable; prerequisite decision unresolved." .
+
+# ===========================================================================
+# 3.  VERB-PATTERN CLASS  (Level 2)
+# ===========================================================================
+
+cnl:VerbPattern a owl:Class ;
+    rdfs:label "Verb Pattern" ;
+    rdfs:comment "A specific verb-level process pattern from the bounded registry (~200 codes with synonyms). Maps to exactly one FundamentalPattern." .
+
+cnl:instantiatesFundamental a owl:ObjectProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  cnl:FundamentalPattern ;
+    rdfs:label "instantiates Fundamental" .
+
+cnl:hasMovementDirection a owl:DatatypeProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has Movement Direction" ;
+    rdfs:comment "source | receptor | neutral | source_or_receptor" .
+
+cnl:hasSynonym a owl:DatatypeProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has Synonym" ;
+    rdfs:comment "Surface verb that this pattern code covers. A pattern may have multiple synonym assertions." .
+
+cnl:hasTransitionSignatureTemplate a owl:DatatypeProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has Transition Signature Template" ;
+    rdfs:comment "Slot-flow encoding template for common transitions involving this pattern. Free-text; concrete signatures are in transition_signatures.pl." .
+
+cnl:hasDecisionGateMode a owl:ObjectProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  cnl:DecisionGateMode ;
+    rdfs:label "has Decision Gate Mode" ;
+    rdfs:comment "Present only on verb-patterns classified under ProcessControl/DecisionGate." .
+
+# ===========================================================================
+# 4.  SEMANTIC ROLE PROPERTIES
+# ===========================================================================
+# The five-role structure: Actor, Tool, Content, Object, AuxiliaryObject → Result
+# Roles are OWL datatype properties on VerbPattern for constraint annotation.
+# Concrete bindings in each process action are Prolog facts (action/7).
+
+cnl:hasActorClass a owl:ObjectProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  cnl:AgentClass ;
+    rdfs:label "has Actor Class" ;
+    rdfs:comment "Permitted AgentClass(es) for the Actor slot. Artifact is always excluded." .
+
+cnl:hasToolClass a owl:ObjectProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  cnl:AgentClass ;
+    rdfs:label "has Tool Class" .
+
+cnl:hasObjectClass a owl:ObjectProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  cnl:AgentClass ;
+    rdfs:label "has Object Class" .
+
+cnl:hasResultType a owl:DatatypeProperty ;
+    rdfs:domain cnl:VerbPattern ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has Result Type" ;
+    rdfs:comment "entity_state_change | disposition_state | plan_modification" .
+
+# ===========================================================================
+# 5.  AGENT CLASS TAXONOMY
+# ===========================================================================
+
+cnl:AgentClass a owl:Class ;
+    rdfs:label "Agent Class" ;
+    rdfs:comment "Ontological classification of entities that may appear in process roles." .
+
+cnl:IndividualPerson a cnl:AgentClass ;
+    rdfs:label "Individual Person" ;
+    rdfs:comment "A single human individual. Examples: user, customer, employee, buyer, seller." .
+
+cnl:Organization a cnl:AgentClass ;
+    rdfs:label "Organization" ;
+    rdfs:comment "A collective body acting as a unit. Examples: microsoft, amazon, bank, retailer." .
+
+cnl:SystemComponent a cnl:AgentClass ;
+    rdfs:label "System Component" ;
+    rdfs:comment "A technical sub-system or automated agent that may initiate actions. Examples: computer, email_client, payment_system, portal, server." .
+
+cnl:Artifact a cnl:AgentClass ;
+    rdfs:label "Artifact" ;
+    rdfs:comment "A physical or digital object used as Tool or Object. NEVER valid in the Actor slot. Examples: key, dvd, credit_card, document, email, invoice." .
+
+cnl:UnspecifiedAgent a cnl:AgentClass ;
+    rdfs:label "Unspecified Agent" ;
+    rdfs:comment "Agent identity not determined. Placeholder class only." .
+
+# OWL restriction: Artifact is excluded from the Actor role
+cnl:VerbPattern rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty cnl:hasActorClass ;
+    owl:allValuesFrom [
+        a owl:Class ;
+        owl:complementOf cnl:Artifact
+    ]
+] .
+
+# ===========================================================================
+# 6.  AGENT MEMORY RULES
+# ===========================================================================
+# Each FundamentalPattern carries two boolean memory-update flags.
+# These are declared as datatype properties on FundamentalPattern (Section 2).
+#
+# Summary table:
+#   Fundamental         | updatesKnows | updatesHas
+#   Creation            |     true     |    true
+#   Destruction         |     true     |    true
+#   Movement            |     true     |    true   (sender loses Has; receiver gains Has in physical)
+#   InformationProcessing|    true     |    false
+#   ProcessControl      |     false    |    false
+#   DecisionGate        |     false    |    false  (updates disposition state instead)
+#   Perception          |     true     |    false
+
+cnl:agentMemoryUpdatesKnows a owl:DatatypeProperty ;
+    rdfs:domain cnl:FundamentalPattern ;
+    rdfs:range  xsd:boolean ;
+    rdfs:label "agent Memory Updates Knows" ;
+    rdfs:comment "True when execution of this pattern adds to the actor's 'knows' state." .
+
+cnl:agentMemoryUpdatesHas a owl:DatatypeProperty ;
+    rdfs:domain cnl:FundamentalPattern ;
+    rdfs:range  xsd:boolean ;
+    rdfs:label "agent Memory Updates Has" ;
+    rdfs:comment "True when execution of this pattern changes the actor's 'has' (physical possession) state. In physical Movement, the source loses Has and the receptor gains Has." .
+
+# ===========================================================================
+# 7.  VERB-PATTERN INDIVIDUALS
+#     All currently registered pattern codes from data/patterns.pl
+#     mapped to their fundamental pattern individual.
+# ===========================================================================
+
+# --- CREATION ---
+
+cnl:pat_gen a cnl:VerbPattern ;
+    rdfs:label "gen()" ;
+    cnl:instantiatesFundamental cnl:Creation ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "create" ; cnl:hasSynonym "define" ; cnl:hasSynonym "generate" ;
+    cnl:hasSynonym "re-create" ; cnl:hasSynonym "recreate" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_exp a cnl:VerbPattern ;
+    rdfs:label "exp()" ;
+    cnl:instantiatesFundamental cnl:Creation ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "export" ; cnl:hasSynonym "duplicate" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_pps a cnl:VerbPattern ;
+    rdfs:label "pps()" ;
+    cnl:instantiatesFundamental cnl:Creation ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "propose" ; cnl:hasSynonym "declare" ;
+    cnl:hasResultType "entity_state_change" .
+
+# --- MOVEMENT — source side ---
+
+cnl:pat_snd a cnl:VerbPattern ;
+    rdfs:label "snd()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "send" ; cnl:hasSynonym "notify" ;
+    cnl:hasSynonym "acknowledge" ; cnl:hasSynonym "explain" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_dlv a cnl:VerbPattern ;
+    rdfs:label "dlv()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "deliver" ; cnl:hasSynonym "give" ; cnl:hasSynonym "bring" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_shp a cnl:VerbPattern ;
+    rdfs:label "shp()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "ship" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_plc a cnl:VerbPattern ;
+    rdfs:label "plc()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "transfer" ; cnl:hasSynonym "place" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_shw a cnl:VerbPattern ;
+    rdfs:label "shw()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "show" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_stm a cnl:VerbPattern ;
+    rdfs:label "stm()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "stream" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_ofr a cnl:VerbPattern ;
+    rdfs:label "ofr()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "source" ;
+    cnl:hasSynonym "offer" ;
+    cnl:hasResultType "entity_state_change" .
+
+# --- MOVEMENT — receptor side ---
+
+cnl:pat_rcv a cnl:VerbPattern ;
+    rdfs:label "rcv()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "receptor" ;
+    cnl:hasSynonym "receive" ; cnl:hasSynonym "clarify" ; cnl:hasSynonym "acquire" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_pik a cnl:VerbPattern ;
+    rdfs:label "pik()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "receptor" ;
+    cnl:hasSynonym "pick up" ; cnl:hasSynonym "pick_up" ;
+    cnl:hasSynonym "take" ; cnl:hasSynonym "get" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_ins a cnl:VerbPattern ;
+    rdfs:label "ins()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "receptor" ;
+    cnl:hasSynonym "install" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_rqs a cnl:VerbPattern ;
+    rdfs:label "rqs()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "receptor" ;
+    cnl:hasSynonym "request" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_ord a cnl:VerbPattern ;
+    rdfs:label "ord()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "receptor" ;
+    cnl:hasSynonym "order" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_imp a cnl:VerbPattern ;
+    rdfs:label "imp()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "receptor" ;
+    cnl:hasSynonym "import" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_pay a cnl:VerbPattern ;
+    rdfs:label "pay()" ;
+    cnl:instantiatesFundamental cnl:Movement ;
+    cnl:hasMovementDirection "receptor" ;
+    cnl:hasSynonym "pay" ;
+    cnl:hasResultType "entity_state_change" .
+
+# --- INFORMATION PROCESSING ---
+
+cnl:pat_rvw a cnl:VerbPattern ;
+    rdfs:label "rvw()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "review" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_mnt a cnl:VerbPattern ;
+    rdfs:label "mnt()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "monitor" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_cmp a cnl:VerbPattern ;
+    rdfs:label "cmp()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "compare" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_isp a cnl:VerbPattern ;
+    rdfs:label "isp()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "inspect" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_rcd a cnl:VerbPattern ;
+    rdfs:label "rcd()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "record" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_sto a cnl:VerbPattern ;
+    rdfs:label "sto()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "store" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_mdf a cnl:VerbPattern ;
+    rdfs:label "mdf()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "simplify" ; cnl:hasSynonym "modify" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_slc a cnl:VerbPattern ;
+    rdfs:label "slc()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "select" ; cnl:hasSynonym "choose" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_cnn a cnl:VerbPattern ;
+    rdfs:label "cnn()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "connect" ; cnl:hasSynonym "link" ; cnl:hasSynonym "associate" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_has a cnl:VerbPattern ;
+    rdfs:label "has()" ;
+    cnl:instantiatesFundamental cnl:InformationProcessing ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "has" ;
+    rdfs:comment "Structural/ontological membership. Expresses hasPart and similar ontological relationships within a process." ;
+    cnl:hasResultType "entity_state_change" .
+
+# --- PROCESS CONTROL ---
+
+cnl:pat_act a cnl:VerbPattern ;
+    rdfs:label "act()" ;
+    cnl:instantiatesFundamental cnl:ProcessControl ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "activate" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_run a cnl:VerbPattern ;
+    rdfs:label "run()" ;
+    cnl:instantiatesFundamental cnl:ProcessControl ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "run" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_rbt a cnl:VerbPattern ;
+    rdfs:label "rbt()" ;
+    cnl:instantiatesFundamental cnl:ProcessControl ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "reboot" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_znx a cnl:VerbPattern ;
+    rdfs:label "znx()" ;
+    cnl:instantiatesFundamental cnl:ProcessControl ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "prepare for" ; cnl:hasSynonym "expect" ;
+    cnl:hasResultType "entity_state_change" .
+
+cnl:pat_xnx a cnl:VerbPattern ;
+    rdfs:label "xnx()" ;
+    cnl:instantiatesFundamental cnl:ProcessControl ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasSynonym "idle" ;
+    cnl:hasResultType "entity_state_change" .
+
+# --- PROCESS CONTROL — Decision Gate, object-directed ---
+
+cnl:pat_cnf a cnl:VerbPattern ;
+    rdfs:label "cnf()" ;
+    cnl:instantiatesFundamental cnl:DecisionGate ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasDecisionGateMode cnl:ObjectDirected ;
+    cnl:hasSynonym "confirm" ;
+    cnl:hasResultType "disposition_state" .
+
+cnl:pat_apr a cnl:VerbPattern ;
+    rdfs:label "apr()" ;
+    cnl:instantiatesFundamental cnl:DecisionGate ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasDecisionGateMode cnl:ObjectDirected ;
+    cnl:hasSynonym "approve" ;
+    cnl:hasResultType "disposition_state" .
+
+cnl:pat_auz a cnl:VerbPattern ;
+    rdfs:label "auz()" ;
+    cnl:instantiatesFundamental cnl:DecisionGate ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasDecisionGateMode cnl:ObjectDirected ;
+    cnl:hasSynonym "authorize" ;
+    cnl:hasResultType "disposition_state" .
+
+cnl:pat_aut a cnl:VerbPattern ;
+    rdfs:label "aut()" ;
+    cnl:instantiatesFundamental cnl:DecisionGate ;
+    cnl:hasMovementDirection "neutral" ;
+    cnl:hasDecisionGateMode cnl:ObjectDirected ;
+    cnl:hasSynonym "authenticate" ;
+    cnl:hasResultType "disposition_state" .
+
+# --- PERCEPTION ---
+
+cnl:pat_lrn a cnl:VerbPattern ;
+    rdfs:label "lrn()" ;
+    cnl:instantiatesFundamental cnl:Perception ;
+    cnl:hasMovementDirection "receptor" ;
+    cnl:hasSynonym "learn" ;
+    cnl:hasResultType "entity_state_change" .
+
+# ===========================================================================
+# 8.  EDGE CASES
+#     Pattern codes that do not cleanly fit a single fundamental type.
+#     Recorded here for future research.
+# ===========================================================================
+#
+#  has()  — classified as InformationProcessing as a pragmatic approximation.
+#            In reality it expresses an ontological/structural relationship
+#            (hasPart), not a process action. May warrant its own fundamental.
+#
+#  pay()  — classified as Movement (transfer of value). However, in many
+#            business process models payment is more naturally a gate-like
+#            event (payment confirmed = approved to proceed). If payment
+#            verification logic requires disposition states, reclassify to
+#            DecisionGate/ObjectDirected.
+#
+#  xnx()  — idle/wait. Classified as ProcessControl. It describes absence of
+#            action rather than an action itself. May require special handling
+#            in gap-detection rules (should not be inferred as a missing step).

@@ -1,0 +1,3 @@
+A
+
+Description A describes a logical and coherent workflow where the reconciliation is returned to the original preparer for correction and resubmission, whereas Description B contains a nonsensical sequence of unrelated actions involving customers, procurement, and audit that do not belong in a bank reconciliation process.

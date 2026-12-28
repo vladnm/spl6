@@ -1,0 +1,12 @@
+```prolog
+chain([
+  action(va1,request,procurement_officer,erp_system,vendor_application,vendor,'vendor_application:requested'),
+  action(va2,receive,vendor,erp_system,vendor_application,procurement_officer,'vendor_application:request_received'),
+  action(va3,generate,vendor,erp_system,vendor_application,vendor,'vendor_application:generated'),
+  action(va4,send,vendor,erp_system,vendor_application,procurement_officer,'vendor_application:sent'),
+  action(va5,receive,procurement_officer,erp_system,vendor_application,vendor,'vendor_application:received'),
+  action(va6,review,procurement_officer,erp_system,vendor_application,vendor,'vendor_application:reviewed'),
+  action(va7,send,procurement_officer,erp_system,vendor_application,compliance_officer,'vendor_application:sent_for_screening'),
+  action(va8,receive,compliance_officer,erp_system,vendor_application,procurement_officer,'vendor_application:received_for_screening'),
+  action(va9,generate,compliance_officer,erp_system,sanctions_screening,vendor_application,'sanctions_screening:generated'),
+  action(va10,compare,compliance_officer,screening_system,sanct

@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_received, unique_finding_id, correct),
+outcome(incomplete_finding, finding_complete, correct),
+outcome(misrouted_finding, correct_engagement_mapping, correct),
+outcome(unauthorized_submission, auditor_authorized, escalate),
+outcome(system_timeout, system_available, retry),
+outcome(unlinked_control_reference, control_reference_valid, correct)
+]).

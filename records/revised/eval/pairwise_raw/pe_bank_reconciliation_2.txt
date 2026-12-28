@@ -1,0 +1,2 @@
+B
+Description B closes the loop by having the treasurer send the decision back to the accountant who prepared the reconciliation, which is what real organisations typically do (often as a system notification) so the preparer knows it is approved and the period can be closed.

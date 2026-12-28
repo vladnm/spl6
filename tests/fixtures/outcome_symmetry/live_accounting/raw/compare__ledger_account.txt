@@ -1,0 +1,1 @@
+outcomes([outcome(duplicate_posting, duplicate_entry_detected, escalate), outcome(partial_match, partial_criteria_met, correct), outcome(stale_snapshot, ledger_account_outdated, retry), outcome(access_denied, insufficient_permissions, abort), outcome(period_misaligned, accounting_period_mismatch, notify), outcome(currency_mismatch, currency_conversion_missing, correct)]).

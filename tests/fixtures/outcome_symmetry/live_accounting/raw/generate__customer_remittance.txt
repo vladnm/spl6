@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_remittance, duplicate_invoice_reference, correct),
+  outcome(underpaid, amount_mismatch, correct),
+  outcome(overpaid, amount_mismatch, notify),
+  outcome(misapplied, wrong_invoice_reference, correct),
+  outcome(delayed, insufficient_funds, retry),
+  outcome(rejected_by_bank, invalid_account_details, escalate)
+])

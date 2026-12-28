@@ -1,0 +1,44 @@
+Process: vendor onboarding
+
+1. The vendor generates the vendor application, using the vendor portal.
+2. The vendor sends the vendor application to the procurement officer, using the vendor portal.
+3. The procurement officer receives the vendor application from the vendor, using the erp system.
+4. The procurement officer reviews the vendor application, using the erp system.
+5. The procurement officer generates the verification request (based on the vendor application), using the erp system.
+6. The procurement officer sends the verification request to the compliance officer, using the erp system.
+7. The compliance officer receives the verification request from the procurement officer, using the compliance system.
+8. The compliance officer inspects the verification request, using the compliance system.
+9. The compliance officer generates the vendor verification (based on the verification request), using the compliance system.
+10. The compliance officer sends the vendor verification to the procurement officer, using the compliance system.
+11. The procurement officer receives the vendor verification from the compliance officer, using the erp system.
+12. The procurement officer compares the vendor application (based on the vendor verification), using the erp system.
+13. The procurement officer sends the vendor application to the finance manager, using the erp system.
+14. The finance manager receives the vendor application from the procurement officer, using the erp system.
+15. The finance manager reviews the vendor application, using the erp system.
+16. The finance manager approves the vendor application, using the erp system.
+   - If returned for correction instead: the finance manager sends the vendor application to the procurement officer, using the erp system; then the procurement officer receives the vendor application from the finance manager, using the erp system; then the procurement officer sends the vendor application to the vendor, using the erp system; then the vendor receives the vendor application from the procurement officer, using the vendor portal; then the vendor modifies the vendor application, using the vendor portal; then the vendor sends the vendor application to the procurement officer, using the vendor portal; then the procurement officer receives the vendor application from the vendor, using the erp system; then the procurement officer sends the vendor application to the finance manager, using the erp system; then the finance manager receives the vendor application from the procurement officer, using the erp system; then it comes back to step 16 for a new decision.
+   - If declined instead: the finance manager generates the vendor application decline notice (based on the vendor application), using the erp system; then the finance manager sends the vendor application decline notice to the vendor, using the erp system; then the vendor receives the vendor application decline notice from the finance manager, using the vendor portal; the case ends here.
+17. The finance manager generates the vendor application decision notice (based on the vendor application), using the erp system.
+18. The finance manager sends the vendor application decision notice to the procurement officer, using the erp system.
+19. The procurement officer receives the vendor application decision notice from the finance manager, using the erp system.
+20. The finance manager generates the vendor master (based on the vendor application), using the erp system.
+21. The finance manager sends the vendor master to the procurement officer, using the erp system.
+22. The procurement officer receives the vendor master from the finance manager, using the erp system.
+23. The procurement officer generates the vendor contract (based on the vendor master), using the erp system.
+24. The procurement officer sends the vendor contract to the vendor, using the erp system.
+25. The vendor receives the vendor contract from the procurement officer, using the vendor portal.
+26. The vendor reviews the vendor contract, using the vendor portal.
+27. The vendor confirms the vendor contract, using the vendor portal.
+   - If returned for correction instead: the vendor sends the vendor contract to the procurement officer, using the vendor portal; then the procurement officer receives the vendor contract from the vendor, using the erp system; then the procurement officer modifies the vendor contract, using the erp system; then the procurement officer sends the vendor contract to the vendor, using the erp system; then the vendor receives the vendor contract from the procurement officer, using the vendor portal; then it comes back to step 27 for a new decision.
+   - If declined instead: the vendor generates the vendor contract decline notice (based on the vendor contract), using the vendor portal; then the vendor sends the vendor contract decline notice to the procurement officer, using the vendor portal; then the procurement officer receives the vendor contract decline notice from the vendor, using the erp system; the case ends here.
+28. The vendor generates the vendor contract decision notice (based on the vendor contract), using the vendor portal.
+29. The vendor sends the vendor contract decision notice to the procurement officer, using the vendor portal.
+30. The procurement officer receives the vendor contract decision notice from the vendor, using the erp system.
+31. The vendor sends the vendor contract to the procurement officer, using the vendor portal.
+32. The procurement officer receives the vendor contract from the vendor, using the erp system.
+33. The procurement officer sends the vendor contract to the finance manager, using the erp system.
+34. The finance manager receives the vendor contract from the procurement officer, using the erp system.
+35. The finance manager activates the vendor master (based on the vendor contract), using the erp system.
+36. The finance manager archives the vendor master, using the erp system.
+37. The finance manager notifies the vendor master to the vendor, using the erp system.
+38. The vendor receives the vendor master from the finance manager, using the vendor portal.

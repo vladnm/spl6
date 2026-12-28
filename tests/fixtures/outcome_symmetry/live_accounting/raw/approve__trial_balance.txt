@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_discrepancy, balances_reconciled, correct),
+  outcome(locked_period_conflict, period_open, escalate),
+  outcome(duplicate_approval, not_already_approved, notify),
+  outcome(approval_timeout, ledger_system_available, retry),
+  outcome(incomplete_accounts, all_accounts_posted, correct),
+  outcome(unauthorized_approval, cfo_has_approval_rights, abort)
+])

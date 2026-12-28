@@ -1,0 +1,8 @@
+outcomes([
+  outcome(quantity_mismatch, quantity_within_tolerance, escalate),
+  outcome(price_mismatch, unit_price_within_tolerance, correct),
+  outcome(duplicate_match, invoice_not_previously_matched, abort),
+  outcome(po_not_found, purchase_order_exists, notify),
+  outcome(partial_match, receipt_quantity_complete, retry),
+  outcome(system_timeout, erp_connection_stable, retry)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_recipient, recipient_correctly_selected, correct),
+  outcome(duplicate_sent, idempotency_check, notify),
+  outcome(sent_with_missing_attachments, attachments_complete, correct),
+  outcome(delayed_in_queue, system_load_normal, retry),
+  outcome(rejected_by_validation, data_format_valid, correct),
+  outcome(sent_but_unacknowledged, recipient_acknowledgment, escalate)
+]).

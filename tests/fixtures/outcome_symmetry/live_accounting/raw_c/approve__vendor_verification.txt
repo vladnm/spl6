@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_discrepancy, vendor_data_mismatch, correct),
+outcome(stale_approval, verification_data_expired, retry),
+outcome(partial_approval, multi_level_approval_required, escalate),
+outcome(approval_failed_sync, erp_system_integration_error, retry),
+outcome(unauthorized_approval, insufficient_permission_level, escalate),
+outcome(approval_locked, concurrent_modification_conflict, retry)
+])

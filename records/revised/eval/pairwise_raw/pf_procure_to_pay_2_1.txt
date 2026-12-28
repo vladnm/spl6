@@ -1,0 +1,2 @@
+A
+Description A gives immediate decision notices after each approval and keeps each role on its own system, whereas B has the treasurer send a batch of outcome notices to every role at the end, received through the banking system by people who would not normally use it.

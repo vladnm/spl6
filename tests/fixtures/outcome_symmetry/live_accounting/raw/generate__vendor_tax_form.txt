@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_form_type, correct_form_type_selected, correct),
+  outcome(stale_vendor_data, vendor_data_current, correct),
+  outcome(duplicate_generated, idempotency_check, notify),
+  outcome(delivery_failed, recipient_endpoint_reachable, retry),
+  outcome(incomplete_fields, required_fields_complete, correct),
+  outcome(compliance_flagged, jurisdiction_match, escalate)
+])

@@ -1,0 +1,1 @@
+outcomes([outcome(duplicate_record,uniqueness_check_failed,correct),outcome(incomplete_data,mandatory_fields_missing,correct),outcome(wrong_vendor_received,vendor_identity_mismatch,escalate),outcome(unauthorized_receipt,permission_check_failed,abort),outcome(system_timeout,erp_system_unavailable,retry),outcome(pending_validation,approval_workflow_triggered,notify)])

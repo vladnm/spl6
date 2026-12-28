@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_created, duplicate_check_missing, correct),
+outcome(partial_generated, incomplete_application_data, correct),
+outcome(wrong_customer_linked, application_mismatch, escalate),
+outcome(generated_with_incorrect_data, data_entry_error, correct),
+outcome(delayed_generation, system_timeout, retry),
+outcome(unauthorized_generation, approval_not_obtained, escalate)
+])

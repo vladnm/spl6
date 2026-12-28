@@ -1,0 +1,15 @@
+score(3).
+missing(["No exception handling: nothing covers a rejected credit check, a rejected sales order, a delivery discrepancy or a short or failed payment.",
+"The credit analyst's approval is never sent back to the sales clerk, so nothing triggers the sales clerk to forward the order to the sales manager.",
+"The approved sales order is never passed to the warehouse clerk, who generates the delivery note without receiving the order.",
+"There is no order confirmation sent to the customer after approval.",
+"There is no physical fulfilment step: picking, packing, loading, carrier booking and dispatch of the goods are absent; only a document moves.",
+"There is no proof of delivery or customer goods-receipt confirmation coming back to trigger invoicing.",
+"Nothing triggers the AR clerk to invoice; there is no shipping confirmation handed to AR.",
+"The customer is shown receiving the delivery note via the WMS and the invoice via the ERP system, which are internal systems; a portal, email or EDI channel would be expected.",
+"Step 7 is vague: the credit analyst 'compares the credit check' without saying against what (credit limit, outstanding balance, credit rating).",
+"Cash application is missing: matching the remittance to open invoices, bank statement reconciliation and handling of partial payments or deductions.",
+"The AR manager's review outcome is not fed back before the journal entry is generated.",
+"Step 33 is circular: the controller 'sends the journal entry to the ledger system, using the ledger system'; posting or approval would normally be done in the ledger directly or automatically.",
+"There is no dunning or collections step for late payment.",
+"No inventory update, stock-availability check or reservation is made before the delivery note is generated."]).

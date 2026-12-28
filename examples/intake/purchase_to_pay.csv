@@ -1,0 +1,13 @@
+id,verb,actor,tool,object,input,result
+r1,create,requester,procurement_portal,purchase requisition,requester,purchase_requisition:created
+r2,send,requester,procurement_portal,purchase requisition,buyer,purchase_requisition:sent
+r3,receive,buyer,procurement_portal,purchase requisition,requester,purchase_requisition:received
+r4,generate,buyer,erp,purchase order,purchase requisition,purchase_order:generated
+r5,send,buyer,erp,purchase order,supplier,purchase_order:sent
+r6,receive,supplier,supplier_portal,purchase order,buyer,purchase_order:received
+r7,generate,supplier,supplier_portal,supplier invoice,purchase order,supplier_invoice:generated
+r8,send,supplier,supplier_portal,supplier invoice,accounts payable,supplier_invoice:sent
+r10,generate,accounts payable,erp,payment,supplier invoice,payment:generated
+r9,receive,accounts payable,erp,supplier invoice,supplier,supplier_invoice:received
+r11,send,accounts payable,bank_portal,payment,supplier,payment:sent
+r12,generate,accounts payable,erp,journal entry,payment,journal_entry:generated

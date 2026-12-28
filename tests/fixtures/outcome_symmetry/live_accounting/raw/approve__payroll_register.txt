@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_discrepancy, amounts_reconciled, correct),
+outcome(duplicate_approval, not_already_approved, notify),
+outcome(approval_timeout, system_responsive, retry),
+outcome(partial_approval, all_records_valid, escalate),
+outcome(approval_locked, register_unlocked, retry),
+outcome(unauthorized_approval, approver_authorized, abort)
+])

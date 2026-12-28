@@ -1,0 +1,19 @@
+case,activity,timestamp,resource,outcome
+c1,Create purchase requisition,2026-09-01T09:00,requester,
+c1,Send purchase order,2026-09-01T11:00,buyer,
+c1,Send supplier invoice,2026-09-03T10:00,supplier,
+c1,Send payment,2026-09-05T15:00,accounts payable,
+c2,Create purchase requisition,2026-09-02T09:00,requester,
+c2,Send purchase order,2026-09-02T12:00,buyer,
+c2,Send supplier invoice,2026-09-04T10:00,supplier,
+c2,Send payment,2026-09-06T15:00,accounts payable,rejected_by_bank
+c2,Call supplier,2026-09-06T16:00,accounts payable,
+c3,Create purchase requisition,2026-09-03T09:00,requester,
+c3,Send purchase order,2026-09-03T11:30,buyer,
+c3,Send supplier invoice,2026-09-05T10:00,supplier,
+c3,Send payment,2026-09-08T15:00,accounts payable,rejected_by_bank
+c3,Call supplier,2026-09-08T16:30,accounts payable,
+c4,Create purchase requisition,2026-09-04T09:00,requester,
+c4,Send purchase order,2026-09-04T10:00,buyer,
+c4,Send supplier invoice,2026-09-06T10:00,supplier,
+c4,Send payment,2026-09-09T15:00,accounts payable,

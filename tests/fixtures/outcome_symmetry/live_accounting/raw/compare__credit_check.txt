@@ -1,0 +1,8 @@
+outcomes([
+outcome(data_mismatch, customer_record_matches, correct),
+outcome(stale_data, data_is_current, retry),
+outcome(timeout, system_responsive, retry),
+outcome(duplicate_record_found, unique_customer_record, escalate),
+outcome(insufficient_history, sufficient_history_exists, notify),
+outcome(access_denied, analyst_has_permission, abort)
+])

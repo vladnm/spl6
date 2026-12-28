@@ -1,0 +1,1 @@
+chain([action(a1, compare, analogy_engine, source_case_bank, tide, moon_gravity, 'similarity:gravitational_pull'), action(a2, generate, analogy_engine, tide_source_case, tide_source_case, tide, 'case:ocean_bulge_analogy'), action(a3, confirm, analogy_engine, tide_source_case, tide_source_case, tide, 'status:generated')])

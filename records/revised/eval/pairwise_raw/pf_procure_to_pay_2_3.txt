@@ -1,0 +1,2 @@
+A
+Description A notifies each requester of the approval decision right away and keeps each role on its own system, whereas B delays all feedback until the treasurer sends end-of-process outcome notices to every role through the banking system, which is unrealistic.

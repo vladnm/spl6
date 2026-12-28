@@ -1,0 +1,8 @@
+outcomes([
+outcome(misattributed, correct_employee_identity, correct),
+outcome(incomplete, all_fields_filled, notify),
+outcome(late_received, within_submission_deadline, escalate),
+outcome(unauthorized_submission, employee_authorization_valid, abort),
+outcome(mismatched_period, correct_pay_period, correct),
+outcome(illegible, readable_format, retry)
+])

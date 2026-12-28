@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, delivery_address_invalid, correct),
+outcome(incomplete, payment_details_missing, correct),
+outcome(mismatched, amount_mismatch, escalate),
+outcome(orphaned, payment_reference_not_found, abort),
+outcome(stale, payment_not_settled, retry),
+outcome(unauthorized, approval_pending, escalate)
+])

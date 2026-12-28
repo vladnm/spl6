@@ -1,0 +1,39 @@
+tool	vocab	status	finding	affected	custody_keyword
+owl	schemaorg	consistent	unsatisfiable classes	0	False
+oops	schemaorg	ok	P34 Untyped class	24	False
+oops	schemaorg	ok	P38 No OWL ontology declaration	1	False
+oops	schemaorg	ok	P39 Ambiguous namespace	1	False
+owl	provo	consistent	unsatisfiable classes	0	False
+oops	provo	ok	P08 Missing annotations	23	False
+oops	provo	ok	P11 Missing domain or range in properties	2	False
+oops	provo	ok	P13 Inverse relationships not explicitly declared	42	True
+oops	provo	ok	P19 Defining multiple domains or ranges in properties	2	False
+owl	org	consistent	unsatisfiable classes	0	False
+oops	org	ok	P08 Missing annotations	3	False
+oops	org	ok	P11 Missing domain or range in properties	4	False
+oops	org	ok	P13 Inverse relationships not explicitly declared	13	False
+oops	org	ok	P20 Misusing ontology annotations	6	False
+oops	org	ok	P34 Untyped class	6	False
+oops	org	ok	P35 Untyped property	4	False
+owl	odrl	consistent	unsatisfiable classes	0	False
+oops	odrl	ok	P04 Creating unconnected ontology elements	5	False
+oops	odrl	ok	P08 Missing annotations	12	False
+oops	odrl	ok	P11 Missing domain or range in properties	17	False
+oops	odrl	ok	P13 Inverse relationships not explicitly declared	42	True
+oops	odrl	ok	P30 Equivalent classes not explicitly declared	1	False
+oops	odrl	ok	P34 Untyped class	9	False
+owl	pplan	consistent	unsatisfiable classes	0	False
+oops	pplan	ok	P08 Missing annotations	23	False
+oops	pplan	ok	P10 Missing disjointness	0	False
+oops	pplan	ok	P13 Inverse relationships not explicitly declared	10	False
+owl	dpv	consistent	unsatisfiable classes	0	False
+oops	dpv	ok	P04 Creating unconnected ontology elements	21	False
+oops	dpv	ok	P07 Merging different concepts in the same class	4	False
+oops	dpv	ok	P08 Missing annotations	1123	True
+oops	dpv	ok	P10 Missing disjointness	0	False
+oops	dpv	ok	P11 Missing domain or range in properties	150	True
+oops	dpv	ok	P13 Inverse relationships not explicitly declared	150	True
+oops	dpv	ok	P22 Using different naming conventions in the ontology	1	False
+oops	dpv	ok	P30 Equivalent classes not explicitly declared	4	False
+oops	dpv	ok	P34 Untyped class	7	False
+shacl	schemaorg	ok	conforms=True	-	False

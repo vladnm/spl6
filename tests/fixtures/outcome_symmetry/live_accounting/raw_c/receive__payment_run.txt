@@ -1,0 +1,1 @@
+outcomes([outcome(partially_received, batch_completeness, correct), outcome(wrong_recipient, counterparty_mismatch, escalate), outcome(misrouted, destination_account_match, correct), outcome(unauthorized, authorization_check, escalate), outcome(format_invalid, schema_validation, correct), outcome(delayed, timeliness_constraint, retry)]).

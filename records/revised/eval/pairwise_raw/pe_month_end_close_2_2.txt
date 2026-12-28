@@ -1,0 +1,2 @@
+B
+Description B closes the loop by having the CFO communicate the approval decision back to the finance manager, as real organisations do, whereas A ends silently at approval with no one notified.

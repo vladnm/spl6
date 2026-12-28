@@ -1,0 +1,1 @@
+chain([action(a1, compare, agent, analogy_engine, tide_source_case, tide, 'slot:comparison'), action(a2, generate, agent, analogy_engine, tide_source_case, tide_source_case, 'slot:result')])

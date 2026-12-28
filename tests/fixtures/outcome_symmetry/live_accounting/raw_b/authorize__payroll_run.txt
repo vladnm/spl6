@@ -1,0 +1,8 @@
+outcomes([
+  outcome(authorisation_expired, authorisation_window_elapsed, retry),
+  outcome(insufficient_funds, funding_account_balance_too_low, correct),
+  outcome(limit_exceeded, treasurer_authorisation_limit_exceeded, escalate),
+  outcome(quorum_not_met, required_co_authoriser_missing, escalate),
+  outcome(batch_mismatch, payroll_batch_checksum_mismatch, abort),
+  outcome(locked_record, concurrent_modification_in_progress, retry)
+]).

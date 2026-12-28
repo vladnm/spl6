@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_received, completeness_check, correct),
+  outcome(misdirected, correct_recipient, escalate),
+  outcome(unauthorized, sender_authorization, abort),
+  outcome(format_invalid, schema_validation, correct),
+  outcome(stale, timeliness, notify),
+  outcome(mismatched, reconciliation_match, escalate)
+]).

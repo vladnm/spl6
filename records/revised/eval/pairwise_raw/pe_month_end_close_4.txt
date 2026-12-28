@@ -1,0 +1,2 @@
+B
+Description B includes an explicit approval notice from the finance manager to the accountant, which matches how real organisations formally document and communicate sign-off on financial statements for audit-trail purposes.

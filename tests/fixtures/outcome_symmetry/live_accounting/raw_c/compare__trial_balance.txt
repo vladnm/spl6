@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_tied_out, incomplete_ledger_data, correct),
+  outcome(comparison_stalled, system_timeout, retry),
+  outcome(period_mismatched, period_misaligned, correct),
+  outcome(comparison_blocked, insufficient_permissions, escalate),
+  outcome(falsely_tied_out, stale_ledger_snapshot, notify),
+  outcome(misreconciled, rounding_rule_mismatch, correct)
+])

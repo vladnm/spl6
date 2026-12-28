@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_wrong_recipient, recipient_correct, correct),
+  outcome(sent_incomplete, attachment_complete, retry),
+  outcome(sent_unmatched_po, po_reference_valid, escalate),
+  outcome(rejected_by_recipient, recipient_system_accepts, notify),
+  outcome(sent_with_errors, data_validation_passed, correct),
+  outcome(blocked_by_system, erp_system_available, retry)
+]).

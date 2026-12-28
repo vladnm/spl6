@@ -1,0 +1,51 @@
+```prolog
+chain([
+  action(et1,authenticate,employee,portal,portal,employee,'portal:authenticated'),
+  action(et2,generate,employee,portal,expense_receipt,employee,'expense_receipt:generated'),
+  action(et3,generate,employee,portal,expense_report,expense_receipt,'expense_report:generated'),
+  action(et4,send,employee,portal,expense_report,finance_clerk,'expense_report:sent'),
+  action(et5,receive,finance_clerk,erp_system,expense_report,employee,'expense_report:received'),
+  action(et6,send,employee,portal,expense_receipt,finance_clerk,'expense_receipt:sent'),
+  action(et7,receive,finance_clerk,erp_system,expense_receipt,employee,'expense_receipt:received'),
+  action(et8,compare,finance_clerk,erp_system,expense_report,expense_receipt,'expense_report:receipts_validated'),
+  action(et9,compare,finance_clerk,erp_system,expense_receipt,expense_report,'expense_receipt:duplicate_checked'),
+  action(et10,review,finance_clerk,erp_system,expense_report,expense_receipt,'expense_report:policy_checked'),
+  action(et11,send,finance_clerk,erp_system,expense_report,cost_center_manager,'expense_report:sent_for_approval'),
+  action(et12,receive,cost_center_manager,erp_system,expense_report,finance_clerk,'expense_report:received_by_manager'),
+  action(et13,approve,cost_center_manager,erp_system,expense_report,finance_clerk,'expense_report:approved'),
+  action(et14,send,cost_center_manager,erp_system,expense_report,finance_manager,'expense_report:sent_to_finance'),
+  action(et15,receive,finance_manager,erp_system,expense_report,cost_center_manager,'expense_report:received_by_finance'),
+  action(et16,approve,finance_manager,erp_system,expense_report,cost_center_manager,'expense_report:authorised_for_payment'),
+  action(et17,send,finance_manager,erp_system,expense_report,ap_clerk,'expense_report:sent_to_ap'),
+  action(et18,receive,ap_clerk,ap_system,expense_report,finance_manager,'expense_report:received_by_ap'),
+  action(et19,generate,ap_clerk,banking_system,expense_payment,expense_report,'expense_payment:generated'),
+  action(et20,send,ap_clerk,banking_system,expense_payment,employee,'expense_payment:disbursed'),
+  action(et21,receive,employee,banking_system,expense_payment,ap_clerk,'expense_payment:received'),
+  action(et22,notify,ap_clerk,erp_system,expense_report,employee,'expense_report:payment_notified'),
+  action(et23,generate,ap_clerk,ledger_system,journal_entry,expense_payment,'journal_entry:generated'),
+  action(et24,send,ap_clerk,ledger_system,journal_entry,controller,'journal_entry:sent_for_review'),
+  action(et25,receive,controller,ledger_system,journal_entry,ap_clerk,'journal_entry:received'),
+  action(et26,review,controller,ledger_system,journal_entry,ap_clerk,'journal_entry:reviewed'),
+  action(et27,approve,controller,ledger_system,journal_entry,ap_clerk,'journal_entry:approved'),
+  action(et28,record,controller,ledger_system,journal_entry,ap_clerk,'journal_entry:posted_to_gl'),
+  action(et29,archive,controller,ledger_system,journal_entry,ap_clerk,'journal_entry:archived')
+]).
+
+entities([
+  employee-individual_person,
+  finance_clerk-individual_person,
+  cost_center_manager-individual_person,
+  finance_manager-individual_person,
+  ap_clerk-individual_person,
+  controller-individual_person,
+  portal-system_component,
+  erp_system-system_component,
+  ap_system-system_component,
+  banking_system-system_component,
+  ledger_system-system_component,
+  expense_report-artifact,
+  expense_receipt-artifact,
+  expense_payment-artifact,
+  journal_entry-artifact
+]).
+```

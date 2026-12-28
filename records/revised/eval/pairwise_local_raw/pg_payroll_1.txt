@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it omits the unnecessary administrative steps of generating and sending "decision notices" to the originators after approval, which is not a standard practice in typical payroll workflows.

@@ -1,0 +1,23 @@
+Process: expense reimbursement
+
+1. The employee picks up the receipt from the vendor, using the receipt scanner.
+2. The employee generates the expense claim (based on the receipt), using the expense system.
+3. The employee sends the expense claim to the manager, using the expense system.
+4. The manager receives the expense claim from the employee, using the expense system.
+5. The manager reviews the expense claim, using the expense system.
+6. The manager approves the expense claim, using the expense system.
+7. The manager notifies the expense claim to the employee, using the expense system.
+8. The manager sends the expense claim to the finance department, using the expense system.
+9. The finance department receives the expense claim from the manager, using the expense system.
+10. The finance department authorizes the expense claim, using the expense system.
+11. The finance department generates the expense payment (based on the expense claim), using the expense system.
+12. The finance department sends the expense payment to the bank system, using the payment system.
+13. The bank system receives the expense payment from the finance department, using the payment system.
+14. The bank system pays the expense payment to the employee, using the payment system.
+15. The bank system sends the expense payment to the employee, using the payment system.
+16. The employee receives the expense payment from the bank system, using the payment system.
+17. The finance department generates the journal entry (based on the expense payment), using the expense system.
+18. The finance department sends the journal entry to the ledger system, using the expense system.
+19. The ledger system receives the journal entry from the finance department.
+20. The ledger system records the journal entry.
+21. The finance department archives the expense claim, using the expense system.

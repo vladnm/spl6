@@ -1,0 +1,8 @@
+outcomes([
+outcome(mismatched_quantities, quantities_match, correct),
+outcome(mismatched_price, price_within_tolerance, correct),
+outcome(missing_purchase_order, po_exists, escalate),
+outcome(incomplete_documentation, all_documents_attached, notify),
+outcome(stale_invoice, invoice_not_expired, escalate),
+outcome(system_unavailable, erp_system_available, retry)
+])

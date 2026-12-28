@@ -1,0 +1,2 @@
+A
+In practice, expense systems send claims needing correction straight back to the employee and avoid redundant notices, whereas B relays every correction through the full chain of intermediaries and adds duplicate decision-notice steps.

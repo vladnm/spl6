@@ -1,0 +1,1 @@
+chain([action(br6,generate,accountant,ledger_system,reconciliation,accountant,'reconciliation:generated')],deltas([added(action(br6,generate,accountant,ledger_system,reconciliation,accountant,'reconciliation:generated'))]))

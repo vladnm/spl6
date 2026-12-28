@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes essential real-world steps such as manager approval, finance department authorization, and the involvement of a bank system for actual fund transfer, whereas Description A depicts an impossible scenario where the system automatically pays the employee without any human oversight or external banking integration.

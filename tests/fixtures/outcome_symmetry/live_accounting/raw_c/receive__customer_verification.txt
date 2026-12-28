@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_incomplete, all_fields_present, correct),
+outcome(received_unauthorized, sender_authorized, escalate),
+outcome(received_wrong_customer, customer_match, correct),
+outcome(received_expired, verification_current, notify),
+outcome(received_unreadable, document_legible, retry),
+outcome(received_wrong_format, format_compliant, correct)
+])

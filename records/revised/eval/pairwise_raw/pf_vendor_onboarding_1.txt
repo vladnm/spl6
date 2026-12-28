@@ -1,0 +1,2 @@
+A
+Description A keeps each role on its own system (the vendor on the portal, internal staff on the ERP) and routes corrections through the procurement officer, whereas B has the vendor working in the internal ERP, the procurement officer editing contracts in the vendor portal, and an implausible final step where the vendor sends a "verification outcome notice" to compliance.

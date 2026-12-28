@@ -1,0 +1,8 @@
+outcomes([
+  outcome(false_positive_flagged, fuzzy_matching_overbroad, escalate),
+  outcome(true_match_missed, sanctions_list_outdated, correct),
+  outcome(screening_incomplete, vendor_data_missing, notify),
+  outcome(list_outdated, update_feed_failed, retry),
+  outcome(match_unresolved, manual_review_required, escalate),
+  outcome(result_overwritten, concurrent_update_conflict, abort)
+])

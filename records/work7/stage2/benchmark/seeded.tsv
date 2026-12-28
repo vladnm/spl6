@@ -1,0 +1,16 @@
+profile	property	iri	expected_gaps	new_gaps	true_positive
+schemaorg	agent	https://schema.org/agent	386	386	386
+schemaorg	instrument	https://schema.org/instrument	354	354	354
+schemaorg	object	https://schema.org/object	288	288	288
+schemaorg	recipient	https://schema.org/recipient	132	132	132
+schemaorg	result	https://schema.org/result	98	98	98
+schemaorg	sender	https://schema.org/sender	96	96	96
+provo	generated	http://www.w3.org/ns/prov#generated	98	98	98
+provo	used	http://www.w3.org/ns/prov#used	729	729	729
+provo	wasAssociatedWith	http://www.w3.org/ns/prov#wasAssociatedWith	386	386	386
+org	holds	http://www.w3.org/ns/org#holds	92	92	92
+org	reportsTo	http://www.w3.org/ns/org#reportsTo	26	26	26
+odrl	assignee	http://www.w3.org/ns/odrl/2/assignee	386	386	386
+odrl	assigner	http://www.w3.org/ns/odrl/2/assigner	16	16	16
+odrl	output	http://www.w3.org/ns/odrl/2/output	98	98	98
+odrl	target	http://www.w3.org/ns/odrl/2/target	375	375	375

@@ -1,0 +1,8 @@
+# Run-time output (written by the scripts and tests; not part of the artifact)
+logs/**
+!logs/.gitkeep
+test_results/
+results/
+*.dot.tmp
+*.qlf
+.DS_Store

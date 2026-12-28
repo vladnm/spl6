@@ -1,0 +1,8 @@
+outcomes([
+  outcome(flagged_for_review, risk_score_threshold_exceeded, escalate),
+  outcome(duplicate_approval, idempotency_check_failed, notify),
+  outcome(stale_application, application_data_expired, correct),
+  outcome(unsynced_status, downstream_system_unavailable, retry),
+  outcome(misapplied_approval, wrong_customer_record, escalate),
+  outcome(unlogged_approval, audit_log_write_failed, retry)
+])

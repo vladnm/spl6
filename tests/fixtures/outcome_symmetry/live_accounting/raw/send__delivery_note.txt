@@ -1,0 +1,8 @@
+outcomes([
+outcome(misdirected, correct_recipient_address, correct),
+outcome(duplicated, idempotency_check, notify),
+outcome(delayed, timely_dispatch, retry),
+outcome(corrupted, document_integrity, correct),
+outcome(bounced, recipient_mailbox_valid, escalate),
+outcome(unacknowledged, recipient_acknowledgement, notify)
+])

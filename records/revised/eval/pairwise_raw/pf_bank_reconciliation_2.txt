@@ -1,0 +1,2 @@
+B
+Description B explicitly bases the treasurer's decision notice on the reconciliation itself, which reflects the real information dependency between the approved reconciliation and the notice sent back to the accountant.

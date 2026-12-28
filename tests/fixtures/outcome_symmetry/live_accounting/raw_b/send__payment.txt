@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_vendor, recipient_account_correct, escalate),
+  outcome(wrong_amount_sent, amount_validated, correct),
+  outcome(delayed, processing_within_sla, notify),
+  outcome(rejected_by_bank, bank_validation_passed, retry),
+  outcome(partially_sent, full_amount_available, correct),
+  outcome(held_for_review, fraud_check_passed, escalate)
+])

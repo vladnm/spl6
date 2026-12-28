@@ -1,0 +1,1 @@
+outcomes([outcome(data_mismatch, kyc_record_matches_customer, correct), outcome(stale_reference, kyc_check_current, retry), outcome(partial_match, identity_fields_complete, escalate), outcome(system_unavailable, ar_system_online, retry), outcome(access_denied, ar_clerk_authorized, escalate), outcome(false_positive, comparison_logic_accurate, notify)])

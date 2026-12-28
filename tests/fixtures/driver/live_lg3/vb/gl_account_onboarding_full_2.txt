@@ -1,0 +1,1 @@
+chain([action(create_ga10_0, generate, finance_manager, gl_system, gl_account_master, account_request, 'gl_account_master:generated')])

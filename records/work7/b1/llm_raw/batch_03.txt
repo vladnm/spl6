@@ -1,0 +1,33 @@
+% model: claude-sonnet-5  stop: end_turn  tokens_in: 3149  tokens_out: 2120  prompt_sha1: fa127d6e2bacc223954d6298242a1ec91363281f
+```
+odrl	or	out
+odrl	output	partial:role/result
+odrl	partOf	covered:part_whole/hasPart
+odrl	payeeParty	partial:role/recipient
+odrl	permission	candidate:obligation
+odrl	profile	out
+odrl	prohibition	candidate:prohibition
+odrl	proximity	out
+odrl	refinement	out
+odrl	relation	partial:role/object
+odrl	remedy	candidate:obligation
+odrl	rightOperand	out
+odrl	rightOperandReference	out
+odrl	scope	out
+odrl	source	out
+odrl	status	out
+odrl	target	covered:role/object
+odrl	timedCount	candidate:amount
+odrl	trackedParty	partial:role/object
+odrl	trackingParty	partial:role/agent
+odrl	uid	out
+odrl	undefined	candidate:rule_conflict
+odrl	unit	candidate:amount
+odrl	xone	out
+org	ChangeEvent	candidate:organisational_structure
+org	FormalOrganization	covered:agent_class/organization
+org	Membership	covered:role/membership
+org	Organization	covered:agent_class/organization
+org	OrganizationalCollaboration	candidate:organisational_structure
+org	OrganizationalUnit	candidate:organisational_structure
+```

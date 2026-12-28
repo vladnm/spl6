@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, recipient_correct, correct),
+outcome(incomplete, mandatory_fields_complete, correct),
+outcome(unauthorized_sender, auditor_identity_verified, escalate),
+outcome(mismatched_reference, control_reference_valid, correct),
+outcome(late_submission, submission_within_deadline, notify),
+outcome(miscategorized, classification_correct, correct)
+])

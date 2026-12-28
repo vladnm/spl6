@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_incomplete, all_records_present, correct),
+outcome(received_duplicate, unique_submission, notify),
+outcome(received_unauthorized, sender_authorized, escalate),
+outcome(received_late, within_deadline, notify),
+outcome(received_mismatched, data_matches_source, correct),
+outcome(received_wrong_format, format_valid, retry)
+])

@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it includes the final steps where the bank sends a payroll run outcome notice to the payroll officer, which is a standard reconciliation and audit trail procedure in real-world payroll processes, whereas Description B ends abruptly after archiving.

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, recipient_address_valid, correct),
+  outcome(sent_unreadable, attachment_integrity_preserved, retry),
+  outcome(wrong_approver_notified, approval_hierarchy_current, correct),
+  outcome(delayed_delivery, network_latency_acceptable, notify),
+  outcome(rejected_on_receipt, requisition_format_valid, escalate),
+  outcome(partial_content_sent, attachment_size_within_limit, retry)
+])

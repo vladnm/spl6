@@ -1,0 +1,8 @@
+outcomes([
+  outcome(review_blocked_by_access_control, auditor_permissions_insufficient, escalate),
+  outcome(stale_finding_data, erp_system_data_not_synced, retry),
+  outcome(duplicate_review_conflict, concurrent_review_in_progress, notify),
+  outcome(finding_reassigned_mid_review, auditor_unavailable, escalate),
+  outcome(review_overwritten, concurrent_edit_conflict, correct),
+  outcome(review_silently_dropped, erp_system_transaction_failure, abort)
+]).

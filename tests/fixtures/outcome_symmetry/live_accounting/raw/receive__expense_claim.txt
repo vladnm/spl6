@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_claim, uniqueness_check, notify),
+outcome(incomplete_claim, required_fields_present, correct),
+outcome(unsupported_receipts, receipt_attachments_present, correct),
+outcome(policy_violation, expense_policy_compliance, escalate),
+outcome(wrong_employee_assigned, submitter_identity_verified, correct),
+outcome(misrouted_claim, correct_approval_workflow_assigned, retry)
+])

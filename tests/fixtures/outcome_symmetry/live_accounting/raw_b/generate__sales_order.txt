@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, correct_clerk_assigned, correct),
+  outcome(incomplete, mandatory_fields_filled, correct),
+  outcome(unauthorized, customer_authenticated, abort),
+  outcome(credit_blocked, credit_limit_sufficient, escalate),
+  outcome(delayed, system_available, retry),
+  outcome(mispriced, pricing_data_valid, correct)
+])

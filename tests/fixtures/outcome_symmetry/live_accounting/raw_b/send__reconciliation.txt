@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, recipient_verified, correct),
+outcome(incomplete_data, data_completeness, correct),
+outcome(unauthorized_send, authorization_check, escalate),
+outcome(format_rejected, format_compliance, correct),
+outcome(unreadable_on_receipt, encryption_compatibility, retry),
+outcome(queued_delayed, system_availability, retry)
+])

@@ -1,0 +1,41 @@
+```prolog
+chain([
+  action(vo1,generate,vendor,erp_system,vendor_application,procurement_officer,'vendor_application:generated'),
+  action(vo2,send,vendor,erp_system,vendor_application,procurement_officer,'vendor_application:sent'),
+  action(vo3,receive,procurement_officer,erp_system,vendor_application,vendor,'vendor_application:received'),
+  action(vo4,review,procurement_officer,erp_system,vendor_application,vendor,'vendor_application:reviewed'),
+  action(vo5,send,procurement_officer,erp_system,vendor_application,compliance_officer,'vendor_application:sent_for_verification'),
+  action(vo6,receive,compliance_officer,erp_system,vendor_application,procurement_officer,'vendor_application:received_for_verification'),
+  action(vo7,generate,compliance_officer,erp_system,vendor_verification,vendor_application,'vendor_verification:generated'),
+  action(vo8,authenticate,compliance_officer,erp_system,vendor_verification,vendor_application,'vendor_verification:authenticated'),
+  action(vo9,send,compliance_officer,erp_system,vendor_verification,procurement_officer,'vendor_verification:sent'),
+  action(vo10,receive,procurement_officer,erp_system,vendor_verification,compliance_officer,'vendor_verification:received'),
+  action(vo11,compare,procurement_officer,erp_system,vendor_application,vendor_verification,'vendor_application:verified'),
+  action(vo12,send,procurement_officer,erp_system,vendor_application,finance_manager,'vendor_application:sent_for_approval'),
+  action(vo13,receive,finance_manager,erp_system,vendor_application,procurement_officer,'vendor_application:received_for_approval'),
+  action(vo14,review,finance_manager,erp_system,vendor_application,procurement_officer,'vendor_application:reviewed_for_approval'),
+  action(vo15,approve,finance_manager,erp_system,vendor_application,procurement_officer,'vendor_application:approved'),
+  action(vo16,send,finance_manager,erp_system,vendor_application,procurement_officer,'vendor_application:approval_sent'),
+  action(vo17,receive,procurement_officer,erp_system,vendor_application,finance_manager,'vendor_application:approval_received'),
+  action(vo18,generate,finance_manager,erp_system,vendor_master,vendor_application,'vendor_master:generated'),
+  action(vo19,authorize,finance_manager,erp_system,vendor_master,vendor_application,'vendor_master:authorized'),
+  action(vo20,activate,finance_manager,erp_system,vendor_master,vendor_application,'vendor_master:activated'),
+  action(vo21,send,finance_manager,erp_system,vendor_master,procurement_officer,'vendor_master:sent'),
+  action(vo22,receive,procurement_officer,erp_system,vendor_master,finance_manager,'vendor_master:received'),
+  action(vo23,generate,procurement_officer,erp_system,onboarding_notification,vendor_master,'onboarding_notification:generated'),
+  action(vo24,send,procurement_officer,erp_system,onboarding_notification,vendor,'onboarding_notification:sent'),
+  action(vo25,receive,vendor,erp_system,onboarding_notification,procurement_officer,'onboarding_notification:received'),
+  action(vo26,archive,procurement_officer,erp_system,vendor_application,vendor_master,'vendor_application:archived')
+]).
+entities([
+  vendor-organization,
+  procurement_officer-individual_person,
+  compliance_officer-individual_person,
+  finance_manager-individual_person,
+  erp_system-system_component,
+  vendor_application-artifact,
+  vendor_verification-artifact,
+  vendor_master-artifact,
+  onboarding_notification-artifact
+]).
+```

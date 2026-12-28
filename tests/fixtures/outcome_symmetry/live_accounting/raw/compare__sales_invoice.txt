@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_match, quantity_discrepancy, correct),
+  outcome(duplicate_match, delivery_note_already_matched, escalate),
+  outcome(missing_delivery_note, delivery_note_not_found, notify),
+  outcome(reference_mismatch, wrong_delivery_note_reference, correct),
+  outcome(comparison_timeout, system_unavailable, retry),
+  outcome(record_locked, concurrent_process_lock, retry)
+])

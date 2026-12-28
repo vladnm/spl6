@@ -1,0 +1,8 @@
+outcomes([
+  outcome(rejected_unbalanced, debit_credit_mismatch, correct),
+  outcome(wrong_period_posted, period_closed, correct),
+  outcome(misposted, account_mapping_invalid, correct),
+  outcome(delayed, gl_system_unavailable, retry),
+  outcome(rejected_unauthorized, credentials_invalid, escalate),
+  outcome(held_in_suspense, mapping_incomplete, notify)
+])

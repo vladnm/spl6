@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs_p2p" targetNamespace="http://example.org/p2p">
+  <bpmn:collaboration id="collab">
+    <bpmn:participant id="p_company" name="Company" processRef="proc_company"/>
+    <bpmn:participant id="p_supplier" name="Supplier" processRef="proc_supplier"/>
+    <bpmn:messageFlow id="m1" sourceRef="t_send_po" targetRef="t_recv_po"/>
+    <bpmn:messageFlow id="m2" sourceRef="t_send_inv" targetRef="t_recv_inv"/>
+    <bpmn:messageFlow id="m3" sourceRef="t_send_dispute" targetRef="t_recv_dispute"/>
+  </bpmn:collaboration>
+  <bpmn:process id="proc_company" isExecutable="false">
+    <bpmn:laneSet id="ls1">
+      <bpmn:lane id="lane_req" name="Requester">
+        <bpmn:flowNodeRef>start_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_create_req</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_send_req</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_buyer" name="Buyer">
+        <bpmn:flowNodeRef>t_recv_req</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_gen_po</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_send_po</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_ap" name="Accounts Payable">
+        <bpmn:flowNodeRef>t_recv_inv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw_match</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_gen_pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_send_pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_gen_dispute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_send_dispute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw_join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_gen_je</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_c</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start_c"/>
+    <bpmn:task id="t_create_req" name="Create purchase requisition"/>
+    <bpmn:sendTask id="t_send_req" name="Send purchase requisition to buyer"/>
+    <bpmn:receiveTask id="t_recv_req" name="Receive purchase requisition from requester"/>
+    <bpmn:task id="t_gen_po" name="Generate purchase order"/>
+    <bpmn:sendTask id="t_send_po" name="Send purchase order to supplier"/>
+    <bpmn:receiveTask id="t_recv_inv" name="Receive supplier invoice from supplier"/>
+    <bpmn:exclusiveGateway id="gw_match" name="Invoice matches order?"/>
+    <bpmn:task id="t_gen_pay" name="Generate payment from supplier invoice"/>
+    <bpmn:sendTask id="t_send_pay" name="Send payment to supplier"/>
+    <bpmn:task id="t_gen_dispute" name="Generate invoice dispute"/>
+    <bpmn:sendTask id="t_send_dispute" name="Send invoice dispute to supplier"/>
+    <bpmn:exclusiveGateway id="gw_join"/>
+    <bpmn:task id="t_gen_je" name="Generate journal entry from payment"/>
+    <bpmn:endEvent id="end_c"/>
+    <bpmn:sequenceFlow id="f1" sourceRef="start_c" targetRef="t_create_req"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="t_create_req" targetRef="t_send_req"/>
+    <bpmn:sequenceFlow id="f3" sourceRef="t_send_req" targetRef="t_recv_req"/>
+    <bpmn:sequenceFlow id="f4" sourceRef="t_recv_req" targetRef="t_gen_po"/>
+    <bpmn:sequenceFlow id="f5" sourceRef="t_gen_po" targetRef="t_send_po"/>
+    <bpmn:sequenceFlow id="f6" sourceRef="t_send_po" targetRef="t_recv_inv"/>
+    <bpmn:sequenceFlow id="f7" sourceRef="t_recv_inv" targetRef="gw_match"/>
+    <bpmn:sequenceFlow id="f8" name="matches" sourceRef="gw_match" targetRef="t_gen_pay"/>
+    <bpmn:sequenceFlow id="f9" name="mismatch" sourceRef="gw_match" targetRef="t_gen_dispute"/>
+    <bpmn:sequenceFlow id="f10" sourceRef="t_gen_pay" targetRef="t_send_pay"/>
+    <bpmn:sequenceFlow id="f11" sourceRef="t_gen_dispute" targetRef="t_send_dispute"/>
+    <bpmn:sequenceFlow id="f12" sourceRef="t_send_pay" targetRef="gw_join"/>
+    <bpmn:sequenceFlow id="f13" sourceRef="t_send_dispute" targetRef="gw_join"/>
+    <bpmn:sequenceFlow id="f14" sourceRef="gw_join" targetRef="t_gen_je"/>
+    <bpmn:sequenceFlow id="f15" sourceRef="t_gen_je" targetRef="end_c"/>
+  </bpmn:process>
+  <bpmn:process id="proc_supplier" isExecutable="false">
+    <bpmn:startEvent id="start_s"/>
+    <bpmn:receiveTask id="t_recv_po" name="Receive purchase order from buyer"/>
+    <bpmn:task id="t_gen_inv" name="Generate supplier invoice"/>
+    <bpmn:sendTask id="t_send_inv" name="Send supplier invoice to accounts payable"/>
+    <bpmn:receiveTask id="t_recv_dispute" name="Receive invoice dispute from accounts payable"/>
+    <bpmn:endEvent id="end_s"/>
+    <bpmn:sequenceFlow id="s1" sourceRef="start_s" targetRef="t_recv_po"/>
+    <bpmn:sequenceFlow id="s2" sourceRef="t_recv_po" targetRef="t_gen_inv"/>
+    <bpmn:sequenceFlow id="s3" sourceRef="t_gen_inv" targetRef="t_send_inv"/>
+    <bpmn:sequenceFlow id="s4" sourceRef="t_send_inv" targetRef="end_s"/>
+  </bpmn:process>
+</bpmn:definitions>

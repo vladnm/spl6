@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because its exception handling paths involve logical, relevant actors and actions (such as the finance manager sending the application back to the customer for correction or the compliance officer issuing a decline notice), whereas Description A contains nonsensical and unrelated steps (such as the audit manager sending audit reports or the vendor receiving contract declines) that do not belong in a customer onboarding process.

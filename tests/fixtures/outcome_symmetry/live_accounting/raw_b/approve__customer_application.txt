@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_conditions, credit_limit_exceeded, escalate),
+  outcome(approval_reversed, system_sync_failure, escalate),
+  outcome(stale_application_error, application_data_outdated, correct),
+  outcome(approval_blocked, compliance_flag_triggered, notify),
+  outcome(approval_denied_permission, approval_authority_exceeded, escalate),
+  outcome(incomplete_approval, credit_check_pending, retry)
+])

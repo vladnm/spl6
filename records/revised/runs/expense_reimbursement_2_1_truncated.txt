@@ -1,0 +1,17 @@
+```prolog
+chain([
+  action(e1,authenticate,employee,portal,employee,portal,'employee:authenticated'),
+  action(e2,generate,employee,portal,expense_report,employee,'expense_report:generated'),
+  action(e3,generate,employee,portal,expense_receipt,expense_report,'expense_receipt:generated'),
+  action(e4,send,employee,portal,expense_report,finance_clerk,'expense_report:sent'),
+  action(e5,send,employee,portal,expense_receipt,finance_clerk,'expense_receipt:sent'),
+  action(e6,authenticate,finance_clerk,erp_system,finance_clerk,erp_system,'finance_clerk:authenticated'),
+  action(e7,receive,finance_clerk,erp_system,expense_report,employee,'expense_report:received'),
+  action(e8,receive,finance_clerk,erp_system,expense_receipt,employee,'expense_receipt:received'),
+  action(e9,compare,finance_clerk,erp_system,expense_report,expense_receipt,'expense_report:receipts_validated'),
+  action(e10,review,finance_clerk,erp_system,expense_report,expense_receipt,'expense_report:policy_checked'),
+  action(e11,compare,finance_clerk,erp_system,expense_receipt,expense_report,'expense_receipt:duplicate_checked'),
+  action(e12,send,finance_clerk,erp_system,expense_report,cost_center_manager,'expense_report:sent_for_approval'),
+  action(e13,authenticate,cost_center_manager,erp_system,cost_center_manager,erp_system,'cost_center_manager:authenticated'),
+  action(e14,receive,cost_center_manager,erp_system,expense_report,finance_clerk,'expense_report:received_by_manager'),
+  action(e15,approve,cost_center_manager,erp_system,expense_report,finance_clerk,'expense_

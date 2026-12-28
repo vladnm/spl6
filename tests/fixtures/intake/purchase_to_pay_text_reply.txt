@@ -1,0 +1,13 @@
+chain([action(s1,generate,requester,procurement_portal,purchase_requisition,requester,purchase_requisition:generated),
+action(s2,send,requester,procurement_portal,purchase_requisition,buyer,purchase_requisition:sent),
+action(s3,receive,buyer,procurement_portal,purchase_requisition,requester,purchase_requisition:received),
+action(s4,generate,buyer,erp,purchase_order,buyer,purchase_order:generated),
+action(s5,send,buyer,erp,purchase_order,supplier,purchase_order:sent),
+action(s6,receive,supplier,erp,purchase_order,buyer,purchase_order:received),
+action(s7,generate,supplier,erp,invoice,supplier,invoice:generated),
+action(s8,send,supplier,erp,invoice,accounts_payable,invoice:sent),
+action(s9,receive,accounts_payable,erp,invoice,supplier,invoice:received),
+action(s10,generate,accounts_payable,erp,payment,accounts_payable,payment:generated),
+action(s11,send,accounts_payable,bank_portal,payment,supplier,payment:sent),
+action(s12,receive,supplier,bank_portal,payment,accounts_payable,payment:received),
+action(s13,generate,accounts_payable,erp,journal_entry,payment,journal_entry:generated)])

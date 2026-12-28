@@ -1,0 +1,8 @@
+outcomes([
+  outcome(held, credit_limit_exceeded, escalate),
+  outcome(orphaned, sales_order_not_found, abort),
+  outcome(stale, customer_master_not_synced, retry),
+  outcome(unlinked, sales_order_locked, correct),
+  outcome(incomplete, required_fields_missing, correct),
+  outcome(timed_out, credit_bureau_unavailable, retry)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, recipient_mismatch, escalate),
+  outcome(mismatched, po_reference_invalid, correct),
+  outcome(rejected, amount_discrepancy, notify),
+  outcome(delayed, network_latency, retry),
+  outcome(unreadable, file_corrupted, correct),
+  outcome(disputed, terms_disagreement, escalate)
+])

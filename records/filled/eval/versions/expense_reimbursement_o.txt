@@ -1,0 +1,10 @@
+Process: expense reimbursement
+
+1. The employee generates the expense claim, using the expense system.
+2. The employee sends the expense claim to the expense system, using the expense system.
+3. The expense system receives the expense claim from the employee.
+4. The expense system generates the expense payment (based on the expense claim).
+5. The expense system sends the expense payment to the employee.
+6. The employee receives the expense payment from the expense system, using the expense system.
+7. The expense system generates the journal entry (based on the expense payment).
+8. The expense system sends the journal entry to the ledger system.

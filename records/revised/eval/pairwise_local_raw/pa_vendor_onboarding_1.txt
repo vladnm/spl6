@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly models the separation of duties by involving a compliance officer for verification and a vendor portal for external interactions, whereas Description B incorrectly has the vendor using the internal ERP system and omits the necessary compliance and contract confirmation steps.

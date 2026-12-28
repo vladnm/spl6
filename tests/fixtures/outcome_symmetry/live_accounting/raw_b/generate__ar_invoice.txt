@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mispriced, price_list_current, correct),
+  outcome(orphaned, sales_order_reference_valid, escalate),
+  outcome(partial, order_fully_delivered, correct),
+  outcome(misapplied_tax, tax_code_valid, correct),
+  outcome(stale, sales_order_status_open, abort),
+  outcome(suspended, customer_credit_limit_ok, escalate)
+]).

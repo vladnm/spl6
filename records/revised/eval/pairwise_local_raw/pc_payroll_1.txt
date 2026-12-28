@@ -1,0 +1,3 @@
+A
+
+Description A follows a logical and consistent workflow where the correct roles (employee, manager, payroll officer, finance manager) interact with the appropriate systems to handle timesheets and payroll runs, whereas Description B contains nonsensical steps involving unrelated roles (like AR clerks and sales managers) and documents (like sales orders and audit reports) that do not belong in a standard payroll process.

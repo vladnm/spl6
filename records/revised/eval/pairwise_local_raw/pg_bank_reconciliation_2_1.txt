@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it omits the unnecessary generation and distribution of a separate "reconciliation decision notice" (steps 21-23 in A), as the approval status is typically recorded within the reconciliation document itself or the system, making the extra administrative step redundant.

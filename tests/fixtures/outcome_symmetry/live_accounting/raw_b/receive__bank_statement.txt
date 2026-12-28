@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_account, account_identifier_matches, correct),
+  outcome(wrong_period, statement_period_correct, correct),
+  outcome(incomplete_statement, all_pages_included, retry),
+  outcome(unreadable_format, file_format_supported, correct),
+  outcome(tampered_content, integrity_check_passes, escalate),
+  outcome(late_arrival, delivery_within_sla, notify)
+]).

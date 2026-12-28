@@ -1,0 +1,1 @@
+chain([action(a1, compare, reasoner, analogy, eclipse_source_case, none, 'slot:source_case'), action(a2, generate, reasoner, analogy, eclipse_source_case, a1, 'slot:unknown')])

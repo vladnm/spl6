@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_receipt, po_not_already_received, correct),
+outcome(quantity_mismatch, quantity_matches_po, correct),
+outcome(vendor_mismatch, vendor_matches_po, correct),
+outcome(po_not_found, po_exists, abort),
+outcome(unauthorized_receipt, clerk_has_permission, escalate),
+outcome(period_closed, accounting_period_open, notify)
+])

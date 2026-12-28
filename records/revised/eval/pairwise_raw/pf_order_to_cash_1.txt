@@ -1,0 +1,2 @@
+A
+Description A keeps each actor on their own system (e.g., the AR clerk on the AR system in the correction and decline branches) and issues a credit decision notice after approval, whereas B routes AR clerk and warehouse actions through the bank system and adds an odd customer "shipment outcome notice" after the sales order has already been archived.

@@ -1,0 +1,8 @@
+outcomes([
+outcome(partial_match, missing_transactions, correct),
+outcome(stale_data, ledger_not_updated, retry),
+outcome(format_mismatch, incompatible_file_formats, correct),
+outcome(duplicate_entries, duplicate_transactions_detected, notify),
+outcome(access_denied, insufficient_permissions, escalate),
+outcome(system_timeout, tool_unavailable, retry)
+])

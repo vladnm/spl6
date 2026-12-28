@@ -1,0 +1,1 @@
+outcomes([outcome(approved_with_conditions,risk_threshold_marginal,escalate),outcome(stale_approval,customer_data_expired,correct),outcome(system_timeout,ar_system_unresponsive,retry),outcome(unauthorized_approval,insufficient_credit_authority,escalate),outcome(inconsistent_limit,exposure_limit_exceeded,correct),outcome(audit_flagged,missing_supporting_documents,notify)]).

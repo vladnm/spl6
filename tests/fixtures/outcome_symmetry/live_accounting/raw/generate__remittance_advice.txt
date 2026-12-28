@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_generated, idempotency_check_failed, correct),
+  outcome(delayed_generation, payment_not_settled, retry),
+  outcome(incomplete_advice, payment_details_missing, correct),
+  outcome(misrouted_advice, recipient_mismatch, escalate),
+  outcome(undelivered_advice, delivery_channel_unavailable, notify),
+  outcome(currency_mismatch, currency_conversion_error, escalate)
+]).

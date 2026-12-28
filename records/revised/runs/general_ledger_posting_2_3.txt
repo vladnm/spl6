@@ -1,0 +1,39 @@
+```prolog
+chain([
+  action(gl1,generate,subledger_system,subledger_system,journal_entry,gl_accountant,'journal_entry:drafted'),
+  action(gl2,send,subledger_system,subledger_system,journal_entry,gl_accountant,'journal_entry:sent_for_consolidation'),
+  action(gl3,receive,gl_accountant,ledger_system,journal_entry,subledger_system,'journal_entry:received'),
+  action(gl4,import,gl_accountant,ledger_system,journal_entry,subledger_system,'journal_entry:consolidated'),
+  action(gl5,inspect,gl_accountant,ledger_system,journal_entry,ledger_system,'journal_entry:validated'),
+  action(gl6,record,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:posted'),
+  action(gl7,compare,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:posting_matched'),
+  action(gl8,detect,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:exception_detected'),
+  action(gl9,resolve,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:exception_resolved'),
+  action(gl10,generate,gl_accountant,ledger_system,trial_balance,ledger_account,'trial_balance:generated'),
+  action(gl11,compare,gl_accountant,ledger_system,trial_balance,ledger_account,'trial_balance:tied_out'),
+  action(gl12,send,gl_accountant,ledger_system,trial_balance,controller,'trial_balance:sent_for_review'),
+  action(gl13,receive,controller,ledger_system,trial_balance,gl_accountant,'trial_balance:received'),
+  action(gl14,review,controller,ledger_system,trial_balance,gl_accountant,'trial_balance:reviewed'),
+  action(gl15,send,controller,ledger_system,trial_balance,cfo,'trial_balance:sent_for_approval'),
+  action(gl16,receive,cfo,ledger_system,trial_balance,controller,'trial_balance:received_by_cfo'),
+  action(gl17,approve,cfo,ledger_system,trial_balance,controller,'trial_balance:approved'),
+  action(gl18,send,cfo,ledger_system,trial_balance,controller,'trial_balance:approval_sent'),
+  action(gl19,receive,controller,ledger_system,trial_balance,cfo,'trial_balance:approval_received'),
+  action(gl20,notify,controller,ledger_system,trial_balance,gl_accountant,'trial_balance:closure_notified'),
+  action(gl21,send,controller,ledger_system,trial_balance,gl_accountant,'trial_balance:closed'),
+  action(gl22,receive,gl_accountant,ledger_system,trial_balance,controller,'trial_balance:received_closed'),
+  action(gl23,archive,gl_accountant,ledger_system,trial_balance,controller,'trial_balance:archived'),
+  action(gl24,archive,gl_accountant,ledger_system,journal_entry,subledger_system,'journal_entry:archived')
+]).
+
+entities([
+  subledger_system-system_component,
+  ledger_system-system_component,
+  gl_accountant-individual_person,
+  controller-individual_person,
+  cfo-individual_person,
+  journal_entry-artifact,
+  ledger_account-artifact,
+  trial_balance-artifact
+]).
+```

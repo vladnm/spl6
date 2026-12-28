@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_form_type, form_type_matches_requirement, correct),
+  outcome(incomplete_form, all_required_fields_completed, correct),
+  outcome(tin_mismatch, tin_matches_vendor_record, escalate),
+  outcome(duplicate_submission, no_prior_active_submission, notify),
+  outcome(expired_form, form_within_validity_period, correct),
+  outcome(unlinked_to_vendor_record, vendor_record_exists_in_erp, escalate)
+])

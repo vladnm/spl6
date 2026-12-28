@@ -1,0 +1,33 @@
+Process: vendor onboarding
+
+1. The vendor generates the vendor application, using the erp system.
+2. The vendor sends the vendor application to the procurement officer, using the erp system.
+3. The procurement officer receives the vendor application from the vendor, using the erp system.
+4. The procurement officer sends the vendor application to the compliance officer, using the erp system.
+5. The compliance officer receives the vendor application from the procurement officer, using the erp system.
+6. The compliance officer generates the sanctions screening (based on the vendor application), using the erp system.
+7. The compliance officer compares the sanctions screening (based on the vendor application), using the erp system.
+8. The compliance officer approves the sanctions screening (based on the vendor application), using the erp system.
+   - If declined instead: the compliance officer generates the sanctions screening decline notice (based on the sanctions screening), using the erp system; then the compliance officer sends the sanctions screening decline notice to the vendor, using the erp system; then the vendor receives the sanctions screening decline notice from the compliance officer, using the erp system; the case ends here.
+9. The compliance officer sends the sanctions screening to the procurement officer, using the erp system.
+10. The procurement officer receives the sanctions screening from the compliance officer, using the erp system.
+11. The vendor generates the vendor tax form, using the erp system.
+12. The vendor sends the vendor tax form to the procurement officer, using the erp system.
+13. The procurement officer receives the vendor tax form from the vendor, using the erp system.
+14. The vendor generates the vendor bank details, using the erp system.
+15. The vendor sends the vendor bank details to the procurement officer, using the erp system.
+16. The procurement officer receives the vendor bank details from the vendor, using the erp system.
+17. The procurement officer generates the vendor verification (based on the vendor application), using the erp system.
+18. The procurement officer compares the vendor verification (based on the vendor tax form), using the erp system.
+19. The procurement officer compares the vendor verification (based on the vendor bank details), using the erp system.
+20. The procurement officer sends the vendor verification to the finance manager, using the erp system.
+21. The finance manager receives the vendor verification from the procurement officer, using the erp system.
+22. The finance manager approves the vendor verification, using the erp system.
+   - If declined instead: the finance manager generates the vendor verification decline notice (based on the vendor verification), using the erp system; then the finance manager sends the vendor verification decline notice to the procurement officer, using the erp system; then the procurement officer receives the vendor verification decline notice from the finance manager, using the erp system; the case ends here.
+23. The finance manager sends the vendor verification to the operations officer, using the erp system.
+24. The operations officer receives the vendor verification from the finance manager, using the erp system.
+25. The operations officer generates the vendor master record (based on the vendor verification), using the erp system.
+26. The operations officer activates the vendor master record (based on the vendor verification), using the erp system.
+27. The finance manager generates the sanctions screening outcome notice, using the erp system.
+28. The finance manager sends the sanctions screening outcome notice to the compliance officer, using the erp system.
+29. The compliance officer receives the sanctions screening outcome notice from the finance manager, using the erp system.

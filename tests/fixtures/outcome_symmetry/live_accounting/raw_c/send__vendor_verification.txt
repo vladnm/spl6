@@ -1,0 +1,8 @@
+outcomes([
+outcome(sent_with_incomplete_data, mandatory_fields_complete, correct),
+outcome(sent_to_wrong_recipient, recipient_correctly_selected, correct),
+outcome(sent_but_rejected_immediately, vendor_data_valid, escalate),
+outcome(sent_without_authorization, sender_permission_valid, escalate),
+outcome(sent_but_unsynced, erp_sync_complete, retry),
+outcome(sent_to_inactive_account, recipient_account_active, notify)
+])

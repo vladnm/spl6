@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misattributed, vendor_identity_mismatch, correct),
+  outcome(incomplete, mandatory_fields_present, correct),
+  outcome(unreadable, file_format_valid, retry),
+  outcome(late, submission_deadline_met, escalate),
+  outcome(orphaned, po_reference_exists, escalate),
+  outcome(mismatched, vendor_master_data_matches, notify)
+])

@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly models the hierarchical workflow where the finance clerk acts as an intermediary to route returned expense reports back to the employee, rather than the manager sending them directly as shown in Description A.

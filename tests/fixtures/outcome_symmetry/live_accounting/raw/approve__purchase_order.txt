@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approval_limit_exceeded, within_authorization_limit, escalate),
+  outcome(budget_exceeded, sufficient_budget_available, abort),
+  outcome(stale_data_conflict, record_version_current, retry),
+  outcome(duplicate_approval, not_already_approved, notify),
+  outcome(vendor_blocked, vendor_in_good_standing, correct),
+  outcome(approval_timeout, erp_system_responsive, retry)
+])

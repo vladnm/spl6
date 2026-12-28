@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_created, duplicate_check_failed, correct),
+outcome(wrong_vendor_linked, vendor_mismatch, correct),
+outcome(quantity_mismatch, po_quantity_mismatch, correct),
+outcome(unlinked_to_po, po_reference_missing, escalate),
+outcome(pending_approval, approval_workflow_required, notify),
+outcome(partially_generated, system_timeout, retry)
+]).

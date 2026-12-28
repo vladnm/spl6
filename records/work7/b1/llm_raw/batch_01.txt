@@ -1,0 +1,33 @@
+% model: claude-sonnet-5  stop: end_turn  tokens_in: 2917  tokens_out: 10284  prompt_sha1: d1337591a2043a37865f4f19a57f096051a3a9d6
+```
+odrl	Action	partial:fundamental/process_control
+odrl	Agreement	candidate:delegation
+odrl	Assertion	partial:condition_kind/agreement
+odrl	Asset	partial:role/object
+odrl	AssetCollection	partial:role/object
+odrl	AssetScope	out
+odrl	ConflictTerm	candidate:rule_conflict
+odrl	Constraint	partial:condition/criteria_met
+odrl	Duty	candidate:obligation
+odrl	LeftOperand	out
+odrl	LogicalConstraint	out
+odrl	Offer	candidate:delegation
+odrl	Operator	out
+odrl	Party	partial:role/agent
+odrl	PartyCollection	partial:role/agent
+odrl	PartyScope	out
+odrl	Permission	partial:role/authorization
+odrl	Policy	out
+odrl	Privacy	out
+odrl	Prohibition	candidate:prohibition
+odrl	Request	candidate:delegation
+odrl	RightOperand	out
+odrl	Rule	out
+odrl	Set	out
+odrl	Ticket	candidate:delegation
+odrl	UndefinedTerm	out
+odrl	action	partial:fundamental/process_control
+odrl	and	out
+odrl	andSequence	partial:temporal_constraint_type/follows
+odrl	assignee	covered:role/recipient
+```

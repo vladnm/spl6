@@ -1,0 +1,8 @@
+outcomes([
+  outcome(fraudulent_details, sender_authenticity_verified, escalate),
+  outcome(mismatched_vendor, vendor_identity_matches, correct),
+  outcome(incomplete_details, data_completeness, correct),
+  outcome(unauthorized_change, change_approval_obtained, escalate),
+  outcome(invalid_format, account_format_valid, correct),
+  outcome(stale_details, details_up_to_date, notify)
+])

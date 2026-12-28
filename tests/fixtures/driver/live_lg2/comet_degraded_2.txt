@@ -1,0 +1,1 @@
+chain([step(compare, comet_source_case, comet_reasoner, generate, comet_source_case, comet_target_case)])

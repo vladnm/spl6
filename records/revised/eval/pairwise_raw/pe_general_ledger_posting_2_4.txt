@@ -1,0 +1,2 @@
+B
+Description B adds a documented CFO decision notice sent back to the controller, which reflects the real-world need to formally record approvals for an audit trail and keep the reviewer informed.

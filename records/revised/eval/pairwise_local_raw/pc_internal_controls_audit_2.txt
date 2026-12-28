@@ -1,0 +1,3 @@
+B
+
+Description B describes a logical and coherent workflow where the "returned for correction" steps involve the relevant parties (auditor and managers) actually modifying and resubmitting the audit report, whereas Description A contains nonsensical actions involving unrelated roles (like sales clerks and procurement officers) and unrelated documents (like KYC checks and expense reports) that have no place in an internal controls audit process.

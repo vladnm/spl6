@@ -1,0 +1,8 @@
+outcomes([
+outcome(blocked, accountant_unresponsive, escalate),
+outcome(stale_data, ledger_sync_pending, retry),
+outcome(access_denied, insufficient_permissions, escalate),
+outcome(partial_review, incomplete_supporting_documents, correct),
+outcome(duplicate_review, already_reviewed, notify),
+outcome(data_mismatch, conflicting_entries, correct)
+])

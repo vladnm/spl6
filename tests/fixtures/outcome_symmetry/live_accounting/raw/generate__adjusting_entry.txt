@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_entry_created, prior_entry_exists, correct),
+  outcome(unbalanced_entry, trial_balance_out_of_balance, escalate),
+  outcome(wrong_period_posted, period_misidentified, correct),
+  outcome(posted_to_closed_period, period_closed, abort),
+  outcome(account_mapping_incorrect, chart_of_accounts_outdated, correct),
+  outcome(entry_pending_approval, approval_required, notify)
+])

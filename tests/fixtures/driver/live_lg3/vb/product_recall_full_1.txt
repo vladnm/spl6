@@ -1,0 +1,1 @@
+chain([action(a1, generate, recall_coordinator, recall_management_system, management_report, recall_completion_report, 'management_report:generated')])

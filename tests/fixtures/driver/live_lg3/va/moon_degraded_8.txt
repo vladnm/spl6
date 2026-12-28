@@ -1,0 +1,1 @@
+chain([action(a1, compare, researcher, analogy_method, moon_source_case, unknown, 'slot:source_case'), action(a2, generate, researcher, analogy_method, moon_source_case, at(memory, situation(explain_observation)), 'slot:result')])

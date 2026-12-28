@@ -1,0 +1,2 @@
+B
+Description B keeps vendor interactions on the vendor portal, routes corrections through the procurement officer as the vendor's point of contact, and notifies the decision promptly. Description A has the vendor working inside the internal ERP and bank verification systems and sends an out-of-place sanctions outcome notice after everything is archived.

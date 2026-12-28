@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdated_form, correct_period_selected, correct),
+  outcome(mismatched_tax_id, vendor_profile_accurate, correct),
+  outcome(unsent_form, delivery_triggered, retry),
+  outcome(incompatible_format, format_specification_met, correct),
+  outcome(incomplete_form, mandatory_fields_populated, correct),
+  outcome(noncompliant_form, template_up_to_date, escalate)
+])

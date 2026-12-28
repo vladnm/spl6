@@ -1,0 +1,8 @@
+outcomes([
+outcome(review_blocked_missing_source_data, ledger_account_incomplete, escalate),
+outcome(review_delayed, reviewer_unavailable, retry),
+outcome(discrepancy_identified, debits_credits_mismatch, correct),
+outcome(review_invalidated_by_late_entry, ledger_account_still_open, retry),
+outcome(false_pass, immaterial_errors_overlooked, escalate),
+outcome(stale_review, system_data_outdated_since_review, notify)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete_data, vendor_application_fields_complete, correct),
+  outcome(mismatched_data, vendor_application_matches_source_records, escalate),
+  outcome(stale_verification, vendor_application_data_current, retry),
+  outcome(unauthorized_generation, procurement_officer_has_permission, abort),
+  outcome(partial_generated, erp_system_connection_stable, retry),
+  outcome(orphaned_verification, vendor_application_exists_in_system, notify)
+])

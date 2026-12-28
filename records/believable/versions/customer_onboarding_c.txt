@@ -1,0 +1,28 @@
+Process: customer onboarding
+
+1. The customer generates the customer application (based on the ar clerk), using the ar system.
+2. The customer sends the customer application to the ar clerk, using the ar system.
+   - Control on this step (by the customer): purchase order exists. If the customer application is po not found instead, the case is closed.
+3. The ar clerk receives the customer application from the customer, using the ar system.
+4. The ar clerk generates the credit assessment (based on the customer application), using the ar system.
+   - Control on this step (by the ar clerk): identity verifiable. If the credit assessment is received unverifiable instead, the case is closed.
+5. The ar clerk compares the customer application (based on the credit assessment), using the ar system.
+   - Control on this step (by the ar clerk): balance check passed. If the customer application is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): control reference valid. If the customer application is unlinked control reference instead, the customer application is corrected and the step is repeated.
+6. The ar clerk sends the customer application to the finance manager, using the ar system.
+   - Control on this step (by the ar clerk): accounting period open. If the customer application is period closed instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The finance manager receives the customer application from the ar clerk, using the ar system.
+8. The finance manager approves the customer application (based on the ar clerk), using the ar system.
+   - Control on this step (by the finance manager): permission validation failed. If the customer application is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): source documents outdated. If the customer application is stale data sent instead, the customer application is corrected and the step is repeated.
+9. The finance manager generates the customer master (based on the customer application), using the ar system.
+   - Control on this step (by the finance manager): auditor permission insufficient. If the customer master is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): period open for posting. If the customer master is locked period violation instead, the customer master is corrected and the step is repeated.
+   - Control on this step (by the finance manager): idempotency check passed. If the customer master is duplicate posted instead, the customer master is corrected and the step is repeated.
+10. The finance manager generates the credit limit (based on the customer master), using the ar system.
+   - Control on this step (by the finance manager): insufficient permissions. If the credit limit is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): debit credit mismatch. If the credit limit is unbalanced entry instead, the credit limit is corrected and the step is repeated.
+11. The finance manager activates the customer master (based on the credit limit), using the ar system.
+   - Control on this step (by the finance manager): debit credit mismatch. If the customer master is out of balance instead, the customer master is corrected and the step is repeated.
+   - Control on this step (by the finance manager): compliance check passed. If the customer master is held for review instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): idempotency check. If the customer master is duplicated instead, the case is closed.

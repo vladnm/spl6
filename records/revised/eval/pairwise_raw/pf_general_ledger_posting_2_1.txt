@@ -1,0 +1,3 @@
+A
+
+Description A keeps the controller in the chain of command when the CFO returns the trial balance for correction and when the decision notice is sent, which fits how hierarchical review and approval normally works. Description B has the CFO bypass the controller and deal directly with the GL accountant.

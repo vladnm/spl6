@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_invoice, uniqueness_check_passed, notify),
+outcome(wrong_vendor_match, vendor_identity_verified, correct),
+outcome(missing_po_reference, po_reference_present, correct),
+outcome(amount_mismatch, amount_matches_po, escalate),
+outcome(invalid_format, format_compliant, retry),
+outcome(late_submission, within_submission_deadline, notify)
+])

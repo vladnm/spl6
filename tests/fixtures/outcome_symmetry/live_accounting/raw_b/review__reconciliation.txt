@@ -1,0 +1,8 @@
+outcomes([
+outcome(blocked, permission_denied, escalate),
+outcome(stalled, accountant_unresponsive, notify),
+outcome(incomplete, missing_supporting_documents, correct),
+outcome(outdated, stale_data_snapshot, retry),
+outcome(rejected, discrepancy_unresolved, escalate),
+outcome(locked, concurrent_edit_conflict, retry)
+]).

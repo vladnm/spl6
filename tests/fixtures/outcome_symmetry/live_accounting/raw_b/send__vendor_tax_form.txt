@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, wrong_recipient_mapping, correct),
+  outcome(rejected_invalid_format, unsupported_file_type, correct),
+  outcome(flagged_as_spam, email_filter_mismatch, notify),
+  outcome(incomplete_data, missing_required_fields, correct),
+  outcome(wrong_tax_year, form_version_mismatch, correct),
+  outcome(access_denied, insufficient_erp_permissions, escalate)
+])

@@ -1,0 +1,1 @@
+chain([action(r1, generate, data_monitoring_committee, trial_management_system, interim_analysis_result, interim_dataset, 'interim_analysis_result:generated')])

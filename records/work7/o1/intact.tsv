@@ -1,0 +1,4 @@
+domain	rule	where	detail	on_primary_path
+clinical_trials	t1	ct33i	verb(terminate)	no
+clinical_trials	t1	ct6h	verb(terminate)	no
+product_recall	t6	entity(rejection_notice)	untyped	no

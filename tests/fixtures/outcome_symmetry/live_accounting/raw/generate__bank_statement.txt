@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_generated, idempotency_violation, correct),
+  outcome(stale_data, data_not_synced, retry),
+  outcome(wrong_account_statement, account_mismatch, abort),
+  outcome(incomplete_period_data, pending_transactions_unsettled, retry),
+  outcome(access_denied, insufficient_permissions, escalate),
+  outcome(delivery_failed, notification_channel_unavailable, notify)
+])

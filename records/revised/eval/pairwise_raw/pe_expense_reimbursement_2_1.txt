@@ -1,0 +1,2 @@
+B
+Description B moves the approved report straight to the next approver, while A adds separate "decision notice" documents to the

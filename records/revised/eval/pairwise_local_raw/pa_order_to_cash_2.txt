@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly involves distinct roles (such as a credit manager and warehouse clerk) and separate systems (inventory and banking) to handle credit approval, physical fulfillment, and payment processing, whereas Description A unrealistically assigns all operational and financial tasks to a single AR clerk within one system.

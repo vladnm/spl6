@@ -1,0 +1,1 @@
+outcomes([outcome(stale_verification_data, data_current, retry), outcome(unauthorized_approval, approver_authority, escalate), outcome(system_timeout, system_availability, retry), outcome(concurrent_modification, record_locked, retry), outcome(compliance_hold, compliance_clear, escalate), outcome(incomplete_documentation, required_documents_attached, correct)])

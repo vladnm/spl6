@@ -1,0 +1,1 @@
+outcomes([outcome(duplicate_received, duplicate_check, notify), outcome(wrong_recipient, recipient_matches, correct), outcome(quantity_mismatch, quantity_matches_po, escalate), outcome(unauthorized_po, po_approved, escalate), outcome(partial_received, full_quantity_delivered, retry), outcome(mismatched_po_reference, po_number_matches, correct)]).

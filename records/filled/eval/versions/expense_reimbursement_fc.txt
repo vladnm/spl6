@@ -1,0 +1,34 @@
+Process: expense reimbursement
+
+1. The employee generates the expense claim, using the expense system.
+2. The employee sends the expense claim to the expense system, using the expense system.
+3. The expense system receives the expense claim from the employee.
+   - Control on this step (by the expense system): posting period open. If the expense claim is received wrong period instead, the expense claim is corrected and the step is repeated.
+4. The expense system sends the expense claim to the cost center manager.
+5. The cost center manager receives the expense claim from the expense system, using the expense system.
+   - Control on this step (by the cost center manager): idempotency check passed. If the expense claim is duplicate posted instead, the expense claim is corrected and the step is repeated.
+6. The cost center manager generates the expense report (based on the expense claim), using the expense system.
+7. The cost center manager approves the expense report (based on the expense claim), using the expense system.
+   - Control on this step (by the cost center manager): sender permission. If the expense report is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - If declined instead: the cost center manager generates the expense report decline notice (based on the expense report), using the expense system; then the cost center manager sends the expense report decline notice to the employee, using the expense system; then the employee receives the expense report decline notice from the cost center manager, using the expense system; the case ends here.
+8. The cost center manager sends the expense report to the expense system, using the expense system.
+9. The expense system receives the expense report from the cost center manager.
+   - Control on this step (by the expense system): sanctions list match. If the expense report is compliance hold triggered instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): insufficient permissions. If the expense report is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The expense system generates the expense payment (based on the expense claim).
+   - Control on this step (by the expense system): fuzzy name match ambiguous. If the expense payment is partial match unresolved instead, the case is escalated to a decision-maker and waits until it is resolved.
+11. The expense system sends the expense payment to the employee.
+   - Control on this step (by the expense system): account code valid. If the expense payment is rejected by gl instead, the expense payment is corrected and the step is repeated.
+12. The employee receives the expense payment from the expense system, using the expense system.
+   - Control on this step (by the employee): trial balance not balanced. If the expense payment is generated unbalanced instead, the case is closed.
+   - Control on this step (by the employee): approval threshold exceeded. If the expense payment is held for approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): data integrity. If the expense payment is content corrupted instead, the expense payment is corrected and the step is repeated.
+13. The expense system generates the journal entry (based on the expense payment).
+   - Control on this step (by the expense system): idempotency check. If the journal entry is duplicated instead, the case is closed.
+   - Control on this step (by the expense system): credit limit exceeds policy threshold. If the journal entry is activated with warnings instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): timeliness. If the journal entry is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+14. The expense system sends the journal entry to the ledger system.
+   - Control on this step (by the expense system): sample population alignment. If the journal entry is mismatched population instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): incomplete kyc fields. If the journal entry is partial match instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): permission valid. If the journal entry is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): insufficient permissions. If the journal entry is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.

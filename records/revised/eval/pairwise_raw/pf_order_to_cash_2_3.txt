@@ -1,0 +1,3 @@
+A
+
+Description A sends each approval outcome back to the requester and routes order corrections through the sales clerk to the customer's own portal, whereas B has the customer working directly in the internal CRM and adds an illogical controller-to-warehouse "delivery note outcome notice" after the case is archived.

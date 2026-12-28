@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly depicts the finance manager returning the report directly to the auditor for correction, whereas Description A introduces an unnecessary and inefficient loop where the report must go back to the audit manager before reaching the auditor.

@@ -1,0 +1,2 @@
+A
+Description A has the CFO issue a formal decision notice so the controller, who reviewed and forwarded the trial balance, learns the outcome, whereas in B the controller is never told.

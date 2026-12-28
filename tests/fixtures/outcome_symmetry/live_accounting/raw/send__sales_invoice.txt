@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_wrong_customer, customer_selection_valid, correct),
+  outcome(duplicate_invoice_sent, idempotency_check_passed, correct),
+  outcome(invoice_rejected, invoice_format_accepted, correct),
+  outcome(bounced, recipient_address_valid, notify),
+  outcome(sent_with_incorrect_amount, invoice_data_finalized, escalate),
+  outcome(blocked_by_credit_hold, customer_account_unblocked, escalate)
+]).

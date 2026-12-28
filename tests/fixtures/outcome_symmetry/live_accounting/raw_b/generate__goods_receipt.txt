@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_quantity, quantity_matches_purchase_order, correct),
+  outcome(wrong_vendor_linked, vendor_reference_correct, correct),
+  outcome(missing_purchase_order, purchase_order_exists, escalate),
+  outcome(incomplete_line_items, all_items_captured, correct),
+  outcome(posted_to_closed_period, accounting_period_open, escalate),
+  outcome(pending_approval, approval_threshold_respected, notify)
+])

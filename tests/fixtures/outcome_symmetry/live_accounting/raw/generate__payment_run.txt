@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_run, idempotency_check_failed, correct),
+  outcome(partially_matched, three_way_match_incomplete, correct),
+  outcome(empty_run, no_eligible_invoices, notify),
+  outcome(held_for_approval, approval_threshold_exceeded, escalate),
+  outcome(stale_rates, exchange_rate_expired, retry),
+  outcome(vendor_details_missing, bank_details_missing, correct)
+]).

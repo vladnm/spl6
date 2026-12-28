@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_with_errors, data_validated, correct),
+  outcome(sent_to_wrong_recipient, recipient_correct, correct),
+  outcome(partially_sent, all_records_included, retry),
+  outcome(sent_without_approval, approval_obtained, escalate),
+  outcome(sent_before_finalization, payroll_finalized, abort),
+  outcome(sent_with_confidentiality_breach, access_restricted, escalate)
+])

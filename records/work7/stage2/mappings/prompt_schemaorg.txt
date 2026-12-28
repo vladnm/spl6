@@ -1,0 +1,233 @@
+You are an experienced ontology engineer. A process engine describes each step of a
+business process by a verb and by the roles the step's participants play. You are asked to
+map them onto the published vocabulary schema.org (its Action types and their properties), using ONLY the terms listed below
+(no extensions, no other vocabularies).
+
+(1) For each verb, name the ONE class of the vocabulary that a step with this verb would be
+an instance of, or NONE if no class fits.
+(2) For each role, name the properties of the vocabulary that would state the role's filler
+on such a step (one or more, comma-separated), or NONE if no property states it.
+
+VERBS
+generate: creation: the actor makes a new object (the step's result)
+send: movement, outbound: the actor hands an object over to another party
+receive: movement, inbound: the actor takes in an object another party handed over
+compare: information processing: the actor inspects an object against a reference object
+review: information processing: the actor forms a judgement of work another party handed in
+approve: decision gate: the actor decides to approve an object another party prepared
+authorize: decision gate: the actor grants authority for an object
+activate: process control: the actor puts an object into operation
+
+ROLES
+agent: who performs the step
+object: the thing the step acts on
+result: the thing a creation step makes
+instrument: the tool the step is performed with, when it is not the actor
+recipient: the party an object is handed over to; the party whose work a decision or a review is about
+sender: the party an object was handed over from
+input: the existing object a creation is made from
+reference: the object another object is compared against
+authorization: for a thing made from an input that another actor approved earlier: the link from the made thing to that approving decision or to its maker
+
+Answer with exactly one line per verb and per role, using the term names exactly as listed,
+and nothing else:
+CLASS<TAB><verb><TAB><ClassName or NONE>
+ROLE<TAB><role><TAB><property names, comma-separated, or NONE>
+Then a line containing only END.
+
+VOCABULARY TERMS (kind, name, domain, range, definition)
+class	AcceptAction			The act of committing to/adopting an object.\n\nRelated actions:\n\n* [[RejectAction]]: The antonym of AcceptAction.
+class	AchieveAction			The act of accomplishing something via previous efforts. It is an instantaneous action rather than an ongoing process.
+class	Action			An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with the help of an inanimate instrument. The execution of the action may produce
+class	ActivateAction			The act of starting or activating a device or application (e.g. starting a timer or turning on a flashlight).
+status	ActiveActionStatus			An in-progress action (e.g., while watching the movie, or driving to a location).
+class	AddAction			The act of editing by adding an object to a collection.
+class	AgreeAction			The act of expressing a consistency of opinion with the object. An agent agrees to/about an object (a proposition, topic or theme) with participants.
+class	AllocateAction			The act of organizing tasks/objects/events by associating resources to it.
+class	AppendAction			The act of inserting at the end if an ordered collection.
+class	ApplyAction			The act of registering to an organization/service without the guarantee to receive it.\n\nRelated actions:\n\n* [[RegisterAction]]: Unlike RegisterAction, ApplyAction has no guarantees that the applic
+class	ArriveAction			The act of arriving at a place. An agent arrives at a destination from a fromLocation, optionally with participants.
+class	AskAction			The act of posing a question / favor to someone.\n\nRelated actions:\n\n* [[ReplyAction]]: Appears generally as a response to AskAction.
+class	AssessAction			The act of forming one's opinion, reaction or sentiment.
+class	AssignAction			The act of allocating an action/event/task to some destination (someone or something).
+class	AuthenticateAction			The action of authenticating into a device or application.
+class	AuthorizeAction			The act of granting permission to an object.
+class	BefriendAction			The act of forming a personal connection with someone (object) mutually/bidirectionally/symmetrically.\n\nRelated actions:\n\n* [[FollowAction]]: Unlike FollowAction, BefriendAction implies that the c
+class	BookmarkAction			An agent bookmarks/flags/labels/tags/marks an object.
+class	BorrowAction			The act of obtaining an object under an agreement to return it at a later date. Reciprocal of LendAction.\n\nRelated actions:\n\n* [[LendAction]]: Reciprocal of BorrowAction.
+class	BuyAction			The act of giving money to a seller in exchange for goods or services rendered. An agent buys an object, product, or service from a seller for a price. Reciprocal of SellAction.
+class	CancelAction			The act of asserting that a future event/action is no longer going to happen.\n\nRelated actions:\n\n* [[ConfirmAction]]: The antonym of CancelAction.
+class	CheckAction			An agent inspects, determines, investigates, inquires, or examines an object's accuracy, quality, condition, or state.
+class	CheckInAction			The act of an agent communicating (service provider, social media, etc) their arrival by registering/confirming for a previously reserved service (e.g. flight check-in) or at a place (e.g. hotel), pos
+class	CheckOutAction			The act of an agent communicating (service provider, social media, etc) their departure of a previously reserved service (e.g. flight check-in) or place (e.g. hotel).\n\nRelated actions:\n\n* [[CheckI
+class	ChooseAction			The act of expressing a preference from a set of options or a large or unbounded set of choices/options.
+class	CommentAction			The act of generating a comment about a subject.
+class	CommunicateAction			The act of conveying information to another person via a communication medium (instrument) such as speech, email, or telephone conversation.
+status	CompletedActionStatus			An action that has already taken place.
+class	ConfirmAction			The act of notifying someone that a future event/action is going to happen as expected.\n\nRelated actions:\n\n* [[CancelAction]]: The antonym of ConfirmAction.
+class	ConsumeAction			The act of ingesting information/resources/food.
+class	ControlAction			An agent controls a device or application.
+class	CookAction			The act of producing/preparing food.
+class	CreateAction			The act of deliberately creating/producing/generating/building a result out of the agent.
+class	DeactivateAction			The act of stopping or deactivating a device or application (e.g. stopping a timer or turning off a flashlight).
+class	DeleteAction			The act of editing a recipient by removing one of its objects.
+class	DepartAction			The act of departing from a place. An agent departs from a fromLocation for a destination, optionally with participants.
+class	DisagreeAction			The act of expressing a difference of opinion with the object. An agent disagrees to/about an object (a proposition, topic or theme) with participants.
+class	DiscoverAction			The act of discovering/finding an object.
+class	DislikeAction			The act of expressing a negative sentiment about the object. An agent dislikes an object (a proposition, topic or theme) with participants.
+class	DonateAction			The act of providing goods, services, or money without compensation, often for philanthropic reasons.
+class	DownloadAction			The act of downloading an object.
+class	DrawAction			The act of producing a visual/graphical representation of an object, typically with a pen/pencil and paper as instruments.
+class	DrinkAction			The act of swallowing liquids.
+class	EatAction			The act of swallowing solid objects.
+class	EndorseAction			An agent approves/certifies/likes/supports/sanctions an object.
+class	ExerciseAction			The act of participating in exertive activity for the purposes of improving health and fitness.
+status	FailedActionStatus			An action that failed to complete. The action's error property and the HTTP return code contain more information about the failure.
+class	FilmAction			The act of capturing sound and moving images on film, video, or digitally.
+class	FindAction			The act of finding an object.\n\nRelated actions:\n\n* [[SearchAction]]: FindAction is generally lead by a SearchAction, but not necessarily.
+class	FollowAction			The act of forming a personal connection with someone/something (object) unidirectionally/asymmetrically to get updates polled from.\n\nRelated actions:\n\n* [[BefriendAction]]: Unlike BefriendAction,
+class	GiveAction			The act of transferring ownership of an object to a destination. Reciprocal of TakeAction.\n\nRelated actions:\n\n* [[TakeAction]]: Reciprocal of GiveAction.\n* [[SendAction]]: Unlike SendAction, Give
+class	IgnoreAction			The act of intentionally disregarding the object. An agent ignores an object.
+class	InformAction			The act of notifying someone of information pertinent to them, with no expectation of a response.
+class	InsertAction			The act of adding at a specific location in an ordered collection.
+class	InstallAction			The act of installing an application.
+class	InteractAction			The act of interacting with another person or organization.
+class	InviteAction			The act of asking someone to attend an event. Reciprocal of RsvpAction.
+class	JoinAction			An agent joins an event/group with participants/friends at a location.\n\nRelated actions:\n\n* [[RegisterAction]]: Unlike RegisterAction, JoinAction refers to joining a group/team of people.\n* [[Sub
+class	LeaveAction			An agent leaves an event / group with participants/friends at a location.\n\nRelated actions:\n\n* [[JoinAction]]: The antonym of LeaveAction.\n* [[UnRegisterAction]]: Unlike UnRegisterAction, LeaveAc
+class	LendAction			The act of providing an object under an agreement that it will be returned at a later date. Reciprocal of BorrowAction.\n\nRelated actions:\n\n* [[BorrowAction]]: Reciprocal of LendAction.
+class	LikeAction			The act of expressing a positive sentiment about the object. An agent likes an object (a proposition, topic or theme) with participants.
+class	ListenAction			The act of consuming audio content.
+class	LoginAction			The action of logging into a device or application.
+class	LoseAction			The act of being defeated in a competitive activity.
+class	MarryAction			The act of marrying a person.
+class	MoneyTransfer			The act of transferring money from one place to another place. This may occur electronically or physically.
+class	MoveAction			The act of an agent relocating to a place.\n\nRelated actions:\n\n* [[TransferAction]]: Unlike TransferAction, the subject of the move is a living Person or Organization rather than an inanimate objec
+class	OrderAction			An agent orders an object/product/service to be delivered/sent.
+class	OrganizeAction			The act of manipulating/administering/supervising/controlling one or more objects.
+class	PaintAction			The act of producing a painting, typically with paint and canvas as instruments.
+class	PayAction			An agent pays a price to a participant.
+class	PerformAction			The act of participating in performance arts.
+class	PhotographAction			The act of capturing still images of objects using a camera.
+class	PlanAction			The act of planning the execution of an event/task/action/reservation/plan to a future date.
+class	PlayAction			The act of playing/exercising/training/performing for enjoyment, leisure, recreation, competition or exercise.\n\nRelated actions:\n\n* [[ListenAction]]: Unlike ListenAction (which is under ConsumeAct
+class	PlayGameAction			The act of playing a video game.
+status	PotentialActionStatus			A description of an action that is supported.
+class	PreOrderAction			An agent orders a (not yet released) object/product/service to be delivered/sent.
+class	PrependAction			The act of inserting at the beginning if an ordered collection.
+class	QuoteAction			An agent quotes/estimates/appraises an object/product/service with a price at a location/store.
+class	ReactAction			The act of responding instinctively and emotionally to an object, expressing a sentiment.
+class	ReadAction			The act of consuming written content.
+class	ReceiveAction			The act of physically/electronically taking delivery of an object that has been transferred from an origin to a destination. Reciprocal of SendAction.\n\nRelated actions:\n\n* [[SendAction]]: The reci
+class	RegisterAction			The act of registering to be a user of a service, product or web page.\n\nRelated actions:\n\n* [[JoinAction]]: Unlike JoinAction, RegisterAction implies you are registering to be a user of a service,
+class	RejectAction			The act of rejecting to/adopting an object.\n\nRelated actions:\n\n* [[AcceptAction]]: The antonym of RejectAction.
+class	RentAction			The act of giving money in return for temporary use, but not ownership, of an object such as a vehicle or property. For example, an agent rents a property from a landlord in exchange for a periodic pa
+class	ReplaceAction			The act of editing a recipient by replacing an old object with a new object.
+class	ReplyAction			The act of responding to a question/message asked/sent by the object. Related to [[AskAction]].\n\nRelated actions:\n\n* [[AskAction]]: Appears generally as an origin of a ReplyAction.
+class	ReserveAction			Reserving a concrete object.\n\nRelated actions:\n\n* [[ScheduleAction]]: Unlike ScheduleAction, ReserveAction reserves concrete objects (e.g. a table, a hotel) towards a time slot / spatial allocatio
+class	ResetPasswordAction			The action of resetting the password of a device or application.
+class	ResumeAction			The act of resuming a device or application which was formerly paused (e.g. resume music playback or resume a timer).
+class	ReturnAction			The act of returning to the origin that which was previously received (concrete objects) or taken (ownership).
+class	ReviewAction			The act of producing a balanced opinion about the object for an audience. An agent reviews an object with participants resulting in a review.
+class	RsvpAction			The act of notifying an event organizer as to whether you expect to attend the event.
+class	ScheduleAction			Scheduling future actions, events, or tasks.\n\nRelated actions:\n\n* [[ReserveAction]]: Unlike ReserveAction, ScheduleAction allocates future actions (e.g. an event, a task, etc) towards a time slot 
+class	SearchAction			The act of searching for an object.\n\nRelated actions:\n\n* [[FindAction]]: SearchAction generally leads to a FindAction, but not necessarily.
+class	SeekToAction			This is the [[Action]] of navigating to a specific [[startOffset]] timestamp within a [[VideoObject]], typically represented with a URL template structure.
+class	SellAction			The act of taking money from a buyer in exchange for goods or services rendered. An agent sells an object, product, or service to a buyer for a price. Reciprocal of BuyAction.
+class	SendAction			The act of physically/electronically dispatching an object for transfer from an origin to a destination. Related actions:\n\n* [[ReceiveAction]]: The reciprocal of SendAction.\n* [[GiveAction]]: Unlik
+class	ShareAction			The act of distributing content to people for their amusement or edification.
+class	SolveMathAction			The action that takes in a math expression and directs users to a page potentially capable of solving/simplifying that expression.
+class	SubscribeAction			The act of forming a personal connection with someone/something (object) unidirectionally/asymmetrically to get updates pushed to.\n\nRelated actions:\n\n* [[FollowAction]]: Unlike FollowAction, Subsc
+class	SuspendAction			The act of momentarily pausing a device or application (e.g. pause music playback or pause a timer).
+class	TakeAction			The act of gaining ownership of an object from an origin. Reciprocal of GiveAction.\n\nRelated actions:\n\n* [[GiveAction]]: The reciprocal of TakeAction.\n* [[ReceiveAction]]: Unlike ReceiveAction, T
+class	TieAction			The act of reaching a draw in a competitive activity.
+class	TipAction			The act of giving money voluntarily to a beneficiary in recognition of services rendered.
+class	TrackAction			An agent tracks an object for updates.\n\nRelated actions:\n\n* [[FollowAction]]: Unlike FollowAction, TrackAction refers to the interest on the location of innanimates objects.\n* [[SubscribeAction]]
+class	TradeAction			The act of participating in an exchange of goods and services for monetary compensation. An agent trades an object, product or service with a participant in exchange for a one time or periodic payment
+class	TransferAction			The act of transferring/moving (abstract or concrete) animate or inanimate objects from one place to another.
+class	TravelAction			The act of traveling from a fromLocation to a destination by a specified mode of transport, optionally with participants.
+class	UnRegisterAction			The act of un-registering from a service.\n\nRelated actions:\n\n* [[RegisterAction]]: antonym of UnRegisterAction.\n* [[LeaveAction]]: Unlike LeaveAction, UnRegisterAction implies that you are unregi
+class	UpdateAction			The act of managing by changing/editing the state of the object.
+class	UseAction			The act of applying an object to its intended purpose.
+class	ViewAction			The act of consuming static visual content.
+class	VoteAction			The act of expressing a preference from a fixed/finite/structured set of choices/options.
+class	WantAction			The act of expressing a desire about the object. An agent wants an object.
+class	WatchAction			The act of consuming dynamic/moving visual content.
+class	WearAction			The act of dressing oneself in clothing.
+class	WinAction			The act of achieving victory in a competitive activity.
+class	WriteAction			The act of authoring written creative content.
+property	about	CommunicateAction	Thing	The subject matter of an object.
+property	actionAccessibilityRequirement	ConsumeAction	ActionAccessSpecification	A set of requirements that must be fulfilled in order to perform an Action. If more than one value is specified, fulfilling one set of requirements will allow the Action to be performed.
+property	actionOption	ChooseAction	Text,Thing	A sub property of object. The options subject to this action.
+property	actionProcess	Action	HowTo	Description of the process by which the action was performed.
+property	actionStatus	Action	ActionStatusType	Indicates the current disposition of the Action.
+property	additionalNumberOfGuests	RsvpAction	Number	If responding yes, the number of guests who will attend in addition to the invitee.
+property	agent	Action	Organization,Person	The direct performer or driver of the action (animate or inanimate). E.g. *John* wrote a book.
+property	amount	MoneyTransfer	MonetaryAmount,Number	The amount of money.
+property	audience	PlayAction	Audience	An intended audience, i.e. a group for whom something was created.
+property	beneficiaryBank	MoneyTransfer	BankOrCreditUnion,Text	A bank or bank’s branch, financial institution or international financial institution operating the beneficiary’s bank account or releasing funds for the beneficiary.
+property	borrower	LendAction	Person	A sub property of participant. The person that borrows the object being lent.
+property	buyer	SellAction	Organization,Person	A sub property of participant. The participant/person/organization that bought the object.
+property	candidate	VoteAction	Person	A sub property of object. The candidate subject of this action.
+property	collection	UpdateAction	Thing	A sub property of object. The collection target of the action.
+property	comment	RsvpAction	Comment	Comments, typically from users.
+property	course	ExerciseAction	Place	A sub property of location. The course where this action was taken.
+property	deliveryMethod	OrderAction,ReceiveAction,SendAction,TrackAction	DeliveryMethod	A sub property of instrument. The method of delivery.
+property	diet	ExerciseAction	Diet	A sub property of instrument. The diet used in this action.
+property	distance	ExerciseAction,TravelAction	Distance	The distance travelled, e.g. exercising or travelling.
+property	eduQuestionType	SolveMathAction	Text	For questions that are part of learning resources (e.g. Quiz), eduQuestionType indicates the format of question being given. Example: "Multiple choice", "Open ended", "Flashcard".
+property	endTime	Action	DateTime,Time	The endTime of something. For a reserved event or service (e.g. FoodEstablishmentReservation), the time that it is expected to end. For actions that span a period of time, when the action was performe
+property	endorsee	EndorseAction	Organization,Person	A sub property of participant. The person/organization being supported.
+property	entertainmentBusiness	PerformAction	EntertainmentBusiness	A sub property of location. The entertainment business where the action occurred.
+property	error	Action	Thing	For failed actions, more information on the cause of the failure. Consider using the Error type.
+property	event	InformAction,InviteAction,JoinAction,LeaveAction,PlayAction	Event	Upcoming or past event associated with this place, organization, or action.
+property	exerciseCourse	ExerciseAction	Place	A sub property of location. The course where this action was taken.
+property	exercisePlan	ExerciseAction	ExercisePlan	A sub property of instrument. The exercise plan used on this action.
+property	exerciseRelatedDiet	ExerciseAction	Diet	A sub property of instrument. The diet used in this action.
+property	exerciseType	ExerciseAction	Text	Type(s) of exercise or activity, such as strength training, flexibility training, aerobics, cardiac rehabilitation, etc.
+property	expectsAcceptanceOf	ConsumeAction	Offer	An Offer which must be accepted before the user can perform the Action. For example, the user may need to buy a movie before being able to watch it.
+property	followee	FollowAction	Organization,Person	A sub property of object. The person or organization being followed.
+property	foodEstablishment	CookAction	FoodEstablishment,Place	A sub property of location. The specific food establishment where the action occurred.
+property	foodEvent	CookAction	FoodEvent	A sub property of location. The specific food event where the action occurred.
+property	fromLocation	ExerciseAction,MoveAction,TransferAction	Place	A sub property of location. The original location of the object or the agent before the action.
+property	gameAvailabilityType	PlayGameAction	GameAvailabilityEnumeration,Text	Indicates the availability type of the game content associated with this action, such as whether it is a full version or a demo.
+property	inLanguage	CommunicateAction,WriteAction	Language,Text	The language of the content or performance or used in an action. Please use one of the language codes from the [IETF BCP 47 standard](http://tools.ietf.org/html/bcp47). See also [[availableLanguage]].
+property	instrument	Action	Thing	The object that helped the agent perform the action. E.g. John wrote a book with *a pen*.
+property	landlord	RentAction	Organization,Person	A sub property of participant. The owner of the real estate property.
+property	language	CommunicateAction,WriteAction	Language	A sub property of instrument. The language used on this action.
+property	lender	BorrowAction	Organization,Person	A sub property of participant. The person that lends the object being borrowed.
+property	location	Action	Place,PostalAddress,Text,VirtualLocation	The location of, for example, where an event is happening, where an organization is located, or where an action takes place.
+property	loser	WinAction	Person	A sub property of participant. The loser of the action.
+property	object	Action	Thing	The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn
+property	opponent	ExerciseAction	Person	A sub property of participant. The opponent on this action.
+property	option	ChooseAction	Text,Thing	A sub property of object. The options subject to this action.
+property	participant	Action	Organization,Person	Other co-agents that participated in the action indirectly. E.g. John wrote a book with *Steve*.
+property	price	DonateAction,TradeAction	Number,Text	The offer price of a product, or of a price component when attached to PriceSpecification and its subtypes.\n\nUsage guidelines:\n\n* Use the [[priceCurrency]] property (with standard formats: [ISO 42
+property	priceCurrency	DonateAction,TradeAction	Text	The currency of the price, or a price component when attached to [[PriceSpecification]] and its subtypes.\n\nUse standard formats: [ISO 4217 currency format](http://en.wikipedia.org/wiki/ISO_4217), e.
+property	priceSpecification	DonateAction,TradeAction	PriceSpecification	One or more detailed price specifications, indicating the unit price and delivery or payment charges.
+property	provider	Action	Organization,Person	The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the
+property	query	SearchAction	Text	A sub property of instrument. The query used on this action.
+property	question	AskAction	Question	A sub property of object. A question.
+property	realEstateAgent	RentAction	RealEstateAgent	A sub property of participant. The real estate agent involved in the action.
+property	recipe	CookAction	Recipe	A sub property of instrument. The recipe/instructions used to perform the action.
+property	recipient	AuthorizeAction,CommunicateAction,DonateAction,GiveAction,PayAction,ReturnAction,SendAction,TipAction	Audience,ContactPoint,Organization,Person	A sub property of participant. The participant who is at the receiving end of the action.
+property	replacee	ReplaceAction	Thing	A sub property of object. The object that is being replaced.
+property	replacer	ReplaceAction	Thing	A sub property of object. The object that replaces.
+property	result	Action	Thing	The result produced in the action. E.g. John wrote *a book*.
+property	resultComment	CommentAction,ReplyAction	Comment	A sub property of result. The Comment created or sent as a result of this action.
+property	resultReview	ReviewAction	Review	A sub property of result. The review that resulted in the performing of the action.
+property	rsvpResponse	RsvpAction	RsvpResponseType	The response (yes, no, maybe) to the RSVP.
+property	scheduledTime	PlanAction	Date,DateTime	The time the object is scheduled to.
+property	seller	BuyAction	Organization,Person	An entity which offers (sells / leases / lends / loans) the services / goods. A seller may also be a provider.
+property	sender	ReceiveAction	Audience,Organization,Person	A sub property of participant. The participant who is at the sending end of the action.
+property	sportsActivityLocation	ExerciseAction	SportsActivityLocation	A sub property of location. The sports activity location where this action occurred.
+property	sportsEvent	ExerciseAction	SportsEvent	A sub property of location. The sports event where this action occurred.
+property	sportsTeam	ExerciseAction	SportsTeam	A sub property of participant. The sports team that participated on this action.
+property	startOffset	SeekToAction	HyperTocEntry,Number	The start time of the clip expressed as the number of seconds from the beginning of the work.
+property	startTime	Action	DateTime,Time	The startTime of something. For a reserved event or service (e.g. FoodEstablishmentReservation), the time that it is expected to start. For actions that span a period of time, when the action was perf
+property	target	Action	EntryPoint,URL	Indicates a target EntryPoint, or url, for an Action.
+property	targetCollection	UpdateAction	Thing	A sub property of object. The collection target of the action.
+property	toLocation	ExerciseAction,InsertAction,MoveAction,TransferAction	Place	A sub property of location. The final location of the object or the agent after the action.
+property	vendor	BuyAction	Organization,Person	'vendor' is an earlier term for 'seller'.
+property	warrantyPromise	BuyAction,SellAction	WarrantyPromise	The warranty promise(s) included in the offer.
+property	winner	LoseAction	Person	A sub property of participant. The winner of the action.

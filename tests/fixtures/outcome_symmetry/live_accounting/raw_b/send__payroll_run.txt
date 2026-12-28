@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_recipient, recipient_identity_verified, correct),
+  outcome(data_corrupted, data_integrity_checked, correct),
+  outcome(access_denied, recipient_credentials_valid, escalate),
+  outcome(delayed, network_connection_stable, retry),
+  outcome(unauthorized_disclosure, access_permissions_enforced, escalate),
+  outcome(format_rejected, file_format_compatible, correct)
+]).

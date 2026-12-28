@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly assigns the systems used for communication and actions to the actors performing them (e.g., the customer uses the customer system to send invoices back, and the AR clerk uses the AR system to receive them), whereas Description A incorrectly attributes these actions to the bank system.

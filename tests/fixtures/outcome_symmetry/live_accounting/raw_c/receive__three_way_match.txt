@@ -1,0 +1,8 @@
+outcomes([
+outcome(quantity_mismatch, quantity_match, correct),
+outcome(price_variance, price_within_tolerance, escalate),
+outcome(invoice_missing, invoice_exists, notify),
+outcome(po_not_found, po_reference_valid, abort),
+outcome(vendor_mismatch, vendor_match, escalate),
+outcome(posting_failed, system_available, retry)
+])

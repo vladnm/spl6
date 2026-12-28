@@ -1,0 +1,8 @@
+outcomes([
+outcome(out_of_balance, debits_equal_credits, correct),
+outcome(incomplete, all_accounts_included, correct),
+outcome(stale_data, ledger_up_to_date, retry),
+outcome(wrong_period, period_correctly_specified, correct),
+outcome(unposted_entries_excluded, all_entries_posted, escalate),
+outcome(access_restricted, user_has_permission, abort)
+])

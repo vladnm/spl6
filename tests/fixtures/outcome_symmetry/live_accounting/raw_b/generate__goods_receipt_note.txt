@@ -1,0 +1,8 @@
+outcomes([
+outcome(mismatched_po, po_reference_invalid, correct),
+outcome(quantity_discrepancy, quantity_mismatch, correct),
+outcome(unposted, approval_pending, escalate),
+outcome(wrong_vendor_linked, vendor_mismatch, correct),
+outcome(incomplete, partial_delivery, notify),
+outcome(orphaned, po_not_found, abort)
+])

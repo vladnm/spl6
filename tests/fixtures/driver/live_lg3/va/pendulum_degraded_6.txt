@@ -1,0 +1,1 @@
+chain([action(a1, compare, analogy_engine, pendulum_model, observation, pendulum_source_case, 'slot:similarity'), action(a2, generate, analogy_engine, pendulum_model, pendulum_source_case, observation, 'slot:source_case')])

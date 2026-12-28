@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_submission, unique_report_not_exists, notify),
+outcome(misclassified_category, expense_category_valid, correct),
+outcome(amount_mismatch, receipt_amount_matches_claim, escalate),
+outcome(missing_receipts, supporting_documents_attached, notify),
+outcome(wrong_employee_assigned, employee_id_matches_submitter, correct),
+outcome(policy_violation_flagged, expense_within_policy_limits, escalate)
+]).

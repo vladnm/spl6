@@ -1,0 +1,46 @@
+Process: procure to pay
+
+1. The procurement officer generates the purchase requisition, using the procurement system.
+2. The procurement officer sends the purchase requisition to the finance manager, using the procurement system.
+3. The finance manager receives the purchase requisition from the procurement officer, using the erp system.
+4. The finance manager approves the purchase requisition, using the erp system.
+   - If declined instead: the finance manager generates the purchase requisition decline notice (based on the purchase requisition), using the erp system; then the finance manager sends the purchase requisition decline notice to the procurement officer, using the erp system; then the procurement officer receives the purchase requisition decline notice from the finance manager, using the erp system; the case ends here.
+5. The procurement officer generates the purchase order (based on the purchase requisition), using the procurement system.
+6. The procurement officer sends the purchase order to the ap clerk, using the procurement system.
+7. The ap clerk receives the purchase order from the procurement officer, using the ap system.
+8. The vendor generates the vendor invoice.
+9. The vendor sends the vendor invoice to the ap clerk.
+10. The ap clerk receives the vendor invoice from the vendor, using the ap system.
+11. The receiving clerk generates the goods receipt, using the erp system.
+12. The receiving clerk sends the goods receipt to the ap clerk, using the erp system.
+13. The ap clerk receives the goods receipt from the receiving clerk, using the ap system.
+14. The ap clerk compares the purchase order (based on the goods receipt), using the ap system.
+15. The ap clerk compares the vendor invoice (based on the purchase order), using the ap system.
+16. The ap clerk generates the three way match (based on the vendor invoice), using the ap system.
+17. The ap clerk sends the three way match to the finance manager, using the ap system.
+18. The finance manager receives the three way match from the ap clerk, using the erp system.
+19. The finance manager approves the three way match, using the erp system.
+   - If declined instead: the finance manager generates the three way match decline notice (based on the three way match), using the erp system; then the finance manager sends the three way match decline notice to the ap clerk, using the erp system; then the ap clerk receives the three way match decline notice from the finance manager, using the erp system; the case ends here.
+20. The finance manager sends the three way match to the ap system, using the erp system.
+21. The ap system receives the three way match from the finance manager.
+22. The ap system sends the three way match to the treasurer.
+23. The treasurer receives the three way match from the ap system, using the ap system.
+24. The treasurer generates the payment run (based on the three way match), using the ap system.
+25. The treasurer approves the payment run (based on the three way match), using the ap system.
+   - If declined instead: the treasurer generates the payment run decline notice (based on the payment run), using the ap system; then the treasurer sends the payment run decline notice to the ap clerk, using the ap system; then the ap clerk receives the payment run decline notice from the treasurer, using the ap system; the case ends here.
+26. The treasurer sends the payment run to the ap system, using the ap system.
+27. The ap system receives the payment run from the treasurer.
+28. The ap system generates the payment (based on the three way match).
+29. The ap system sends the payment to the vendor.
+30. The vendor receives the payment from the ap system.
+31. The ap system generates the journal entry (based on the payment).
+32. The ap system sends the journal entry to the ledger system.
+33. The treasurer generates the three way match outcome notice, using the ap system.
+34. The treasurer sends the three way match outcome notice to the ap clerk, using the ap system.
+35. The ap clerk receives the three way match outcome notice from the treasurer, using the ap system.
+36. The treasurer generates the purchase requisition outcome notice, using the ap system.
+37. The treasurer sends the purchase requisition outcome notice to the procurement officer, using the ap system.
+38. The procurement officer receives the purchase requisition outcome notice from the treasurer, using the ap system.
+39. The treasurer generates the goods receipt outcome notice, using the ap system.
+40. The treasurer sends the goods receipt outcome notice to the receiving clerk, using the ap system.
+41. The receiving clerk receives the goods receipt outcome notice from the treasurer, using the ap system.

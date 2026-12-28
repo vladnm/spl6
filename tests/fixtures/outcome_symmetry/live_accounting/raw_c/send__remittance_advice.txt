@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_vendor, incorrect_vendor_contact_selected, correct),
+  outcome(mismatched_payment_details, remittance_data_out_of_sync_with_payment, correct),
+  outcome(rejected_by_recipient_system, invalid_file_format_or_encoding, correct),
+  outcome(delayed_delivery, vendor_mail_server_unavailable, retry),
+  outcome(unauthorized_disclosure, incorrect_recipient_permission_level, escalate),
+  outcome(flagged_as_spam, sender_domain_reputation_blocked, notify)
+]).

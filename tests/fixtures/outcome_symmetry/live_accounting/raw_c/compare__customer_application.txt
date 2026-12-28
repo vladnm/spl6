@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_identity, identifier_consistency, correct),
+  outcome(missing_assessment, credit_assessment_exists, abort),
+  outcome(stale_assessment, assessment_currency, escalate),
+  outcome(partial_match, field_completeness, correct),
+  outcome(access_denied, permission_granted, escalate),
+  outcome(timeout, system_responsiveness, retry)
+])

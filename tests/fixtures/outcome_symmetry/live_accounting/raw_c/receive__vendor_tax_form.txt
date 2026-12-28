@@ -1,0 +1,8 @@
+outcomes([
+outcome(invalid_form_type, form_type_matches_requirement, correct),
+outcome(expired_form, form_validity_current, notify),
+outcome(tin_mismatch, tax_id_matches_vendor_record, correct),
+outcome(incomplete_form, all_required_fields_present, notify),
+outcome(misrouted_to_wrong_vendor, correct_vendor_identified, escalate),
+outcome(unreadable_scan, document_legible, retry)
+])

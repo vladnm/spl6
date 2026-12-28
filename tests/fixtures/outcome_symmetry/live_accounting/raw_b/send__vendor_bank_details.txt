@@ -1,0 +1,8 @@
+outcomes([
+  outcome(intercepted, transmission_channel_secure, escalate),
+  outcome(misrouted, recipient_address_correct, correct),
+  outcome(corrupted, data_integrity_maintained, retry),
+  outcome(rejected_invalid_format, bank_details_format_valid, correct),
+  outcome(flagged_suspicious, fraud_check_passed, escalate),
+  outcome(unauthorized_access, encryption_applied, abort)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(sent_with_discrepancy, match_fields_verified, correct),
+outcome(misrouted, recipient_correct, notify),
+outcome(incomplete_attachment, all_documents_attached, correct),
+outcome(unauthorized_sender, clerk_authorized, escalate),
+outcome(rejected_by_recipient, recipient_validation_passed, notify),
+outcome(partially_sent, transmission_complete, retry)
+])

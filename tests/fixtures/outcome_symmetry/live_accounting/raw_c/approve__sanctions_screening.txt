@@ -1,0 +1,8 @@
+outcomes([
+  outcome(false_positive_override, matched_entity_misidentified, correct),
+  outcome(stale_watchlist_data, sanctions_list_outdated, retry),
+  outcome(screening_timeout, external_database_unreachable, retry),
+  outcome(insufficient_authority, approval_threshold_exceeded, escalate),
+  outcome(unrecorded_approval, audit_log_write_failed, notify),
+  outcome(credential_expired, officer_certification_lapsed, abort)
+])

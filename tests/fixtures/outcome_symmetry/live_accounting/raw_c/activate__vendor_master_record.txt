@@ -1,0 +1,8 @@
+outcomes([
+outcome(activated_with_errors, vendor_verification_incomplete, correct),
+outcome(duplicate_vendor_detected, vendor_uniqueness_check_failed, escalate),
+outcome(activation_pending_approval, segregation_of_duties_required, notify),
+outcome(partially_activated, incomplete_master_data_fields, correct),
+outcome(activation_rejected, compliance_screening_failed, escalate),
+outcome(activation_delayed, erp_system_timeout, retry)
+])

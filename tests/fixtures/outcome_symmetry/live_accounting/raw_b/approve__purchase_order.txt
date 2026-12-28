@@ -1,0 +1,1 @@
+outcomes([outcome(budget_exceeded,budget_available,escalate),outcome(approval_limit_exceeded,within_approval_authority,escalate),outcome(vendor_blocked,vendor_in_good_standing,abort),outcome(stale_order,version_current,retry),outcome(sync_failed,accounting_system_reachable,retry),outcome(missing_attachment,required_documents_present,correct)]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misapplied_cash, correct_customer_match, correct),
+  outcome(duplicate_application, uniqueness_check, escalate),
+  outcome(unidentified_receipt, invoice_reference_present, notify),
+  outcome(amount_mismatch, payment_amount_matches_invoice, correct),
+  outcome(record_locked, record_availability, retry),
+  outcome(already_closed, receipt_status_open, abort)
+])

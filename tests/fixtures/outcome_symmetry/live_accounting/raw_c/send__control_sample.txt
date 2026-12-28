@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_sample_sent, sample_identity_mismatch, correct),
+  outcome(incomplete_sample, data_completeness_check_failed, correct),
+  outcome(corrupted_in_transit, data_integrity_check_failed, retry),
+  outcome(unauthorized_recipient, recipient_authorization_verified, escalate),
+  outcome(delayed_delivery, timely_transmission_sla_met, notify),
+  outcome(format_incompatible, auditor_system_format_supported, correct)
+])

@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly routes the customer application through the AR clerk as an intermediary when the Finance Manager returns it for correction, whereas Description A incorrectly implies the Finance Manager interacts directly with the customer to send and receive the application.

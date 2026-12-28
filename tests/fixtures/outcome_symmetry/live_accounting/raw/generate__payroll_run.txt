@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_run, run_already_exists, abort),
+  outcome(partial_generation, all_timesheets_submitted, correct),
+  outcome(stale_data_used, timesheet_data_current, retry),
+  outcome(unauthorized_run, officer_has_permission, escalate),
+  outcome(pending_approval, timesheet_approved, notify),
+  outcome(compliance_violation, tax_rules_current, escalate)
+])

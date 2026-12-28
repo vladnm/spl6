@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_payment, invoice_already_paid, escalate),
+  outcome(mismatched_amount, three_way_match_tolerance_exceeded, correct),
+  outcome(held_for_review, match_exception_flagged, notify),
+  outcome(wrong_payee, vendor_master_data_incorrect, correct),
+  outcome(early_payment, payment_terms_not_honored, escalate),
+  outcome(partial_payment, insufficient_funds_available, retry)
+]).

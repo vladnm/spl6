@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_budget_code, budget_code_validated, correct),
+  outcome(pending_approval_timeout, finance_manager_responsive, escalate),
+  outcome(incorrect_vendor_assigned, vendor_data_accurate, correct),
+  outcome(mismatched_line_items, item_catalog_synced, correct),
+  outcome(unauthorized_requisition, officer_authority_verified, abort),
+  outcome(system_rejected_entry, procurement_system_available, retry)
+])

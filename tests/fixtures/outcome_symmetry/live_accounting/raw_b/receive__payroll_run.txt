@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_data_received, incomplete_submission, correct),
+  outcome(received_wrong_period, period_mismatch, correct),
+  outcome(unauthorized_sender, sender_not_verified, escalate),
+  outcome(received_late, submission_deadline_missed, notify),
+  outcome(data_corrupted, file_integrity_failed, retry),
+  outcome(amount_mismatch, totals_discrepancy, escalate)
+])

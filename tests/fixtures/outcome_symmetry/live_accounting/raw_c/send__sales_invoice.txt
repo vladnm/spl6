@@ -1,0 +1,8 @@
+outcomes([
+outcome(misdirected, recipient_address_valid, correct),
+outcome(bounced, mail_server_accepting, retry),
+outcome(quarantined, spam_filter_passed, notify),
+outcome(unreadable, attachment_integrity, retry),
+outcome(rejected, customer_account_active, escalate),
+outcome(delayed, timely_processing, notify)
+]).

@@ -1,0 +1,2 @@
+B
+Description B is more realistic because it sends returned claims straight back to the employee and skips A's redundant decision notices, matching how expense systems typically work.

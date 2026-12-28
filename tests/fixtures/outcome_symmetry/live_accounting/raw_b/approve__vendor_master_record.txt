@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_incomplete_banking_data, bank_account_validation_skipped, escalate),
+  outcome(stale_approval, vendor_master_record_modified_after_review, correct),
+  outcome(duplicate_vendor_created_downstream, tax_id_not_cross_checked, correct),
+  outcome(approval_blocked_by_segregation_of_duties, approver_is_requestor, abort),
+  outcome(sync_failure_to_subledger, erp_system_integration_timeout, retry),
+  outcome(approved_without_required_attachments, supporting_documents_missing, notify)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+outcome(mismatched_amounts, amounts_equal, correct),
+outcome(missing_counterpart, sales_order_exists, escalate),
+outcome(partial_match, complete_data_available, correct),
+outcome(stale_comparison, data_up_to_date, retry),
+outcome(format_incompatible, format_compatible, correct),
+outcome(access_denied, permission_granted, escalate)
+]).

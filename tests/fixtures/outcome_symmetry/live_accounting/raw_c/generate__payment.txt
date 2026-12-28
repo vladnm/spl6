@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_amount, three_way_match_within_tolerance, correct),
+  outcome(early_payment, payment_terms_respected, escalate),
+  outcome(wrong_payee, vendor_master_data_accurate, correct),
+  outcome(missing_remittance_info, remittance_data_complete, correct),
+  outcome(held_for_approval, approval_threshold_not_exceeded, escalate),
+  outcome(currency_mismatch, currency_code_valid, correct)
+]).

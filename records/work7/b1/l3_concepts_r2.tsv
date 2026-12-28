@@ -1,0 +1,247 @@
+family	concept	note
+agent_class	artifact	
+agent_class	individual_person	
+agent_class	organization	
+agent_class	system_component	
+agent_class	unspecified_agent	
+agent_class_type	artifact	
+agent_class_type	individual_person	
+agent_class_type	organization	
+agent_class_type	system_component	
+agent_class_type	unspecified_agent	
+artifact_class	artifact	
+condition	actor_authorized	authority
+condition	channel_available	capacity
+condition	criteria_met	validity
+condition	decision_maker_available	capacity
+condition	evidence_sufficient	existence
+condition	execution_stable	capacity
+condition	funds_available	capacity
+condition	information_sufficient	existence
+condition	input_valid	validity
+condition	inputs_available	existence
+condition	not_already_performed	uniqueness
+condition	object_accessible	custody
+condition	production_correct	validity
+condition	provider_willing	agreement
+condition	receiver_exists	existence
+condition	resources_available	capacity
+condition	sender_dispatched	custody
+condition	transport_intact	validity
+condition	transport_reliable	custody
+condition	within_deadline	timing
+condition_kind	agreement	the counterpart accepts, approves or consents
+condition_kind	authority	the actor is permitted to perform the action on the object
+condition_kind	capacity	the resources, channel, system or person needed are available
+condition_kind	custody	the right actor holds the object at the right time, and it stays held in transit
+condition_kind	existence	the object, input, receiver or information the action needs exists
+condition_kind	timing	the action happens within its deadline, period or window
+condition_kind	uniqueness	the action has not already been performed for this object (no duplicate)
+condition_kind	validity	the object or input is correct, complete and well-formed
+custody_family	attestation	a review or check that vouches for an object
+custody_family	copy_versus_transfer	sender acting on what it has sent
+custody_family	custody_without_authority	controller prepared what it approves, or never held it
+custody_family	dead_end	object only looked at
+custody_family	orphan	object created and never used
+custody_family	provenance	sensitive output from an input nobody attested after its last modifier
+decision_gate_mode	action_directed	cancel
+decision_gate_mode	action_directed	defer
+decision_gate_mode	action_directed	escalate
+decision_gate_mode	action_directed	postpone
+decision_gate_mode	action_directed	skip
+decision_gate_mode	object_directed	approve
+decision_gate_mode	object_directed	authenticate
+decision_gate_mode	object_directed	authorize
+decision_gate_mode	object_directed	confirm
+disposition_state	approved	
+disposition_state	blocked	
+disposition_state	pending	
+disposition_state	rejected	
+fundamental	creation	
+fundamental	decision_gate	
+fundamental	destruction	
+fundamental	info_processing	
+fundamental	movement	
+fundamental	perception	
+fundamental	process_control	
+handling_class	abort	
+handling_class	correct	
+handling_class	escalate	
+handling_class	notify	
+handling_class	retry	
+lifecycle_stage	create	
+lifecycle_stage	creation	
+lifecycle_stage	destruction	
+lifecycle_stage	transformation	
+location_type	hybrid	
+location_type	physical	
+location_type	virtual	
+movement_direction	neutral	
+movement_direction	receptor	
+movement_direction	source	
+outcome_state	aborted	process_control
+outcome_state	damaged	movement_in
+outcome_state	declined	pay
+outcome_state	defective	creation
+outcome_state	duplicated	creation
+outcome_state	duplicated	decision_gate
+outcome_state	duplicated	info_processing
+outcome_state	duplicated	movement
+outcome_state	duplicated	movement_in
+outcome_state	erroneous	info_processing
+outcome_state	failed	creation
+outcome_state	inconclusive	info_processing
+outcome_state	late	creation
+outcome_state	late	info_processing
+outcome_state	late	movement
+outcome_state	late	movement_in
+outcome_state	lost	movement
+outcome_state	not_completed	destruction
+outcome_state	not_dispatched	movement
+outcome_state	not_learned	perception
+outcome_state	not_received	movement_in
+outcome_state	not_started	process_control
+outcome_state	pending	decision_gate
+outcome_state	refused	order
+outcome_state	refused	request
+outcome_state	rejected	decision_gate
+outcome_state	returned	movement
+outcome_state	unauthorized	creation
+outcome_state	unauthorized	info_processing
+outcome_state	unauthorized	movement
+outcome_state	unauthorized	movement_in
+part_whole	hasPart	object composition (object_ontology)
+process_model	declared_process	the declared process: its steps, objects, order and branches (a plan)
+process_model	step	one declared step: action/7 (the step a process prescribes)
+result_type	disposition_state	approve
+result_type	disposition_state	authenticate
+result_type	disposition_state	authorize
+result_type	disposition_state	confirm
+result_type	entity_state_change	activate
+result_type	entity_state_change	archive
+result_type	entity_state_change	compare
+result_type	entity_state_change	connect
+result_type	entity_state_change	deliver
+result_type	entity_state_change	detect
+result_type	entity_state_change	discard
+result_type	entity_state_change	expect
+result_type	entity_state_change	export
+result_type	entity_state_change	generate
+result_type	entity_state_change	has
+result_type	entity_state_change	idle
+result_type	entity_state_change	import
+result_type	entity_state_change	inspect
+result_type	entity_state_change	install
+result_type	entity_state_change	integrate
+result_type	entity_state_change	learn
+result_type	entity_state_change	modify
+result_type	entity_state_change	monitor
+result_type	entity_state_change	move
+result_type	entity_state_change	notify
+result_type	entity_state_change	occupy
+result_type	entity_state_change	offer
+result_type	entity_state_change	order
+result_type	entity_state_change	pay
+result_type	entity_state_change	pick_up
+result_type	entity_state_change	propose
+result_type	entity_state_change	prune
+result_type	entity_state_change	reboot
+result_type	entity_state_change	receive
+result_type	entity_state_change	record
+result_type	entity_state_change	request
+result_type	entity_state_change	resolve
+result_type	entity_state_change	review
+result_type	entity_state_change	run
+result_type	entity_state_change	select
+result_type	entity_state_change	send
+result_type	entity_state_change	ship
+result_type	entity_state_change	show
+result_type	entity_state_change	sort
+result_type	entity_state_change	store
+result_type	entity_state_change	stream
+result_type	entity_state_change	test
+result_type	entity_state_change	transfer
+result_type	plan_modification	cancel
+result_type	plan_modification	defer
+result_type	plan_modification	escalate
+result_type	plan_modification	postpone
+result_type	plan_modification	skip
+role	agent	who acts
+role	authorization	the decision (by another actor) that authorised a creation from its input
+role	input	object a creation is made from
+role	instrument	the tool, when not the actor
+role	object	what is acted on
+role	recipient	party handed to, or whose work is decided or reviewed
+role	reference	object compared against
+role	result	what a creation produces
+role	sender	party handed from
+temporal_constraint_type	concurrent	
+temporal_constraint_type	follows	
+temporal_constraint_type	precedes	
+tool_capability	composes(content)	
+tool_capability	composes(message)	
+tool_capability	provides(content)	
+tool_capability	provides(financial_record)	
+tool_capability	provides(message)	
+tool_capability	reads(message)	
+tool_capability	stores(content)	
+tool_capability	stores(message)	
+tool_capability	transfers(financial_record)	
+tool_capability	transmits(message)	
+tool_class	document	
+tool_class	document_agent	
+tool_class	document_service	
+tool_class	email_agent	
+tool_class	email_metadata	
+tool_class	email_service	
+tool_class	financial_record	
+tool_class	message	
+tool_class	payment_gateway	
+verb	activate	process_control
+verb	approve	decision_gate
+verb	archive	destruction
+verb	authenticate	decision_gate
+verb	authorize	decision_gate
+verb	compare	info_processing
+verb	confirm	decision_gate
+verb	connect	info_processing
+verb	deliver	movement
+verb	detect	info_processing
+verb	discard	destruction
+verb	expect	process_control
+verb	export	creation
+verb	generate	creation
+verb	has	info_processing
+verb	idle	process_control
+verb	import	movement
+verb	inspect	info_processing
+verb	install	movement
+verb	integrate	info_processing
+verb	learn	perception
+verb	modify	info_processing
+verb	monitor	info_processing
+verb	move	movement
+verb	notify	movement
+verb	occupy	movement
+verb	offer	movement
+verb	order	movement
+verb	pay	movement
+verb	pick_up	movement
+verb	propose	creation
+verb	prune	info_processing
+verb	reboot	process_control
+verb	receive	movement
+verb	record	info_processing
+verb	request	movement
+verb	resolve	info_processing
+verb	review	info_processing
+verb	run	process_control
+verb	select	info_processing
+verb	send	movement
+verb	ship	movement
+verb	show	movement
+verb	sort	info_processing
+verb	store	info_processing
+verb	stream	movement
+verb	test	info_processing
+verb	transfer	movement

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_analyst, correct_recipient_selected, correct),
+  outcome(incomplete_data, required_fields_populated, correct),
+  outcome(permission_denied, clerk_has_send_permission, escalate),
+  outcome(delayed_in_transit, crm_system_responsive, retry),
+  outcome(rejected_by_recipient, analyst_accepts_check, notify),
+  outcome(flagged_as_suspicious, compliance_review_passed, escalate)
+]).

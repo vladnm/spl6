@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_order, uniqueness_check_failed, correct),
+  outcome(incomplete_order, required_fields_missing, correct),
+  outcome(mispriced_order, price_list_outdated, correct),
+  outcome(unrouted_order, workflow_routing_failed, retry),
+  outcome(pending_approval, credit_limit_exceeded, escalate),
+  outcome(customer_mismatch, customer_id_invalid, abort)
+])

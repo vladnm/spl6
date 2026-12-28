@@ -1,0 +1,1 @@
+outcomes([outcome(delivered_wrong_recipient, recipient_address_valid, escalate), outcome(delayed, network_availability, retry), outcome(corrupted_format, data_integrity, correct), outcome(partially_sent, payload_completeness, retry), outcome(unauthorized_access, recipient_authenticated, abort), outcome(encrypted_failure, encryption_key_valid, correct)]).

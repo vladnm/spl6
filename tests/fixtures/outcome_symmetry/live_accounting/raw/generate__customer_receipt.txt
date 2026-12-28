@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_generated, invoice_already_receipted, abort),
+outcome(mismatched_amount, invoice_amount_mismatch, correct),
+outcome(pending_approval, approval_required, notify),
+outcome(unlinked_receipt, invoice_reference_missing, escalate),
+outcome(partially_generated, system_timeout, retry),
+outcome(number_collision, receipt_number_duplicate, correct)
+]).

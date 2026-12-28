@@ -1,0 +1,1 @@
+chain([action(g1, generate, accounting_system, accounting_system, payment_record, payment_authorization, 'payment_record:generated')], deltas([add_memory(payment_record)]))

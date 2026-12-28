@@ -1,0 +1,1 @@
+outcomes([outcome(duplicate_sent, idempotency_check_passed, correct), outcome(misdirected, vendor_account_valid, escalate), outcome(underpaid, amount_correct, correct), outcome(overpaid, amount_correct, correct), outcome(delayed, network_available, retry), outcome(held_for_review, compliance_check_passed, escalate)])

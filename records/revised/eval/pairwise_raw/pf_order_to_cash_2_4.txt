@@ -1,0 +1,2 @@
+B
+Description B routes corrections and customer contact through the sales clerk and the customer-facing portal, sends explicit decision notices back to the requesters, and avoids A's odd step where the controller sends a "delivery note outcome notice" to the warehouse clerk.

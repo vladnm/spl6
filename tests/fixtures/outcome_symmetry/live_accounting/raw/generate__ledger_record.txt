@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_record, uniqueness_violation, correct),
+outcome(partially_generated, process_interrupted, retry),
+outcome(misperiod_record, period_selection_error, correct),
+outcome(unauthorized_record, permission_check, escalate),
+outcome(stale_data_record, data_sync_current, retry),
+outcome(unposted_record, posting_rule_satisfied, notify)
+])

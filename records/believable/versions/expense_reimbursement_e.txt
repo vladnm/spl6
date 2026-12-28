@@ -1,0 +1,24 @@
+Process: expense reimbursement
+
+1. The employee generates the expense claim, using the expense system.
+2. The employee sends the expense claim to the expense system, using the expense system.
+3. The expense system receives the expense claim from the employee.
+   - Control on this step (by the expense system): expense policy compliance. If the expense claim is policy violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The expense system generates the expense payment (based on the expense claim).
+   - Control on this step (by the expense system): funds available. If the expense payment is payment delayed instead, the step is repeated.
+5. The expense system sends the expense payment to the employee.
+   - Control on this step (by the expense system): recipient account invalid. If the expense payment is payment rejected instead, the expense payment is corrected and the step is repeated.
+   - Control on this step (by the expense system): payment gateway timeout. If the expense payment is delayed payment instead, the step is repeated.
+6. The employee receives the expense payment from the expense system, using the expense system.
+   - Control on this step (by the employee): payment authorized. If the expense payment is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): full amount matched. If the expense payment is partial amount received instead, the expense payment is corrected and the step is repeated.
+   - Control on this step (by the employee): amount matches invoice. If the expense payment is wrong amount received instead, the expense payment is corrected and the step is repeated.
+7. The expense system generates the journal entry (based on the expense payment).
+   - Control on this step (by the expense system): source payment reference missing. If the journal entry is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): debit credit mismatch. If the journal entry is unbalanced entry instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the expense system): accounting period closed. If the journal entry is wrong period posted instead, the journal entry is corrected and the step is repeated.
+8. The expense system sends the journal entry to the ledger system.
+   - Control on this step (by the expense system): balance check passed. If the journal entry is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): transaction atomicity maintained. If the journal entry is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the expense system): idempotency check passed. If the journal entry is duplicate posted instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the expense system): account code valid. If the journal entry is rejected by gl instead, the journal entry is corrected and the step is repeated.

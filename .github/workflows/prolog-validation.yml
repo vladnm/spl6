@@ -1,0 +1,34 @@
+name: Prolog Validation
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install SWI-Prolog and Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y swi-prolog graphviz
+
+      - name: Run transition-signature audit
+        run: swipl -q -s scripts/transition_signature_audit.pl
+
+      - name: Run registry hygiene audit
+        run: swipl -q -s scripts/registry_hygiene_audit.pl
+
+      - name: Run full Prolog test suite
+        run: swipl -q -s tests/run_tests.pl
+
+      - name: Run benchmark guardrails
+        run: swipl -q -s scripts/benchmark_guardrails.pl

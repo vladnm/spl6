@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because its "returned for correction" loops involve the relevant parties sending the specific document back to the person responsible for fixing it (e.g., the supervisor sending the timesheet back to the employee), whereas Description A contains nonsensical loops involving unrelated departments and documents (e.g., a finance manager sending a purchase requisition to a procurement officer during a timesheet approval).

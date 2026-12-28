@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_conditions, incomplete_compliance_documents, correct),
+  outcome(partially_approved, multiple_vendor_categories_submitted, correct),
+  outcome(approval_failed_sync, erp_integration_timeout, retry),
+  outcome(approval_reverted, post_approval_fraud_check_failed, escalate),
+  outcome(approval_blocked, conflicting_vendor_record_locked, retry),
+  outcome(unauthorized_approval, insufficient_manager_permissions, abort)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(generated_incomplete, control_finding_data_missing, correct),
+  outcome(generated_duplicate, duplicate_report_check_failed, notify),
+  outcome(generated_wrong_template, template_mapping_valid, correct),
+  outcome(generated_unlinked, control_finding_reference_valid, correct),
+  outcome(blocked_permission_denied, auditor_authorization_valid, escalate),
+  outcome(generated_stale_data, erp_system_sync_current, retry)
+]).

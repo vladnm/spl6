@@ -1,0 +1,3 @@
+B
+
+Description B keeps the AR clerk as the customer's single point of contact, routing corrections and decision notices through them, whereas Description A has the customer oddly issuing "outcome notices" directly to the compliance officer and finance manager after onboarding is complete.

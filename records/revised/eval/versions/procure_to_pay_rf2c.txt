@@ -1,0 +1,43 @@
+Process: procure to pay
+
+1. The procurement officer generates the purchase requisition, using the procurement system.
+2. The procurement officer sends the purchase requisition to the finance manager, using the procurement system.
+3. The finance manager receives the purchase requisition from the procurement officer, using the erp system.
+4. The finance manager approves the purchase requisition, using the erp system.
+   - If returned for correction instead: the payroll officer sends the journal entry to the controller, using the payroll system; then the finance manager receives the payroll register from the payroll manager, using the payroll system; then the employee modifies the timesheet (based on the supervisor), using the hr system; then the hr clerk sends the timesheet to the hr manager, using the hr system; then the controller receives the journal entry from the payroll officer, using the ledger system; then it comes back to step 4 for a new decision.
+   - If declined instead: the treasurer generates the payroll run, using the banking system; then the gl accountant sends the trial balance to the controller, using the ledger system; then the cost center manager receives the purchase requisition decline notice from the finance manager, using the erp system; the case ends here.
+5. The procurement officer generates the purchase order (based on the purchase requisition), using the procurement system.
+6. The procurement officer sends the purchase order to the ap clerk, using the procurement system.
+7. The ap clerk receives the purchase order from the procurement officer, using the ap system.
+8. The vendor generates the vendor invoice.
+9. The vendor sends the vendor invoice to the ap clerk.
+10. The ap clerk receives the vendor invoice from the vendor, using the ap system.
+11. The receiving clerk generates the goods receipt, using the erp system.
+12. The receiving clerk sends the goods receipt to the ap clerk, using the erp system.
+13. The ap clerk receives the goods receipt from the receiving clerk, using the ap system.
+14. The ap clerk compares the purchase order (based on the goods receipt), using the ap system.
+15. The ap clerk compares the vendor invoice (based on the purchase order), using the ap system.
+16. The ap clerk generates the three way match (based on the vendor invoice), using the ap system.
+17. The ap clerk sends the three way match to the finance manager, using the ap system.
+18. The finance manager receives the three way match from the ap clerk, using the erp system.
+19. The finance manager approves the three way match, using the erp system.
+   - If returned for correction instead: the ar clerk sends the customer application to the finance manager, using the ar system; then the vendor receives the vendor contract decline notice from the vendor contract, using the vendor portal; then the finance manager modifies the vendor verification decline notice (based on the vendor verification), using the erp system; then the finance manager sends the customer verification decline notice to the ar clerk, using the ar system; then the procurement officer receives the purchase order decline notice from the finance manager, using the procurement system; then it comes back to step 19 for a new decision.
+   - If declined instead: the finance clerk generates the expense report, using the erp system; then the finance department sends the expense claim to the manager, using the expense system; then the customer receives the sales order decline notice from the sales manager, using the portal; the case ends here.
+20. The finance manager sends the three way match to the ap system, using the erp system.
+21. The ap system receives the three way match from the finance manager.
+22. The finance manager sends the customer verification to the ar clerk, using the ar system.
+23. The customer receives the kyc check decline notice from the compliance officer, using the ar system.
+24. The finance manager generates the customer application, using the ar system.
+25. The finance manager approves the vendor master record decline notice (based on the vendor master record), using the erp system.
+   - If returned for correction instead: the sales manager sends the sales order decline notice to the customer, using the crm; then the cost center manager receives the expense report from the expense claim, using the expense system; then the ar manager sends the customer receipt to the ar clerk, using the erp system; then the employee receives the expense claim, using the expense system; then the treasurer sends the reconciliation to the accountant, using the ledger system; then the customer receives the sales order from the sales clerk, using the portal; then the employee modifies the expense report, using the portal; then the cost center manager sends the expense report decline notice to the expense report, using the erp system; then the treasury analyst receives the payment run from the treasurer, using the banking system; then the employee sends the expense claim to the manager, using the expense system; then the finance manager receives the purchase order from the procurement officer, using the erp system; then the payroll officer sends the payroll run to the finance manager, using the payroll system; then the manager receives the expense claim from the finance department, using the expense system; then the customer modifies the payment decline notice (based on the payment), using the customer system; then it comes back to step 25 for a new decision.
+   - If declined instead: the employee generates the expense claim, using the expense system; then the ar clerk sends the payment decline notice to the customer, using the ar system; then the auditor receives the audit report, using the erp system; the case ends here.
+26. The accountant sends the financial statement to the finance manager, using the gl system.
+27. The hr clerk receives the timesheet from the supervisor, using the hr system.
+28. The ap system generates the payment (based on the three way match).
+29. The ap system sends the payment to the vendor.
+30. The vendor receives the payment from the ap system.
+31. The ap system generates the journal entry (based on the payment).
+32. The ap system sends the journal entry to the ledger system.
+33. The cost center manager generates the expense report, using the erp system.
+34. The finance manager sends the customer verification decline notice to the customer verification, using the ar system.
+35. The manager receives the timesheet from the employee, using the payroll system.

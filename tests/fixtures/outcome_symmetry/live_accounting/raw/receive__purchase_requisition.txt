@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_received, duplicate_check_failed, correct),
+  outcome(wrong_requisition_received, requisition_identity_mismatch, notify),
+  outcome(partially_received, completeness_check_failed, correct),
+  outcome(unauthorized_submission, sender_authorization_valid, escalate),
+  outcome(received_incomplete_data, mandatory_fields_present, correct),
+  outcome(system_rejected_entry, erp_validation_passed, retry)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misclassified, severity_rules_misapplied, correct),
+  outcome(orphaned, control_test_reference_missing, escalate),
+  outcome(incomplete, evidence_attachments_missing, correct),
+  outcome(mismatched, control_mapping_incorrect, correct),
+  outcome(stale, control_test_outdated, retry),
+  outcome(unauthorized, user_permission_insufficient, abort)
+])

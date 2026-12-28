@@ -1,0 +1,1 @@
+chain([action(pay10, generate, payroll_system, payroll_system, salary_payment, payroll_run, 'salary_payment:generated')])

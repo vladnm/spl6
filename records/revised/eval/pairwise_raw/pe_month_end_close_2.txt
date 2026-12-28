@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because returning the approved financial statement to the accountant already signals approval within the GL system, so B's separate "decision notice" adds a redundant handoff.

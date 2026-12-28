@@ -1,0 +1,2 @@
+B
+Description B adds a formal decision notice that tells the controller the CFO has approved the trial balance, which matches the documented sign-off trail organisations usually keep.

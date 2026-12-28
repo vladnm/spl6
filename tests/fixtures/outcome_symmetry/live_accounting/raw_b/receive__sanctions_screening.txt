@@ -1,0 +1,1 @@
+outcomes([outcome(wrong_entity_matched,entity_identity_verified,escalate),outcome(false_positive_flagged,match_accuracy_verified,correct),outcome(incomplete_screening_data,data_completeness_checked,notify),outcome(stale_watchlist_version,watchlist_up_to_date,escalate),outcome(true_positive_hit,no_sanctions_hit,escalate),outcome(audit_log_failure,audit_trail_recorded,retry)])

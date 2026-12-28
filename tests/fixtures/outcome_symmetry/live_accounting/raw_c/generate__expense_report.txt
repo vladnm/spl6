@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, recipient_mismatch, correct),
+  outcome(incomplete, missing_receipts, correct),
+  outcome(unauthorized, permission_check, escalate),
+  outcome(delayed, portal_timeout, retry),
+  outcome(misclassified, wrong_expense_category, correct),
+  outcome(orphaned, finance_clerk_unavailable, notify)
+])

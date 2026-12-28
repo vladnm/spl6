@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_recipient, recipient_address_incorrect, correct),
+  outcome(duplicate_sent, duplicate_submission_not_checked, notify),
+  outcome(sent_incomplete, required_fields_missing, correct),
+  outcome(rejected_by_recipient, approval_reference_invalid, escalate),
+  outcome(delayed_delivery, network_congestion, retry),
+  outcome(sent_without_authorization, approval_step_skipped, abort)
+]).

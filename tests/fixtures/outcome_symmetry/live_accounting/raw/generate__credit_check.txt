@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_generated, existing_check_absent, abort),
+outcome(stale_data_used, customer_data_refreshed, correct),
+outcome(wrong_order_linked, correct_order_reference, correct),
+outcome(incomplete_bureau_data, bureau_response_complete, retry),
+outcome(generated_on_hold_account, account_not_on_hold, escalate),
+outcome(delayed_generation, within_sla_time, notify)
+])

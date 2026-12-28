@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly routes communications involving the vendor through the vendor portal (the system the vendor actually uses) rather than the internal ERP or bank verification systems, and it includes the necessary intermediate steps where the procurement officer relays the application back to the vendor during the correction loop.

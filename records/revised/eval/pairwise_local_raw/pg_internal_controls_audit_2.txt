@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes the standard administrative step of notifying the auditor of the approval decision (steps 18-20) before the report is escalated to the next level of management, which is a common requirement in formal audit workflows to ensure the preparer is aware of the status.

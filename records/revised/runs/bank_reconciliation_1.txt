@@ -1,0 +1,36 @@
+```prolog
+chain([
+  action(br1,authenticate,accountant,banking_system,banking_system,accountant,'banking_system:authenticated'),
+  action(br2,generate,banking_system,banking_system,bank_statement,accountant,'bank_statement:generated'),
+  action(br3,send,banking_system,banking_system,bank_statement,accountant,'bank_statement:sent'),
+  action(br4,receive,accountant,banking_system,bank_statement,banking_system,'bank_statement:received'),
+  action(br5,authenticate,accountant,ledger_system,ledger_system,accountant,'ledger_system:authenticated'),
+  action(br6,request,accountant,ledger_system,ledger_record,ledger_system,'ledger_record:requested'),
+  action(br7,generate,ledger_system,ledger_system,ledger_record,accountant,'ledger_record:generated'),
+  action(br8,send,ledger_system,ledger_system,ledger_record,accountant,'ledger_record:sent'),
+  action(br9,receive,accountant,ledger_system,ledger_record,ledger_system,'ledger_record:received'),
+  action(br10,compare,accountant,ledger_system,bank_statement,ledger_record,'bank_statement:compared_to_ledger'),
+  action(br11,detect,accountant,ledger_system,discrepancy,bank_statement,'discrepancy:detected'),
+  action(br12,record,accountant,ledger_system,discrepancy,accountant,'discrepancy:recorded'),
+  action(br13,resolve,accountant,ledger_system,discrepancy,accountant,'discrepancy:resolved'),
+  action(br14,generate,accountant,ledger_system,reconciliation,bank_statement,'reconciliation:generated'),
+  action(br15,send,accountant,ledger_system,reconciliation,treasurer,'reconciliation:sent'),
+  action(br16,receive,treasurer,ledger_system,reconciliation,accountant,'reconciliation:received'),
+  action(br17,review,treasurer,ledger_system,reconciliation,accountant,'reconciliation:reviewed'),
+  action(br18,approve,treasurer,ledger_system,reconciliation,accountant,'reconciliation:approved'),
+  action(br19,send,treasurer,ledger_system,reconciliation,accountant,'reconciliation:sent'),
+  action(br20,receive,accountant,ledger_system,reconciliation,treasurer,'reconciliation:received'),
+  action(br21,archive,accountant,ledger_system,reconciliation,accountant,'reconciliation:archived'),
+  action(br22,archive,accountant,ledger_system,bank_statement,accountant,'bank_statement:archived')
+]).
+entities([
+  accountant-individual_person,
+  treasurer-individual_person,
+  banking_system-system_component,
+  ledger_system-system_component,
+  bank_statement-artifact,
+  ledger_record-artifact,
+  reconciliation-artifact,
+  discrepancy-artifact
+]).
+```

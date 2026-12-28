@@ -1,0 +1,1 @@
+chain([action(gl4,generate,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:posted')])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(true_positive_match, vendor_matches_sanctions_list, escalate),
+  outcome(false_positive_match, match_threshold_miscalibrated, correct),
+  outcome(stale_watchlist_data, sanctions_list_not_updated, escalate),
+  outcome(incomplete_screening, vendor_application_data_incomplete, correct),
+  outcome(unlinked_record, vendor_application_reference_missing, correct),
+  outcome(unauthorized_generation, user_permissions_insufficient, abort)
+]).

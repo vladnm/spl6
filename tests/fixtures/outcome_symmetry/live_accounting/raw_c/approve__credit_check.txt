@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_wrong_customer, customer_record_mismatch, correct),
+outcome(stale_approval, credit_data_outdated, retry),
+outcome(approved_over_limit, credit_limit_exceeded, escalate),
+outcome(system_timeout, erp_system_unresponsive, retry),
+outcome(locked_record, concurrent_modification, retry),
+outcome(approval_reversed, downstream_validation_failed, notify)
+])

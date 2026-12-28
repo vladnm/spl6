@@ -1,0 +1,159 @@
+You are an experienced ontology engineer. Custody of an object passing between two parties has three grades:
+held: a party holds, owns or keeps the object;
+between: the object has been released by the giver and not yet accepted by the receiver (offered to them, or in transit, being delivered or dispatched);
+released: a party no longer holds the object (released, returned, surrendered, disposed of).
+
+Below are terms from published vocabularies, each with the grade its name was matched to and its definition. For each term, answer yes if the term, as defined, can state that grade of an object's custody, and no otherwise.
+
+Answer with exactly one line per term, in the same order, and nothing else:
+<profile><TAB><grade><TAB><term><TAB>yes|no
+Then a line containing only END.
+
+TERMS (profile, grade, term, kind, definition)
+schemaorg	between	AggregateOffer	class	When a single product is associated with multiple offers (for example, the same pair of shoes is offered by different merchants), then AggregateOffer can be used.\n\nNote: AggregateOffers are normally expected to associa
+schemaorg	between	DeliveryChargeSpecification	class	The price for the delivery of an offer using a particular delivery method.
+schemaorg	between	DeliveryEvent	class	An event involving the delivery of an item.
+schemaorg	between	DeliveryMethod	class	A delivery method is a standardized procedure for transferring the product or service to the destination of fulfillment chosen by the customer. Delivery methods are characterized by the means of transportation used, and 
+schemaorg	between	DeliveryTimeSettings	class	A DeliveryTimeSettings represents re-usable pieces of shipping information, relating to timing. It is designed for publication on an URL that may be referenced via the [[shippingSettingsLink]] property of an [[OfferShipp
+schemaorg	between	FulfillmentTypeDelivery	individual	Fulfillment to a customer selected address.
+schemaorg	between	FulfillmentTypeScheduledDelivery	individual	Fulfillment to a customer selected address after scheduling with the customer.
+schemaorg	between	LockerDelivery	individual	A DeliveryMethod in which an item is made available via locker.
+schemaorg	between	Offer	class	An offer to transfer some rights to an item or to provide a service — for example, an offer to sell tickets to an event, to rent the DVD of a movie, to stream a TV show over the internet, to repair a motorcycle, or to lo
+schemaorg	between	OfferCatalog	class	An OfferCatalog is an ItemList that contains related Offers and/or further OfferCatalogs that are offeredBy the same provider.
+schemaorg	between	OfferForLease	class	An [[OfferForLease]] in Schema.org represents an [[Offer]] to lease out something, i.e. an [[Offer]] whose [[businessFunction]] is [lease out](http://purl.org/goodrelations/v1#LeaseOut.). See [Good Relations](https://en.
+schemaorg	between	OfferForPurchase	class	An [[OfferForPurchase]] in Schema.org represents an [[Offer]] to sell something, i.e. an [[Offer]] whose [[businessFunction]] is [sell](http://purl.org/goodrelations/v1#Sell.). See [Good Relations](https://en.wikipedia.o
+schemaorg	between	OfferItemCondition	class	A list of possible conditions for the item.
+schemaorg	between	OfferShippingDetails	class	OfferShippingDetails represents information about shipping destinations.  Multiple of these entities can be used to represent different shipping rates for different destinations:  One entity for Alaska/Hawaii. A differen
+schemaorg	between	OrderDelivered	individual	OrderStatus representing successful delivery of an order.
+schemaorg	between	OrderInTransit	individual	OrderStatus representing that an order is in transit.
+schemaorg	between	OriginalShippingFees	individual	Specifies that the customer must pay the original shipping costs when returning a product.
+schemaorg	between	ParcelDelivery	class	The delivery of a parcel either via the postal service or a commercial service.
+schemaorg	between	ReservationPending	individual	The status of a reservation when a request has been sent, but not confirmed.
+schemaorg	between	ReturnShippingFees	individual	Specifies that the customer must pay the return shipping costs when returning a product.
+schemaorg	between	ShippingConditions	class	ShippingConditions represent a set of constraints and information about the conditions of shipping a product. Such conditions may apply to only a subset of the products being shipped, depending on aspects of the product 
+schemaorg	between	ShippingDeliveryTime	class	ShippingDeliveryTime provides various pieces of information about delivery times for shipping.
+schemaorg	between	ShippingRateSettings	class	A ShippingRateSettings represents re-usable pieces of shipping information. It is designed for publication on an URL that may be referenced via the [[shippingSettingsLink]] property of an [[OfferShippingDetails]]. Severa
+schemaorg	between	ShippingService	class	ShippingService represents the criteria used to determine if and how an offer could be shipped to a customer.
+schemaorg	between	TierBenefitLoyaltyShipping	individual	Benefit of the tier is a members-only shipping price or speed (for example free shipping or 1-day shipping).
+schemaorg	between	TransitMap	individual	A transit map.
+schemaorg	between	acceptedOffer	property	The offer(s) -- e.g., product, quantity and price combinations -- included in the order.
+schemaorg	between	appliesToDeliveryMethod	property	The delivery method(s) to which the delivery charge or payment charge specification applies.
+schemaorg	between	availableDeliveryMethod	property	The delivery method(s) available for this offer.
+schemaorg	between	customerRemorseReturnShippingFeesAmount	property	The amount of shipping costs if a product is returned due to customer remorse. Applicable when property [[customerRemorseReturnFees]] equals [[ReturnShippingFees]].
+schemaorg	between	deliveryAddress	property	Destination address.
+schemaorg	between	deliveryLeadTime	property	The typical delay between the receipt of the order and the goods either leaving the warehouse or being prepared for pickup, in case the delivery method is on site pickup.
+schemaorg	between	deliveryMethod	property	A sub property of instrument. The method of delivery.
+schemaorg	between	deliveryStatus	property	New entry added as the package passes through each leg of its journey (from shipment to final delivery).
+schemaorg	between	deliveryTime	property	The total delay between the receipt of the order and the goods reaching the final customer.
+schemaorg	between	freeShippingThreshold	property	A monetary value above (or at) which the shipping rate becomes free. Intended to be used via an [[OfferShippingDetails]] with [[shippingSettingsLink]] matching this [[ShippingRateSettings]].
+schemaorg	between	hasDeliveryMethod	property	Method used for delivery or shipping.
+schemaorg	between	hasOfferCatalog	property	Indicates an OfferCatalog listing for this Organization, Person, or Service.
+schemaorg	between	hasParticipationOffer	property	An offer to participate in the event, for example, Call for Proposals, Call for Speakers, or Call for Performers.
+schemaorg	between	hasShippingService	property	Specification of a shipping service offered by the organization.
+schemaorg	between	hasSponsorshipOffer	property	An offer to sponsor the event, for example, Sponsorship Prospectus, Sponsorship Opportunities, or Sponsor Packages.
+schemaorg	between	inStoreReturnsOffered	property	Are in-store returns offered? (For more advanced return methods use the [[returnMethod]] property.)
+schemaorg	between	itemDefectReturnShippingFeesAmount	property	Amount of shipping costs for defect product returns. Applicable when property [[itemDefectReturnFees]] equals [[ReturnShippingFees]].
+schemaorg	between	itemOffered	property	An item being offered (or demanded). The transactional nature of the offer or demand is documented using [[businessFunction]], e.g. sell, lease etc. While several common expected types are listed explicitly in this defin
+schemaorg	between	itemShipped	property	Item(s) being shipped.
+schemaorg	between	makesOffer	property	A pointer to products or services offered by the organization or person.
+schemaorg	between	offerCount	property	The number of offers for the product.
+schemaorg	between	offeredBy	property	A pointer to the organization or person making the offer.
+schemaorg	between	offers	property	An offer to provide this item&#x2014;for example, an offer to sell a product, rent the DVD of a movie, perform a service, or give away tickets to an event. Use [[businessFunction]] to indicate the kind of transaction off
+schemaorg	between	offersPrescriptionByMail	property	Whether prescriptions can be delivered by mail.
+schemaorg	between	orderDelivery	property	The delivery of the parcel related to this order or order item.
+schemaorg	between	returnShippingFeesAmount	property	Amount of shipping costs for product returns (for any reason). Applicable when property [[returnFees]] equals [[ReturnShippingFees]].
+schemaorg	between	shippingConditions	property	The conditions (constraints, price) applicable to the [[ShippingService]].
+schemaorg	between	shippingDestination	property	indicates (possibly multiple) shipping destinations. These can be defined in several ways, e.g. postalCode ranges.
+schemaorg	between	shippingDetails	property	Indicates information about the shipping policies and options associated with an [[Offer]].
+schemaorg	between	shippingLabel	property	Label to match an [[OfferShippingDetails]] with a [[ShippingRateSettings]] (within the context of a [[shippingSettingsLink]] cross-reference).
+schemaorg	between	shippingOrigin	property	Indicates the origin of a shipment, i.e. where it should be coming from.
+schemaorg	between	shippingRate	property	The shipping rate is the cost of shipping to the specified destination. Typically, the maxValue and currency values (of the [[MonetaryAmount]]) are most appropriate.
+schemaorg	between	shippingSettingsLink	property	Link to a page containing [[ShippingRateSettings]] and [[DeliveryTimeSettings]] details.
+schemaorg	between	transitTime	property	The typical delay the order has been sent for delivery and the goods reach the final customer.  In the context of [[ShippingDeliveryTime]], use the [[QuantitativeValue]]. Typical properties: minValue, maxValue, unitCode 
+schemaorg	between	transitTimeLabel	property	Label to match an [[OfferShippingDetails]] with a [[DeliveryTimeSettings]] (within the context of a [[shippingSettingsLink]] cross-reference).
+schemaorg	held	IncentiveStatusOnHold	individual	This incentive is currently active, but may not be accepting new applicants (e.g. max number of redemptions reached for a year)
+schemaorg	held	KeepProduct	individual	Specifies that the consumer can keep the product, even when receiving a refund or store credit.
+schemaorg	held	OwnershipInfo	class	A structured value providing information about when a certain organization or person owned a certain product.
+schemaorg	held	ReservationHold	individual	The status of a reservation on hold pending an update like credit card number or flight changes.
+schemaorg	held	copyrightHolder	property	The party holding the legal copyright to the CreativeWork.
+schemaorg	held	holdingArchive	property	[[ArchiveOrganization]] that holds, keeps or maintains the [[ArchiveComponent]].
+schemaorg	held	numberOfPreviousOwners	property	The number of owners of the vehicle, including the current one.\n\nTypical unit code(s): C62.
+schemaorg	held	ownedFrom	property	The date and time of obtaining the product.
+schemaorg	held	ownedThrough	property	The date and time of giving up ownership on the product.
+schemaorg	held	owner	property	A person or organization who owns this Thing.
+schemaorg	held	ownershipFundingInfo	property	For an [[Organization]] (often but not necessarily a [[NewsMediaOrganization]]), a description of organizational ownership structure; funding and grants. In a news/media setting, this is with particular reference to edit
+schemaorg	held	owns	property	Things owned by the organization or person.
+schemaorg	released	AlbumRelease	individual	AlbumRelease.
+schemaorg	released	BroadcastRelease	individual	BroadcastRelease.
+schemaorg	released	EPRelease	individual	EPRelease.
+schemaorg	released	FreeReturn	individual	Specifies that product returns are free of charge for the customer.
+schemaorg	released	MerchantReturnEnumeration	class	Enumerates several kinds of product return policies.
+schemaorg	released	MerchantReturnFiniteReturnWindow	individual	Specifies that there is a finite window for product returns.
+schemaorg	released	MerchantReturnNotPermitted	individual	Specifies that product returns are not permitted.
+schemaorg	released	MerchantReturnPolicy	class	A MerchantReturnPolicy provides information about product return policies associated with an [[Organization]], [[Product]], or [[Offer]].
+schemaorg	released	MerchantReturnPolicySeasonalOverride	class	A seasonal override of a return policy, for example used for holidays.
+schemaorg	released	MerchantReturnUnlimitedWindow	individual	Specifies that there is an unlimited window for product returns.
+schemaorg	released	MerchantReturnUnspecified	individual	Specifies that a product return policy is not provided.
+schemaorg	released	MusicAlbumReleaseType	class	The kind of release which this album is: single, EP or album.
+schemaorg	released	MusicRelease	class	A MusicRelease is a specific release of a music album.
+schemaorg	released	MusicReleaseFormatType	class	Format of this release (the type of recording media used, i.e. compact disc, digital media, LP, etc.).
+schemaorg	released	OrderReturned	individual	OrderStatus representing that an order has been returned.
+schemaorg	released	ProductReturnEnumeration	class	ProductReturnEnumeration enumerates several kinds of product return policy. Note that this structure may not capture all aspects of the policy.
+schemaorg	released	ProductReturnFiniteReturnWindow	individual	ProductReturnFiniteReturnWindow: there is a finite window for product returns.
+schemaorg	released	ProductReturnNotPermitted	individual	ProductReturnNotPermitted: product returns are not permitted.
+schemaorg	released	ProductReturnPolicy	class	A ProductReturnPolicy provides information about product return policies associated with an [[Organization]] or [[Product]].
+schemaorg	released	ProductReturnUnlimitedWindow	individual	ProductReturnUnlimitedWindow: there is an unlimited window for product returns.
+schemaorg	released	ProductReturnUnspecified	individual	ProductReturnUnspecified: a product return policy is not specified here.
+schemaorg	released	ReturnAction	class	The act of returning to the origin that which was previously received (concrete objects) or taken (ownership).
+schemaorg	released	ReturnAtKiosk	individual	Specifies that product returns must be made at a kiosk.
+schemaorg	released	ReturnByMail	individual	Specifies that product returns must be done by mail.
+schemaorg	released	ReturnFeesCustomerResponsibility	individual	Specifies that product returns must be paid for, and are the responsibility of, the customer.
+schemaorg	released	ReturnFeesEnumeration	class	Enumerates several kinds of policies for product return fees.
+schemaorg	released	ReturnInStore	individual	Specifies that product returns must be made in a store.
+schemaorg	released	ReturnLabelCustomerResponsibility	individual	Indicated that creating a return label is the responsibility of the customer.
+schemaorg	released	ReturnLabelDownloadAndPrint	individual	Indicated that a return label must be downloaded and printed by the customer.
+schemaorg	released	ReturnLabelInBox	individual	Specifies that a return label will be provided by the seller in the shipping box.
+schemaorg	released	ReturnLabelSourceEnumeration	class	Enumerates several types of return labels for product returns.
+schemaorg	released	ReturnMethodEnumeration	class	Enumerates several types of product return methods.
+schemaorg	released	ReturnShippingFees	individual	Specifies that the customer must pay the return shipping costs when returning a product.
+schemaorg	released	SingleRelease	individual	SingleRelease.
+schemaorg	released	TierBenefitLoyaltyReturns	individual	Benefit of the tier is members-only returns, for example free unlimited returns.
+schemaorg	released	albumRelease	property	A release of this album.
+schemaorg	released	albumReleaseType	property	The kind of release which this album is: single, EP or album.
+schemaorg	released	customerRemorseReturnFees	property	The type of return fees if the product is returned due to customer remorse.
+schemaorg	released	customerRemorseReturnLabelSource	property	The method (from an enumeration) by which the customer obtains a return shipping label for a product returned due to customer remorse.
+schemaorg	released	customerRemorseReturnShippingFeesAmount	property	The amount of shipping costs if a product is returned due to customer remorse. Applicable when property [[customerRemorseReturnFees]] equals [[ReturnShippingFees]].
+schemaorg	released	hasMerchantReturnPolicy	property	Specifies a MerchantReturnPolicy that may be applicable.
+schemaorg	released	hasProductReturnPolicy	property	Indicates a ProductReturnPolicy that may be applicable.
+schemaorg	released	inStoreReturnsOffered	property	Are in-store returns offered? (For more advanced return methods use the [[returnMethod]] property.)
+schemaorg	released	itemDefectReturnFees	property	The type of return fees for returns of defect products.
+schemaorg	released	itemDefectReturnLabelSource	property	The method (from an enumeration) by which the customer obtains a return shipping label for a defect product.
+schemaorg	released	itemDefectReturnShippingFeesAmount	property	Amount of shipping costs for defect product returns. Applicable when property [[itemDefectReturnFees]] equals [[ReturnShippingFees]].
+schemaorg	released	merchantReturnDays	property	Specifies either a fixed return date or the number of days (from the delivery date) that a product can be returned. Used when the [[returnPolicyCategory]] property is specified as [[MerchantReturnFiniteReturnWindow]].
+schemaorg	released	merchantReturnLink	property	Specifies a Web page or service by URL, for product returns.
+schemaorg	released	musicReleaseFormat	property	Format of this release (the type of recording media used, i.e. compact disc, digital media, LP, etc.).
+schemaorg	released	productReturnDays	property	The productReturnDays property indicates the number of days (from purchase) within which relevant product return policy is applicable.
+schemaorg	released	productReturnLink	property	Indicates a Web page or service by URL, for product return.
+schemaorg	released	releaseDate	property	The release date of a product or product model. This can be used to distinguish the exact variant of a product.
+schemaorg	released	releaseNotes	property	Description of what changed in this version.
+schemaorg	released	releaseOf	property	The album this is a release of.
+schemaorg	released	releasedEvent	property	The place and time the release was issued, expressed as a PublicationEvent.
+schemaorg	released	returnFees	property	The type of return fees for purchased products (for any return reason).
+schemaorg	released	returnLabelSource	property	The method (from an enumeration) by which the customer obtains a return shipping label for a product returned for any reason.
+schemaorg	released	returnMethod	property	The type of return method offered, specified from an enumeration.
+schemaorg	released	returnPolicyCategory	property	Specifies an applicable return policy (from an enumeration).
+schemaorg	released	returnPolicyCountry	property	The country where the product has to be sent to for returns, for example "Ireland" using the [[name]] property of [[Country]]. You can also provide the two-letter [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org
+schemaorg	released	returnPolicySeasonalOverride	property	Seasonal override of a return policy.
+schemaorg	released	returnShippingFeesAmount	property	Amount of shipping costs for product returns (for any reason). Applicable when property [[returnFees]] equals [[ReturnShippingFees]].
+odrl	between	Offer	class	A Policy that proposes a Rule over an Asset from an assigner.
+odrl	between	deliveryChannel	individual	The delivery channel used for exercising the action of the Rule.
+dpv	between	ContractOffered	class	Status representing contract has been offered to a party or to parties for reviewing and signing
+dpv	between	DeliveryOfGoods	class	Purposes associated with delivering goods and services requested or asked by consumer
+dpv	between	LegalObligationPending	class	Status where the legal obligation has not been started
+dpv	between	OfferContract	class	Control for offering a contract
+dpv	between	OfficialAuthorityExercisePending	class	Status where the official authority has not been exercised
+dpv	between	PublicInterestPending	class	Status where the public interest activity has not started
+dpv	between	VitalInterestPending	class	Status where the vital interest activity has not started
+dpv	held	PrivatelyOwnedPublicSpace	class	A space that is privately owned but which is accessible and usable by the public - whether freely or through a process which is open to all members of the public e.g. hotel lobby, shopping mall atriums
+dpv	held	PrivatelyOwnedSpace	class	A place that is privately owned e.g. offices, malls
+dpv	held	PubliclyOwnedSpace	class	A space that is owned by the public e.g. national parks, forests

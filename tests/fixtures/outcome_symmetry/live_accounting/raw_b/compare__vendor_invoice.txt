@@ -1,0 +1,8 @@
+outcomes([
+  outcome(quantity_mismatch, quantities_match, correct),
+  outcome(price_variance, unit_price_within_tolerance, escalate),
+  outcome(po_not_found, purchase_order_exists, notify),
+  outcome(po_already_closed, po_open_for_invoicing, escalate),
+  outcome(vendor_mismatch, vendor_matches_po, correct),
+  outcome(goods_receipt_missing, goods_receipt_exists, retry)
+])

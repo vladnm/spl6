@@ -1,0 +1,11 @@
+chain([
+  action(gl1,generate,subledger_system,subledger_system,journal_entry,transaction_data,'journal_entry:generated'),
+  action(gl2,send,subledger_system,subledger_system,journal_entry,gl_accountant,'journal_entry:sent_for_review'),
+  action(gl3,receive,gl_accountant,ledger_system,journal_entry,subledger_system,'journal_entry:received'),
+  action(gl4,review,gl_accountant,ledger_system,journal_entry,subledger_system,'journal_entry:reviewed'),
+  action(gl5,record,gl_accountant,ledger_system,journal_entry,subledger_system,'journal_entry:posted'),
+  action(gl6,generate,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:generated'),
+  action(gl7,compare,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:posting_matched'),
+  action(gl8,modify,gl_accountant,ledger_system,ledger_account,journal_entry,'ledger_account:adjusted'),
+  action(gl9,generate,gl_accountant,ledger_system,trial_balance,ledger_account,'trial_balance:generated'),
+  action(gl10,compare,gl_accountant,ledger_system,trial_balance,ledger_account,'trial_

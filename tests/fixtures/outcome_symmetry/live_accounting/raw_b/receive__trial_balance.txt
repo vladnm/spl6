@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_incomplete, all_accounts_included, correct),
+outcome(received_with_mismatched_totals, debits_equal_credits, escalate),
+outcome(received_wrong_period, correct_period_reference, correct),
+outcome(received_unauthorized, sender_authorized, escalate),
+outcome(received_wrong_format, compatible_file_format, retry),
+outcome(received_late, within_deadline, notify)
+])

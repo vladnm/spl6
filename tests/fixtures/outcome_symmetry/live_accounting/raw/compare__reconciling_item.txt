@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_match, non_unique_key, escalate),
+  outcome(partial_match, incomplete_ledger_data, correct),
+  outcome(stale_data, ledger_record_outdated, retry),
+  outcome(mismatched_currency, currency_code_inconsistent, correct),
+  outcome(unauthorized_access, insufficient_permissions, abort),
+  outcome(timeout, ledger_system_unresponsive, retry)
+]).

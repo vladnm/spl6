@@ -1,0 +1,2 @@
+B
+Description B keeps each actor on their own system (for example, the customer uses the portal rather than the CRM), routes sales-order corrections back through the sales clerk, and issues explicit decision notices after approvals, while A has unrealistic touches like the customer editing orders directly in the CRM and a stray "delivery note outcome notice" sent from the controller to the warehouse clerk.

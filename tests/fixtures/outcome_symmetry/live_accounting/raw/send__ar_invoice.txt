@@ -1,0 +1,1 @@
+outcomes([outcome(wrong_recipient, customer_contact_valid, correct), outcome(duplicate_sent, idempotency_check, correct), outcome(rejected_format, format_compliant, correct), outcome(delayed_delivery, network_available, retry), outcome(blocked_by_filter, spam_filter_cleared, escalate), outcome(sent_incomplete, attachment_complete, correct)])

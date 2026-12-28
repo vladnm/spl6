@@ -1,0 +1,8 @@
+outcomes([
+outcome(out_of_balance, debit_credit_mismatch, correct),
+outcome(partially_tied_out, subset_accounts_matched, correct),
+outcome(mapping_mismatch, account_code_misalignment, correct),
+outcome(stale_comparison, ledger_account_not_refreshed, retry),
+outcome(system_unavailable, ledger_system_timeout, retry),
+outcome(access_denied, insufficient_permissions, escalate)
+])

@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it includes the generation and distribution of decision notices (such as timesheet and payroll register approvals) to relevant parties, which is a standard requirement for audit trails and employee communication in actual payroll processes, whereas Description B omits these critical communication steps.

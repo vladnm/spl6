@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_receipt, receipt_already_recorded, correct),
+outcome(misattributed_employee, employee_identity_verified, correct),
+outcome(illegible_receipt, image_quality_sufficient, notify),
+outcome(incomplete_data, required_fields_present, correct),
+outcome(policy_violation, expense_within_policy, escalate),
+outcome(currency_mismatch, currency_supported, correct)
+])

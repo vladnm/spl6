@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_exception, discrepancy_within_tolerance, notify),
+  outcome(stale_version, data_unchanged_since_review, retry),
+  outcome(record_locked, record_not_locked, retry),
+  outcome(duplicate_approval, not_already_approved, abort),
+  outcome(unauthorized_actor, treasurer_has_permission, escalate),
+  outcome(system_error, ledger_system_available, retry)
+]).

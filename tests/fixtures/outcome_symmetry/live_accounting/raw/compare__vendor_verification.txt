@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_tax_id, tax_id_fields_differ, correct),
+  outcome(stale_data_compared, vendor_record_not_synced, retry),
+  outcome(duplicate_vendor_detected, multiple_vendor_records_exist, escalate),
+  outcome(form_expired, tax_form_validity_lapsed, notify),
+  outcome(comparison_blocked, erp_access_permissions_insufficient, escalate),
+  outcome(partial_match_only, optional_fields_missing_on_form, correct)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+outcome(unauthorized_generation, actor_lacks_permission, escalate),
+outcome(incomplete_record, verification_data_incomplete, correct),
+outcome(mismatched_identity, verification_identity_mismatch, escalate),
+outcome(stale_verification_used, verification_expired, retry),
+outcome(orphaned_record, verification_reference_missing, abort),
+outcome(partial_generation, system_interrupted_midprocess, correct)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(rejected_out_of_balance, debit_credit_balance, correct),
+outcome(posted_wrong_period, period_open, correct),
+outcome(schema_validation_failed, data_format_compliant, correct),
+outcome(held_in_suspense, account_mapping_valid, escalate),
+outcome(partial_post, line_items_valid, correct),
+outcome(currency_mismatch, exchange_rate_available, correct)
+])

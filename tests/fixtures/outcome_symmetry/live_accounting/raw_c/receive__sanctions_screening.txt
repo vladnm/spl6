@@ -1,0 +1,8 @@
+outcomes([
+outcome(true_positive_hit, match_confirmed, escalate),
+outcome(false_positive_flag, list_version_current, correct),
+outcome(entity_mismatch, counterparty_identity_verified, escalate),
+outcome(stale_screening_data, screening_list_updated, correct),
+outcome(incomplete_record, required_fields_present, retry),
+outcome(unauthorized_sender, sender_identity_verified, abort)
+])

@@ -1,0 +1,2 @@
+A
+Description A conveys each approval by passing the approved document itself to the next person, whereas B adds a separate "decision notice" after every approval even though the approved item is sent anyway, which is redundant and less like how real organisations work.

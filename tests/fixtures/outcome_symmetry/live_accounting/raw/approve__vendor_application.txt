@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_conditions, conditional_compliance_required, notify),
+  outcome(duplicate_vendor_detected, vendor_uniqueness_check_failed, escalate),
+  outcome(approval_reverted, post_approval_audit_flagged, escalate),
+  outcome(partially_approved, incomplete_document_set, correct),
+  outcome(approval_stalled, erp_system_timeout, retry),
+  outcome(approval_blocked, procurement_officer_authorization_missing, abort)
+]).

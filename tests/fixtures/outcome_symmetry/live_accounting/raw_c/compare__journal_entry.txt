@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misposted, account_mismatch, correct),
+  outcome(rejected_period_closed, period_closed, escalate),
+  outcome(partially_matched, incomplete_offset, retry),
+  outcome(processing_failed, system_unavailable, retry),
+  outcome(pending_approval, approval_required, notify),
+  outcome(blocked, account_inactive, abort)
+])

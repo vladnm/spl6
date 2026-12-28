@@ -1,0 +1,1 @@
+chain([action(a1, generate, procurement_officer, erp_system, vendor_verification, vendor_application, 'vendor_verification:generated')])

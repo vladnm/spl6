@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete, missing_hours_data, correct),
+  outcome(unauthorized, insufficient_permissions, escalate),
+  outcome(delayed, system_overload, retry),
+  outcome(misrouted, wrong_recipient_address, correct),
+  outcome(overwritten, existing_timesheet_conflict, escalate),
+  outcome(rejected, validation_rules_violated, notify)
+])

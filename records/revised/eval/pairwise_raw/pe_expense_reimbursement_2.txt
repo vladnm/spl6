@@ -1,0 +1,2 @@
+A
+Description A already notifies the employee of the manager's approval, whereas B adds redundant "decision notice" documents on top of that notification and has finance report to the manager rather than the employee, which is extra paperwork real expense systems typically don't generate.

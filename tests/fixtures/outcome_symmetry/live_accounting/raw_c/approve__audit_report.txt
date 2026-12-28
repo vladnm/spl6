@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_exceptions, exceptions_noted, correct),
+outcome(locked_for_editing, concurrent_modification, retry),
+outcome(unauthorized_approval, insufficient_permissions, escalate),
+outcome(stale_version, version_mismatch, retry),
+outcome(missing_auditor_signoff, auditor_signoff_missing, notify),
+outcome(system_error, erp_connection_failure, abort)
+])

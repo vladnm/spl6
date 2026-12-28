@@ -1,0 +1,3 @@
+B
+
+Description B closes the feedback loops: each approver tells the person who submitted the report what was decided, which matches how real approval workflows usually communicate outcomes.

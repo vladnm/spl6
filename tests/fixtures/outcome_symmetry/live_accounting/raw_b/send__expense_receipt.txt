@@ -1,0 +1,1 @@
+outcomes([outcome(misrouted, recipient_address_valid, correct), outcome(rejected_format, file_format_supported, correct), outcome(redacted, data_integrity_preserved, escalate), outcome(partially_sent, attachment_complete, retry), outcome(flagged_duplicate_policy, submission_uniqueness, notify), outcome(quarantined, security_scan_passed, escalate)]).

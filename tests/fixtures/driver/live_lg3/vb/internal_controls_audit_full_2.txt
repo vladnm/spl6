@@ -1,0 +1,1 @@
+chain([action(a1,generate,auditor,erp_system,control_sample,unknown,'control_sample:generated'),action(a2,send,erp_system,erp_system,control_sample,auditor,'control_sample:sent')])

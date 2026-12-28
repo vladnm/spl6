@@ -1,0 +1,8 @@
+outcomes([
+  outcome(fraudulent, identity_verification_failed, escalate),
+  outcome(unlinked, counterpart_reference_missing, correct),
+  outcome(mismatched, name_match_failed, notify),
+  outcome(pending_approval, approval_workflow_triggered, notify),
+  outcome(unencrypted, encryption_service_unavailable, escalate),
+  outcome(incomplete, mandatory_fields_missing, correct)
+])

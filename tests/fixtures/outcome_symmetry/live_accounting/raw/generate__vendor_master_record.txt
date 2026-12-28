@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_record_created, duplicate_check_failed, correct),
+  outcome(created_with_missing_fields, mandatory_fields_incomplete, correct),
+  outcome(created_unauthorized, approval_workflow_bypassed, escalate),
+  outcome(created_with_incorrect_bank_details, bank_data_validation_failed, correct),
+  outcome(pending_approval, approval_workflow_required, notify),
+  outcome(created_noncompliant_tax_data, tax_id_validation_failed, correct)
+]).

@@ -1,0 +1,3 @@
+A
+
+Description A describes a logical and consistent workflow for a month-end close, whereas Description B contains a nonsensical "correction" loop involving unrelated departments (HR, AP, AR, Procurement) and systems that have no place in a standard financial reporting approval process.

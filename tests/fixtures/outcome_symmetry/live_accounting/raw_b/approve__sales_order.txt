@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_wrong_customer, credit_check_mismatched_order, correct),
+outcome(partial_credit_approved, credit_limit_insufficient, escalate),
+outcome(approval_timeout, credit_check_service_unavailable, retry),
+outcome(stale_approval, credit_check_data_expired, correct),
+outcome(unauthorized_approval, actor_permission_invalid, escalate),
+outcome(approval_overridden, concurrent_update_conflict, notify)
+])

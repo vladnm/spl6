@@ -1,0 +1,1 @@
+outcomes([outcome(variance_override_required, tolerance_exceeded, escalate), outcome(sync_failed, ap_system_unreachable, retry), outcome(locked, concurrent_modification, retry), outcome(authority_exceeded, approval_limit_exceeded, escalate), outcome(data_mismatch, po_invoice_discrepancy, correct), outcome(vendor_blocked, vendor_on_hold, notify)])

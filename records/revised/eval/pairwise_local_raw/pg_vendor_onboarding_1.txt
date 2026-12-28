@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it omits the redundant "decision notice" steps (17-19 and 28-30 in Description A) that duplicate the information already conveyed by the approval action and the subsequent generation of the vendor master and contract.

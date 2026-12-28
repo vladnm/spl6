@@ -1,0 +1,3 @@
+A
+
+Description A records the approval outcomes explicitly (a finance decision notice to procurement and a vendor contract decision notice), mirroring the decline notices; real organisations usually keep this kind of audit trail, although the notices partly overlap with the vendor master and signed contract that follow.

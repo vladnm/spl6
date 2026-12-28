@@ -1,0 +1,39 @@
+Process: customer onboarding
+
+1. The customer generates the customer application, using the ar system.
+2. The customer sends the customer application to the ar clerk, using the ar system.
+3. The ar clerk receives the customer application from the customer, using the ar system.
+4. The ar clerk sends the customer application to the compliance officer, using the ar system.
+5. The compliance officer receives the customer application from the ar clerk, using the ar system.
+6. The compliance officer generates the kyc check (based on the customer application), using the ar system.
+7. The compliance officer compares the kyc check (based on the customer application), using the ar system.
+8. The compliance officer approves the kyc check (based on the customer application), using the ar system.
+   - If declined instead: the compliance officer generates the kyc check decline notice (based on the kyc check), using the ar system; then the compliance officer sends the kyc check decline notice to the customer, using the ar system; then the customer receives the kyc check decline notice from the compliance officer, using the ar system; the case ends here.
+9. The compliance officer sends the kyc check to the ar clerk, using the ar system.
+10. The ar clerk receives the kyc check from the compliance officer, using the ar system.
+11. The ar clerk generates the credit assessment (based on the customer application), using the ar system.
+12. The ar clerk compares the credit assessment (based on the customer application), using the ar system.
+13. The ar clerk sends the credit assessment to the credit analyst, using the ar system.
+14. The credit analyst receives the credit assessment from the ar clerk, using the ar system.
+15. The credit analyst approves the credit assessment (based on the customer application), using the ar system.
+   - If declined instead: the credit analyst generates the credit assessment decline notice (based on the credit assessment), using the ar system; then the credit analyst sends the credit assessment decline notice to the ar clerk, using the ar system; then the ar clerk receives the credit assessment decline notice from the credit analyst, using the ar system; the case ends here.
+16. The credit analyst sends the credit assessment to the ar clerk, using the ar system.
+17. The ar clerk receives the credit assessment from the credit analyst, using the ar system.
+18. The ar clerk generates the customer verification (based on the customer application), using the ar system.
+19. The ar clerk compares the customer verification (based on the kyc check), using the ar system.
+20. The ar clerk compares the customer verification (based on the credit assessment), using the ar system.
+21. The ar clerk sends the customer verification to the finance manager, using the ar system.
+22. The finance manager receives the customer verification from the ar clerk, using the ar system.
+23. The finance manager approves the customer verification, using the ar system.
+   - If declined instead: the finance manager generates the customer verification decline notice (based on the customer verification), using the ar system; then the finance manager sends the customer verification decline notice to the ar clerk, using the ar system; then the ar clerk receives the customer verification decline notice from the finance manager, using the ar system; the case ends here.
+24. The finance manager sends the customer verification to the operations officer, using the ar system.
+25. The operations officer receives the customer verification from the finance manager, using the ar system.
+26. The operations officer generates the customer master record (based on the customer verification), using the ar system.
+27. The operations officer generates the credit limit (based on the customer master record), using the ar system.
+28. The operations officer activates the customer master record (based on the credit limit), using the ar system.
+29. The finance manager generates the kyc check outcome notice, using the ar system.
+30. The finance manager sends the kyc check outcome notice to the compliance officer, using the ar system.
+31. The compliance officer receives the kyc check outcome notice from the finance manager, using the ar system.
+32. The finance manager generates the customer application outcome notice, using the ar system.
+33. The finance manager sends the customer application outcome notice to the customer, using the ar system.
+34. The customer receives the customer application outcome notice from the finance manager, using the ar system.

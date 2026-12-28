@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_amount, amounts_match, correct),
+  outcome(missing_receipt_data, receipt_data_complete, notify),
+  outcome(system_timeout, erp_system_responsive, retry),
+  outcome(wrong_currency, currency_matches, correct),
+  outcome(unauthorized_access, clerk_has_permission, escalate),
+  outcome(report_not_found, expense_report_exists, abort)
+])

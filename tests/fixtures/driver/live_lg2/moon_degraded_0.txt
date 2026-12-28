@@ -1,0 +1,1 @@
+chain([step(compare,moon,moon_source_case,analogy)], deltas([generate(moon_source_case)]))

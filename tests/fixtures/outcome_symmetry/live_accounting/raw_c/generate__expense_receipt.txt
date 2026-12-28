@@ -1,0 +1,8 @@
+outcomes([
+outcome(misattributed, employee_identity_matches, correct),
+outcome(incomplete, expense_report_complete, correct),
+outcome(mismatched, data_consistency, correct),
+outcome(delayed, system_responsiveness, retry),
+outcome(unauthorized, employee_permission, escalate),
+outcome(orphaned, expense_report_exists, abort)
+])

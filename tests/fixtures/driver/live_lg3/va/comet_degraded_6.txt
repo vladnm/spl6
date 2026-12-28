@@ -1,0 +1,1 @@
+chain([action(a1, select, reasoner, memory, comet_source_case, comet, 'case:comet_source_case'), action(a2, compare, reasoner, analogy_engine, comet_source_case, comet, 'similarity:high'), action(a3, generate, reasoner, analogy_engine, explanation, comet_source_case, 'observation:explained')])

@@ -1,0 +1,1 @@
+chain([action(a1, compare, agent, analogy_method, tide_source_case, tide_observation, 'situation:explain_observation'), action(a2, generate, agent, analogy_method, tide_source_case, a1, 'result:unknown')])

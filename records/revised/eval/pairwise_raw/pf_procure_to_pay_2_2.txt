@@ -1,0 +1,2 @@
+B
+Description B has each approver promptly notify the requester of their decision and keeps each role on its own system, whereas A has the treasurer send unrelated outcome notices for requisitions, purchase orders and goods receipts long after the fact.

@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because its exception handling loop involves the relevant parties (controller, treasurer, and analyst) correcting the specific document in question, whereas Description A's exception loop involves unrelated actors and processes (such as customers, procurement, and expense claims) that have no logical connection to a bank reconciliation error.

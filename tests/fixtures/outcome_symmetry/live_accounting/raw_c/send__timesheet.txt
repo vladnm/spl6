@@ -1,0 +1,1 @@
+outcomes([outcome(misrouted,correct_recipient_selected,correct),outcome(corrupted,data_integrity_maintained,retry),outcome(rejected,valid_format,correct),outcome(delayed,timely_submission,notify),outcome(partially_sent,complete_data_transmitted,retry),outcome(unauthorized,authorization_verified,escalate)])

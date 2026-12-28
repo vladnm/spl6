@@ -1,0 +1,11 @@
+profile	role	requirements	strict_gaps	vocabulary_level_gap
+schemaorg	sender	96	0	no
+schemaorg	recipient	149	17	no
+provo	sender	96	96	yes
+provo	recipient	149	149	yes
+pplan	sender	96	96	yes
+pplan	recipient	149	149	yes
+odrl	sender	96	96	yes
+odrl	recipient	149	149	yes
+dpv	sender	96	0	no
+dpv	recipient	149	0	no

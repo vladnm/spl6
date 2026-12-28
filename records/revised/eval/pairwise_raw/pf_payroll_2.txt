@@ -1,0 +1,2 @@
+B
+Description B includes realistic feedback steps, such as the decision notices to the employee and payroll officer, and avoids A's implausible steps of the bank issuing a "payroll run outcome notice" to the payroll officer and the payroll system modifying payments "using the banking system."

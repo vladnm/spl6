@@ -1,0 +1,61 @@
+Process: payroll
+
+1. The employee generates the timesheet (based on the work hours), using the hr system.
+2. The employee sends the timesheet to the supervisor, using the hr system.
+3. The supervisor receives the timesheet from the employee, using the hr system.
+4. The supervisor reviews the timesheet, using the hr system.
+5. The supervisor approves the timesheet, using the hr system.
+   - If returned for correction instead: the supervisor sends the timesheet to the employee, using the hr system; then the employee receives the timesheet from the supervisor, using the hr system; then the employee modifies the timesheet, using the hr system; then the employee sends the timesheet to the supervisor, using the hr system; then the supervisor receives the timesheet from the employee, using the hr system; then it comes back to step 5 for a new decision.
+6. The supervisor sends the timesheet to the hr clerk, using the hr system.
+7. The hr clerk receives the timesheet from the supervisor, using the hr system.
+8. The hr clerk reviews the timesheet, using the hr system.
+9. The hr clerk records the timesheet, using the hr system.
+10. The hr clerk sends the timesheet to the hr manager, using the hr system.
+11. The hr manager receives the timesheet from the hr clerk, using the hr system.
+12. The hr manager approves the timesheet, using the hr system.
+   - If returned for correction instead: the hr manager sends the timesheet to the employee, using the hr system; then the employee receives the timesheet from the hr manager, using the hr system; then the employee modifies the timesheet, using the hr system; then the employee sends the timesheet to the hr manager, using the hr system; then the hr manager receives the timesheet from the employee, using the hr system; then it comes back to step 12 for a new decision.
+13. The hr manager sends the timesheet to the payroll officer, using the hr system.
+14. The payroll officer receives the timesheet from the hr manager, using the payroll system.
+15. The payroll officer generates the payroll register (based on the timesheet), using the payroll system.
+16. The payroll officer compares the payroll register (based on the timesheet), using the payroll system.
+17. The payroll officer sends the payroll register to the payroll manager, using the payroll system.
+18. The payroll manager receives the payroll register from the payroll officer, using the payroll system.
+19. The payroll manager reviews the payroll register, using the payroll system.
+20. The payroll manager approves the payroll register, using the payroll system.
+   - If returned for correction instead: the payroll manager sends the payroll register to the payroll officer, using the payroll system; then the payroll officer receives the payroll register from the payroll manager, using the payroll system; then the payroll officer modifies the payroll register, using the payroll system; then the payroll officer sends the payroll register to the payroll manager, using the payroll system; then the payroll manager receives the payroll register from the payroll officer, using the payroll system; then it comes back to step 20 for a new decision.
+21. The payroll manager sends the payroll register to the finance manager, using the payroll system.
+22. The finance manager receives the payroll register from the payroll manager, using the payroll system.
+23. The finance manager approves the payroll register, using the payroll system.
+   - If returned for correction instead: the finance manager sends the payroll register to the payroll officer, using the payroll system; then the payroll officer receives the payroll register from the finance manager, using the payroll system; then the payroll officer modifies the payroll register, using the payroll system; then the payroll officer sends the payroll register to the finance manager, using the payroll system; then the finance manager receives the payroll register from the payroll officer, using the payroll system; then it comes back to step 23 for a new decision.
+24. The finance manager sends the payroll register to the payroll officer, using the payroll system.
+25. The payroll officer receives the payroll register from the finance manager, using the payroll system.
+26. The payroll officer generates the payroll run (based on the payroll register), using the payroll system.
+27. The payroll officer sends the payroll run to the treasurer, using the payroll system.
+28. The treasurer receives the payroll run from the payroll officer, using the banking system.
+29. The treasurer reviews the payroll run, using the banking system.
+30. The treasurer authorizes the payroll run, using the banking system.
+   - If returned for correction instead: the treasurer sends the payroll run to the payroll officer, using the banking system; then the payroll officer receives the payroll run from the treasurer, using the banking system; then the payroll officer modifies the payroll run, using the banking system; then the payroll officer sends the payroll run to the treasurer, using the banking system; then the treasurer receives the payroll run from the payroll officer, using the banking system; then it comes back to step 30 for a new decision.
+31. The treasurer sends the payroll run to the treasury analyst, using the banking system.
+32. The treasury analyst receives the payroll run from the treasurer, using the banking system.
+33. The treasury analyst generates the salary payment (based on the payroll run), using the banking system.
+34. The treasury analyst tests the salary payment (based on the payroll run), using the banking system.
+35. The treasury analyst sends the salary payment to the bank, using the banking system.
+36. The bank receives the salary payment from the treasury analyst, using the banking system.
+37. The bank pays the salary payment to the employee, using the banking system.
+38. The employee receives the salary payment from the bank, using the banking system.
+39. The bank sends the salary payment to the payroll officer, using the banking system.
+40. The payroll officer receives the salary payment from the bank, using the banking system.
+41. The payroll officer generates the journal entry (based on the salary payment), using the ledger system.
+42. The payroll officer sends the journal entry to the controller, using the ledger system.
+43. The controller receives the journal entry from the payroll officer, using the ledger system.
+44. The controller reviews the journal entry, using the ledger system.
+45. The controller approves the journal entry, using the ledger system.
+   - If returned for correction instead: the controller sends the journal entry to the payroll officer, using the ledger system; then the payroll officer receives the journal entry from the controller, using the ledger system; then the payroll officer modifies the journal entry, using the ledger system; then the payroll officer sends the journal entry to the controller, using the ledger system; then the controller receives the journal entry from the payroll officer, using the ledger system; then it comes back to step 45 for a new decision.
+46. The controller records the journal entry, using the ledger system.
+47. The controller archives the journal entry, using the ledger system.
+48. The payroll officer archives the payroll register, using the payroll system.
+49. The payroll officer archives the payroll run, using the payroll system.
+50. The hr clerk archives the timesheet, using the hr system.
+51. The controller generates the salary payment outcome notice, using the ledger system.
+52. The controller sends the salary payment outcome notice to the treasury analyst, using the ledger system.
+53. The treasury analyst receives the salary payment outcome notice from the controller, using the ledger system.

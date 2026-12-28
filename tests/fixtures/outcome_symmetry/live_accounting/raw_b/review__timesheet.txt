@@ -1,0 +1,8 @@
+outcomes([
+outcome(missing_hours, employee_submitted_timesheet, notify),
+outcome(unauthorized_overtime, overtime_policy_compliance, escalate),
+outcome(mismatched_employee_record, employee_record_exists, correct),
+outcome(stale_data, timesheet_period_current, retry),
+outcome(locked_for_editing, timesheet_not_locked, retry),
+outcome(approval_blocked, prior_approval_chain_complete, abort)
+])

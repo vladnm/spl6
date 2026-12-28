@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_activated, incomplete_credit_limit_data, correct),
+outcome(activated_with_warnings, credit_limit_exceeds_policy_threshold, escalate),
+outcome(rejected, invalid_credit_limit_value, correct),
+outcome(duplicate_activation, customer_master_already_active, notify),
+outcome(locked, concurrent_update_in_progress, retry),
+outcome(activation_delayed, pending_credit_approval_workflow, notify)
+]).

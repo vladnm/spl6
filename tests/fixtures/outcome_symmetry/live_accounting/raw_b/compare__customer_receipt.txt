@@ -1,0 +1,8 @@
+outcomes([
+  outcome(unmatched, sales_order_missing, notify),
+  outcome(partially_matched, amount_mismatch, correct),
+  outcome(stale_comparison, data_not_synced, retry),
+  outcome(access_blocked, insufficient_permissions, escalate),
+  outcome(format_incompatible, schema_mismatch, correct),
+  outcome(comparison_timeout, system_unresponsive, retry)
+])

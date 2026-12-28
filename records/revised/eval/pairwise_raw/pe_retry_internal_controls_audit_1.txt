@@ -1,0 +1,2 @@
+B
+Description B is leaner and more realistic: forwarding the approved report to the next reviewer and sending the final notification already signal approval, so the separate decision notices in A add redundant paperwork.

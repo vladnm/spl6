@@ -1,0 +1,8 @@
+outcomes([
+outcome(misposted, posting_period_closed, correct),
+outcome(unbalanced, debit_credit_balance, correct),
+outcome(unapproved, approval_obtained, escalate),
+outcome(miscoded, account_code_valid, correct),
+outcome(incomplete, required_fields_present, notify),
+outcome(late_received, submission_deadline_met, notify)
+])

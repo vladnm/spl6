@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_validated, incomplete_receipt_set, correct),
+outcome(mismatched_amount, amount_tolerance_exceeded, notify),
+outcome(currency_conversion_failed, exchange_rate_unavailable, retry),
+outcome(receipt_illegible, image_quality_insufficient, correct),
+outcome(policy_violation, expense_exceeds_policy_limit, escalate),
+outcome(system_timeout, erp_system_unresponsive, retry)
+]).

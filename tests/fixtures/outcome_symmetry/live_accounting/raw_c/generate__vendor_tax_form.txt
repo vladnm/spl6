@@ -1,0 +1,8 @@
+outcomes([
+outcome(misclassified, wrong_form_type_selected, correct),
+outcome(incomplete, missing_required_fields, correct),
+outcome(unauthorized, insufficient_permissions, escalate),
+outcome(outdated, stale_vendor_data, retry),
+outcome(untransmitted, delivery_channel_unavailable, retry),
+outcome(noncompliant, regulatory_validation_failed, escalate)
+])

@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes essential exception handling paths (such as rejection or requests for correction) and additional approval layers (like the cost center manager) that are standard in actual organizational workflows, whereas Description A depicts a linear, error-free process that ignores the inevitable need for review and potential rejection.

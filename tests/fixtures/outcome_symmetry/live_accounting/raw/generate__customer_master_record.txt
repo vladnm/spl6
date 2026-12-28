@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_record_created, duplicate_check_performed, correct),
+outcome(incomplete_record_generated, verification_data_complete, correct),
+outcome(unauthorized_record_generated, actor_authorization_valid, escalate),
+outcome(mismatched_record_generated, verification_data_matches_source, correct),
+outcome(generation_delayed, system_availability, retry),
+outcome(orphaned_record_generated, account_linkage_established, correct)
+])

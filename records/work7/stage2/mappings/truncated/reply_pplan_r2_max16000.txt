@@ -1,0 +1,1 @@
+% model: claude-sonnet-5  stop: max_tokens  tokens_in: 7427  tokens_out: 16000  prompt_sha1: b864d10da3a043dc67d0a2cf37b90a508dc910f1

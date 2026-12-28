@@ -1,0 +1,2 @@
+A
+Description A closes the loop by having the finance manager send the trial balance review outcome back to the accountant, which is how real review and approval processes usually confirm results or trigger corrections.

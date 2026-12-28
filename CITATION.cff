@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the paper below."
+title: "spl6 — Reproduction materials for 'What the Vocabulary Cannot Say'"
+authors:
+  - family-names: Mikhailov
+    given-names: Vladimir
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/vladnm/spl6"
+abstract: >
+  Reproduction materials for the working paper "What the Vocabulary Cannot Say:
+  Process-Derived, Two-Route-Verified Checking of Public Vocabularies and of a
+  Semantic Layer's Own Declarations": the SEMPL engine at the reported state (sempl
+  commit 1d61133), its process library, six public vocabularies, the recorded
+  language-model replies, the run records and the test suite. The tests run offline.
+keywords:
+  - ontology evaluation
+  - vocabulary
+  - process semantics
+  - chain of custody
+  - Prolog
+  - reproducibility
+preferred-citation:
+  type: article
+  title: "What the Vocabulary Cannot Say: Process-Derived, Two-Route-Verified Checking of Public Vocabularies and of a Semantic Layer's Own Declarations"
+  authors:
+    - family-names: Mikhailov
+      given-names: Vladimir
+  year: 2026

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_control, control_test_mapping_valid, correct),
+  outcome(evidence_incomplete, supporting_evidence_complete, correct),
+  outcome(orphaned_finding, workflow_routing_configured, retry),
+  outcome(misrated_severity, risk_rating_rules_current, correct),
+  outcome(stuck_in_draft, approval_workflow_triggered, escalate),
+  outcome(overlapping_finding, existing_finding_checked, notify)
+])

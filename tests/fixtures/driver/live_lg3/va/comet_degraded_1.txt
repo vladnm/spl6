@@ -1,0 +1,1 @@
+chain([action(a1, select, reasoner, memory, source_case, comet, 'case:dirty_snowball'), action(a2, compare, reasoner, analogy_engine, comet, source_case, 'similarity:high'), action(a3, generate, reasoner, analogy_engine, explanation, comet, 'explanation:ice_sublimation'), action(a4, confirm, reasoner, explanation, comet, source_case, 'status:confirmed')])

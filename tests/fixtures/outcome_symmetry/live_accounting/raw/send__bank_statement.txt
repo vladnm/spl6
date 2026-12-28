@@ -1,0 +1,8 @@
+outcomes([
+outcome(delivered_to_wrong_recipient, recipient_address_correct, escalate),
+outcome(delayed_delivery, timely_dispatch, retry),
+outcome(duplicate_sent, idempotency_check, notify),
+outcome(corrupted_content, data_integrity, correct),
+outcome(partially_sent, completeness_check, retry),
+outcome(intercepted_in_transit, secure_channel, escalate)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_duplicate_vendor, duplicate_vendor_check_failed, escalate),
+outcome(approved_but_unsynced, erp_system_integration_timeout, retry),
+outcome(partially_approved, incomplete_mandatory_fields, correct),
+outcome(approved_wrong_data, stale_record_version_conflict, correct),
+outcome(approval_blocked_segregation_of_duties, approver_is_requestor, abort),
+outcome(approved_without_notification, notification_service_unavailable, notify)
+]).

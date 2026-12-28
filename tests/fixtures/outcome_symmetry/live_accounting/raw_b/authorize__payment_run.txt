@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_authorised, insufficient_cosigners, escalate),
+outcome(expired, approval_window_elapsed, retry),
+outcome(limit_exceeded, authoriser_limit_insufficient, escalate),
+outcome(amount_mismatch, batch_total_changed, correct),
+outcome(blocked, account_frozen, notify),
+outcome(stale, underlying_batch_modified, abort)
+]).

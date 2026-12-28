@@ -1,0 +1,1 @@
+chain([action(a1, compare, system, analogy, moon_source_case, unknown, 'result:match')])

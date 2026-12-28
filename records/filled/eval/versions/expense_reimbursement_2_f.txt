@@ -1,0 +1,32 @@
+Process: expense reimbursement
+
+1. The employee generates the expense report, using the portal.
+2. The employee generates the expense receipt (based on the expense report), using the portal.
+3. The employee sends the expense report to the finance clerk, using the portal.
+4. The finance clerk receives the expense report from the employee, using the erp system.
+5. The employee sends the expense receipt to the finance clerk, using the portal.
+6. The finance clerk receives the expense receipt from the employee, using the erp system.
+7. The finance clerk compares the expense report (based on the expense receipt), using the erp system.
+8. The finance clerk reviews the expense report (based on the expense receipt), using the erp system.
+9. The finance clerk compares the expense receipt (based on the expense report), using the erp system.
+10. The finance clerk sends the expense report to the cost center manager, using the erp system.
+11. The cost center manager receives the expense report from the finance clerk, using the erp system.
+12. The cost center manager approves the expense report, using the erp system.
+   - If declined instead: the cost center manager generates the expense report decline notice (based on the expense report), using the erp system; then the cost center manager sends the expense report decline notice to the employee, using the erp system; then the employee receives the expense report decline notice from the cost center manager, using the erp system; the case ends here.
+13. The cost center manager sends the expense report to the finance manager, using the erp system.
+14. The finance manager receives the expense report from the cost center manager, using the erp system.
+15. The finance manager approves the expense report, using the erp system.
+   - If declined instead: the finance manager generates the expense report decline notice (based on the expense report), using the erp system; then the finance manager sends the expense report decline notice to the employee, using the erp system; then the employee receives the expense report decline notice from the finance manager, using the erp system; the case ends here.
+16. The finance manager sends the expense report to the ap clerk, using the erp system.
+17. The ap clerk receives the expense report from the finance manager, using the ap system.
+18. The ap clerk generates the expense payment (based on the expense report), using the banking system.
+19. The ap clerk sends the expense payment to the employee, using the banking system.
+20. The employee receives the expense payment from the ap clerk, using the banking system.
+21. The ap clerk generates the journal entry (based on the expense payment), using the ledger system.
+22. The ap clerk sends the journal entry to the controller, using the ledger system.
+23. The controller receives the journal entry from the ap clerk, using the ledger system.
+24. The controller reviews the journal entry, using the ledger system.
+25. The controller sends the journal entry to the ledger system, using the ledger system.
+26. The finance manager generates the expense payment outcome notice, using the erp system.
+27. The finance manager sends the expense payment outcome notice to the ap clerk, using the erp system.
+28. The ap clerk receives the expense payment outcome notice from the finance manager, using the erp system.

@@ -1,0 +1,17 @@
+Process: general ledger posting
+
+1. The ledger system generates the journal entry.
+2. The ledger system sends the journal entry to the gl accountant.
+3. The gl accountant receives the journal entry from the ledger system, using the ledger system.
+4. The gl accountant generates the ledger account (based on the journal entry), using the ledger system.
+5. The gl accountant compares the ledger account (based on the journal entry), using the ledger system.
+6. The gl accountant generates the trial balance (based on the ledger account), using the ledger system.
+7. The gl accountant compares the trial balance (based on the ledger account), using the ledger system.
+8. The gl accountant sends the trial balance to the controller, using the ledger system.
+9. The controller receives the trial balance from the gl accountant, using the ledger system.
+10. The controller reviews the trial balance, using the ledger system.
+11. The controller sends the trial balance to the cfo, using the ledger system.
+12. The cfo receives the trial balance from the controller, using the ledger system.
+13. The cfo approves the trial balance, using the ledger system.
+   - If returned for correction instead: the finance manager sends the expense report decline notice to the expense report, using the erp system; then the vendor receives the vendor contract from the procurement officer, using the vendor portal; then the cost center manager sends the expense claim to the finance department, using the expense system; then the finance clerk receives the expense report from the employee, using the erp system; then the credit analyst modifies the credit assessment (based on the ar clerk), using the ar system; then the finance manager sends the financial statement to the accountant, using the gl system; then the sales clerk receives the sales order from the customer, using the crm; then the payroll manager sends the payroll register to the payroll officer, using the payroll system; then the finance manager receives the customer application outcome notice from the customer, using the ar system; then it comes back to step 13 for a new decision.
+14. The cfo sends the trial balance to the gl accountant, using the ledger system.

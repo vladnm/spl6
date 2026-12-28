@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approval_failed, ar_system_unavailable, retry),
+  outcome(stale_assessment, customer_application_modified_since_assessment, correct),
+  outcome(duplicate_approval, assessment_already_approved, notify),
+  outcome(authority_exceeded, credit_analyst_lacks_approval_limit, escalate),
+  outcome(conditional_approval, missing_supporting_documents, correct),
+  outcome(compliance_hold, aml_flag_triggered, escalate)
+])

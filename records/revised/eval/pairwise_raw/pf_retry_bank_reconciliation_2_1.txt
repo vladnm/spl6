@@ -1,0 +1,2 @@
+A
+In A, corrections flow back through the treasurer, mirroring the forward approval path, and the controller issues a formal decision notice; in B the controller bypasses the treasurer on rework, which breaks the normal review hierarchy.

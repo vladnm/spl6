@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_exceptions, balance_discrepancy_within_tolerance, notify),
+outcome(locked, concurrent_edit_in_progress, retry),
+outcome(out_of_balance, debits_equal_credits_violated, abort),
+outcome(unauthorized, cfo_permissions_revoked, escalate),
+outcome(version_conflict, controller_modified_after_submission, retry),
+outcome(stale_period, ledger_period_not_closed, correct)
+])

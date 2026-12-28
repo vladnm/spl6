@@ -1,0 +1,2 @@
+B
+Description B keeps each actor on a fitting system (for example, the AR clerk corrects invoices in the AR system rather than the bank system) and avoids A's odd ending, where the customer sends a shipment outcome notice to the warehouse through the bank system after the case has closed.

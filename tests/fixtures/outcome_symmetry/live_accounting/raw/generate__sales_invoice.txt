@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_invoice, sales_order_already_invoiced, correct),
+  outcome(generated_with_wrong_amount, pricing_data_mismatch, correct),
+  outcome(generated_with_wrong_customer, customer_master_data_outdated, correct),
+  outcome(partially_generated, sales_order_partially_fulfilled, retry),
+  outcome(generated_but_unposted, accounting_period_closed, escalate),
+  outcome(generated_with_tax_error, tax_configuration_invalid, notify)
+]).

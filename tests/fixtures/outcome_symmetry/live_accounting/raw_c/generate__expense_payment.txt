@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, payee_account_valid, correct),
+  outcome(underpaid, amount_calculation_correct, correct),
+  outcome(overpaid, amount_validation_passed, correct),
+  outcome(delayed, payment_schedule_met, retry),
+  outcome(unlinked, claim_reference_valid, correct),
+  outcome(held_for_review, approval_threshold_met, escalate)
+])

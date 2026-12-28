@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misclassified, item_type_matched, correct),
+  outcome(mislabeled, label_matches_batch, correct),
+  outcome(quarantined, chain_of_custody_verified, escalate),
+  outcome(partially_received, full_quantity_delivered, notify),
+  outcome(unauthorized_receipt, authorization_granted, escalate),
+  outcome(system_mismatch, erp_record_synced, retry)
+])

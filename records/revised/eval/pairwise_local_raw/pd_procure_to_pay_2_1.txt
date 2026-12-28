@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly limits the final outcome notification to the relevant stakeholder (the vendor master analyst) rather than Description B, which illogically has the treasurer send redundant outcome notices for every single document in the process to all previous participants.

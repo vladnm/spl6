@@ -1,0 +1,1 @@
+outcomes([outcome(incomplete,vendor_application_fields_missing,correct),outcome(mismatched,external_registry_data_mismatch,escalate),outcome(orphaned,application_reference_broken,correct),outcome(stale,source_data_outdated,retry),outcome(unauthorized,insufficient_permissions,abort),outcome(delayed,external_api_timeout,retry)]).

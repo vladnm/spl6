@@ -1,0 +1,2 @@
+A
+Description A is more realistic: in a shared HR or payroll system the approval status is visible to everyone and forwarding the document already signals the decision, so B's separate decision notices are redundant (and B applies them inconsistently, skipping the finance manager's approval).

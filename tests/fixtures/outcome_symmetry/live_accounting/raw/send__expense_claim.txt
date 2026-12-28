@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_submission, idempotency_check_failed, correct),
+outcome(flagged_for_review, policy_limit_exceeded, escalate),
+outcome(rejected_incomplete, mandatory_fields_missing, correct),
+outcome(misrouted, approver_mapping_incorrect, correct),
+outcome(partially_sent, attachment_upload_failed, retry),
+outcome(sent_unverified, receipt_validation_pending, notify)
+])

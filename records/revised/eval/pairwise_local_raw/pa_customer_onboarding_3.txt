@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly depicts the separation of duties where external entities like credit bureaus and internal compliance officers perform specialized checks (credit assessment and identity verification) that a single AR clerk would not typically handle in isolation.

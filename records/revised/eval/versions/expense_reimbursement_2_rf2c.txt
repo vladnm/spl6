@@ -1,0 +1,39 @@
+Process: expense reimbursement
+
+1. The employee receives the expense receipt from the vendor, using the scanner.
+2. The employee generates the expense report (based on the expense receipt), using the portal.
+3. The employee sends the expense report to the finance clerk, using the portal.
+4. The finance clerk receives the expense report from the employee, using the erp system.
+5. The employee sends the expense receipt to the finance clerk, using the portal.
+6. The finance clerk receives the expense receipt from the employee, using the erp system.
+7. The finance clerk compares the expense report (based on the expense receipt), using the erp system.
+8. The finance clerk reviews the expense report (based on the expense receipt), using the erp system.
+9. The finance clerk compares the expense receipt (based on the expense report), using the erp system.
+10. The finance clerk sends the expense report to the cost center manager, using the erp system.
+11. The cost center manager receives the expense report from the finance clerk, using the erp system.
+12. The cost center manager inspects the expense report (based on the budget), using the erp system.
+13. The cost center manager approves the expense report, using the erp system.
+   - If returned for correction instead: the manager sends the expense claim to the finance department, using the expense system; then the employee receives the expense claim from the manager, using the expense system; then the manager sends the expense claim decline notice to the employee, using the expense system; then the finance manager receives the financial statement from the cfo, using the gl system; then the manager modifies the expense claim, using the expense system; then the ar clerk sends the customer verification, using the ar system; then the payroll manager receives the payroll register from the payroll officer, using the payroll system; then the payroll officer sends the payroll register, using the payroll system; then the customer receives the customer application decline notice from the finance manager, using the ar system; then it comes back to step 13 for a new decision.
+   - If declined instead: the procurement officer generates the purchase requisition, using the procurement system; then the manager sends the expense claim to the employee, using the expense system; then the auditor receives the audit report, using the erp system; the case ends here.
+14. The cost center manager sends the expense report to the finance manager, using the erp system.
+15. The finance manager receives the expense report from the cost center manager, using the erp system.
+16. The finance manager reviews the expense report, using the erp system.
+17. The finance manager approves the expense report, using the erp system.
+   - If returned for correction instead: the cfo sends the financial statement to the finance manager, using the gl system; then the cost center manager receives the purchase requisition, using the erp system; then the reconciliation analyst sends the reconciliation to the treasurer, using the ledger system; then the customer receives the customer application from the ar clerk, using the ar system; then the finance manager sends the purchase requisition to the procurement officer, using the erp system; then the auditor receives the audit report from the audit manager, using the erp system; then the ar clerk modifies the customer application, using the ar system; then the compliance officer sends the vendor application to the procurement officer, using the erp system; then the auditor receives the audit report from the finance manager, using the erp system; then the finance department sends the expense claim to the cost center manager, using the expense system; then the ap clerk receives the three way match from the finance manager, using the ap system; then the sales clerk sends the credit check to the credit analyst, using the crm; then the treasurer receives the reconciliation from the accountant, using the ledger system; then it comes back to step 17 for a new decision.
+   - If declined instead: the employee generates the expense claim, using the expense system; then the treasurer sends the payment run to the three way match, using the ap system; then the procurement officer receives the vendor application from the vendor, using the erp system; the case ends here.
+18. The finance manager notifies the expense report to the employee, using the erp system.
+19. The employee receives the expense report from the finance manager, using the portal.
+20. The finance manager sends the expense report to the ap clerk, using the erp system.
+21. The ap clerk receives the expense report from the finance manager, using the ap system.
+22. The ap clerk generates the expense payment (based on the expense report), using the banking system.
+23. The ap clerk sends the expense payment to the employee, using the banking system.
+24. The employee receives the expense payment from the ap clerk, using the banking system.
+25. The ap clerk sends the expense payment to the finance clerk, using the erp system.
+26. The finance clerk receives the expense payment from the ap clerk, using the erp system.
+27. The finance clerk archives the expense report (based on the expense payment), using the erp system.
+28. The ap clerk generates the journal entry (based on the expense payment), using the ledger system.
+29. The ap clerk sends the journal entry to the controller, using the ledger system.
+30. The controller receives the journal entry from the ap clerk, using the ledger system.
+31. The controller reviews the journal entry, using the ledger system.
+32. The controller exports the journal entry, using the ledger system.
+33. The controller archives the journal entry, using the ledger system.

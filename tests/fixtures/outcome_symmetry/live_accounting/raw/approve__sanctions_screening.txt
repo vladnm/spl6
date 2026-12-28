@@ -1,0 +1,8 @@
+outcomes([
+outcome(false_positive_cleared, screening_list_stale, escalate),
+outcome(approved_with_discrepancy, vendor_identity_mismatch, correct),
+outcome(duplicate_approval, concurrent_review_session, abort),
+outcome(system_timeout, erp_system_unresponsive, retry),
+outcome(partial_match_unresolved, fuzzy_name_match_ambiguous, escalate),
+outcome(stale_data_cleared, watchlist_not_synced, notify)
+]).

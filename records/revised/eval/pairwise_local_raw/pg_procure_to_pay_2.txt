@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes a formal notification step (steps 20-22) where the finance manager sends a decision notice to the AP clerk after approving the three-way match, which is a standard procedural requirement to ensure the AP team is formally informed of the approval before the system automatically proceeds to payment processing.

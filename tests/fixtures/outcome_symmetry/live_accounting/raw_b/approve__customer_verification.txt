@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_wrong_customer, incorrect_entity_matched, correct),
+  outcome(approval_blocked, segregation_of_duties_violation, escalate),
+  outcome(stale_approval, verification_data_expired, correct),
+  outcome(partially_approved, incomplete_supporting_documents, correct),
+  outcome(approval_reversed, post_approval_fraud_flag, escalate),
+  outcome(approval_failed, system_timeout, retry)
+]).

@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, recipient_address_valid, correct),
+outcome(incomplete_data, data_completeness_verified, correct),
+outcome(wrong_period, period_selection_correct, correct),
+outcome(corrupted_format, export_integrity_checked, retry),
+outcome(access_denied, recipient_permissions_valid, escalate),
+outcome(delayed, system_availability, retry)
+])

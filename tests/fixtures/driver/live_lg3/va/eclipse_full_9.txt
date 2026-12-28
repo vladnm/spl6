@@ -1,0 +1,1 @@
+chain([action(eclipse_m1,generate,eclipse_reasoner,eclipse_reasoner,eclipse_source_case,eclipse_target_case,'source_case:recalled'),action(eclipse_m3,compare,eclipse_reasoner,eclipse_reasoner,eclipse_source_case,eclipse_target_case,'cases:aligned')])

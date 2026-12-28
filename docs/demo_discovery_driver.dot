@@ -1,0 +1,11 @@
+digraph driver_orchestration {
+  rankdir=LR; fontname="Helvetica"; labelloc="t";
+  label="SEMPL Discovery Driver: multi-agent orchestration (explain_observation of comet)";
+  node [fontname="Helvetica", fontsize=10, style="filled,rounded", shape=box];
+  edge [fontname="Helvetica", fontsize=9];
+  task [shape=oval, fillcolor="#d6e8ff", label="task\nexplain_observation(comet)"];
+  "analogy" [fillcolor="#f0f0f0", label="agent llm_client\nmethod analogy\nescalated: no_response"];
+  task -> "analogy" [color="#999999", penwidth=1.0];
+  "elimination" [fillcolor="#c8e6c9", label="agent self_inspect\nmethod elimination\nSOLVED (winner)"];
+  task -> "elimination" [color="#2e7d32", penwidth=2.4];
+}

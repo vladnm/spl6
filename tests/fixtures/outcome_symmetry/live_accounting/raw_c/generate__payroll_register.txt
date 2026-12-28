@@ -1,0 +1,8 @@
+outcomes([
+outcome(incomplete, timesheet_data_complete, correct),
+outcome(unauthorized, actor_authorized, escalate),
+outcome(mismatched, employee_master_synced, correct),
+outcome(stale, pay_period_current, retry),
+outcome(partial, system_resources_available, retry),
+outcome(locked, payroll_period_open, notify)
+])

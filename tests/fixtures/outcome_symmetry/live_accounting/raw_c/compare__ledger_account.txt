@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_matched, partial_amount_match, correct),
+  outcome(currency_mismatched, currency_consistency, correct),
+  outcome(period_misaligned, posting_period_alignment, correct),
+  outcome(access_denied, permission_granted, escalate),
+  outcome(system_unavailable, ledger_system_online, retry),
+  outcome(orphaned_entry, counterpart_exists, notify)
+])

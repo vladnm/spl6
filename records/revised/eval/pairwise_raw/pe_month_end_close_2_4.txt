@@ -1,0 +1,2 @@
+B
+Description B closes the loop by having the CFO formally notify the finance manager of the approval decision, which is how real month-end closes typically conclude, whereas A ends silently at the CFO's approval.

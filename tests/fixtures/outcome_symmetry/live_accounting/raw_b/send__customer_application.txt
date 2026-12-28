@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, recipient_address_valid, correct),
+  outcome(rejected_incomplete, application_fields_complete, correct),
+  outcome(delayed_in_queue, system_throughput_available, retry),
+  outcome(partially_sent, data_transfer_complete, retry),
+  outcome(unauthorized_block, sender_permissions_valid, escalate),
+  outcome(corrupted_on_transfer, data_integrity_preserved, abort)
+]).

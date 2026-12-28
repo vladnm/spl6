@@ -1,0 +1,268 @@
+profile	run	cell	proposed	hand	exact	jaccard
+schemaorg	1	class(generate)	CreateAction	CreateAction	1	1.0000
+schemaorg	1	class(send)	SendAction	SendAction	1	1.0000
+schemaorg	1	class(receive)	ReceiveAction	ReceiveAction	1	1.0000
+schemaorg	1	class(compare)	CheckAction	CheckAction	1	1.0000
+schemaorg	1	class(review)	ReviewAction	AssessAction	0	0.0000
+schemaorg	1	class(approve)	EndorseAction	AuthorizeAction	0	0.0000
+schemaorg	1	class(authorize)	AuthorizeAction	AuthorizeAction	1	1.0000
+schemaorg	1	class(activate)	ActivateAction	ActivateAction	1	1.0000
+schemaorg	1	role(agent)	agent	agent	1	1.0000
+schemaorg	1	role(object)	object	object	1	1.0000
+schemaorg	1	role(result)	result	result	1	1.0000
+schemaorg	1	role(instrument)	instrument	instrument	1	1.0000
+schemaorg	1	role(recipient)	participant,recipient	recipient	0	0.5000
+schemaorg	1	role(sender)	sender	sender	1	1.0000
+schemaorg	1	role(input)	object	instrument,object	0	0.5000
+schemaorg	1	role(reference)		instrument,object	0	0.0000
+schemaorg	1	role(authorization)			1	1.0000
+schemaorg	2	class(generate)	CreateAction	CreateAction	1	1.0000
+schemaorg	2	class(send)	SendAction	SendAction	1	1.0000
+schemaorg	2	class(receive)	ReceiveAction	ReceiveAction	1	1.0000
+schemaorg	2	class(compare)	CheckAction	CheckAction	1	1.0000
+schemaorg	2	class(review)	ReviewAction	AssessAction	0	0.0000
+schemaorg	2	class(approve)	AcceptAction	AuthorizeAction	0	0.0000
+schemaorg	2	class(authorize)	AuthorizeAction	AuthorizeAction	1	1.0000
+schemaorg	2	class(activate)	ActivateAction	ActivateAction	1	1.0000
+schemaorg	2	role(agent)	agent	agent	1	1.0000
+schemaorg	2	role(object)	object	object	1	1.0000
+schemaorg	2	role(result)	result	result	1	1.0000
+schemaorg	2	role(instrument)	instrument	instrument	1	1.0000
+schemaorg	2	role(recipient)	participant,recipient	recipient	0	0.5000
+schemaorg	2	role(sender)	sender	sender	1	1.0000
+schemaorg	2	role(input)	object	instrument,object	0	0.5000
+schemaorg	2	role(reference)		instrument,object	0	0.0000
+schemaorg	2	role(authorization)			1	1.0000
+schemaorg	3	class(generate)	CreateAction	CreateAction	1	1.0000
+schemaorg	3	class(send)	SendAction	SendAction	1	1.0000
+schemaorg	3	class(receive)	ReceiveAction	ReceiveAction	1	1.0000
+schemaorg	3	class(compare)	CheckAction	CheckAction	1	1.0000
+schemaorg	3	class(review)	ReviewAction	AssessAction	0	0.0000
+schemaorg	3	class(approve)	AcceptAction	AuthorizeAction	0	0.0000
+schemaorg	3	class(authorize)	AuthorizeAction	AuthorizeAction	1	1.0000
+schemaorg	3	class(activate)	ActivateAction	ActivateAction	1	1.0000
+schemaorg	3	role(agent)	agent	agent	1	1.0000
+schemaorg	3	role(object)	object	object	1	1.0000
+schemaorg	3	role(result)	result	result	1	1.0000
+schemaorg	3	role(instrument)	instrument	instrument	1	1.0000
+schemaorg	3	role(recipient)	recipient	recipient	1	1.0000
+schemaorg	3	role(sender)	sender	sender	1	1.0000
+schemaorg	3	role(input)		instrument,object	0	0.0000
+schemaorg	3	role(reference)		instrument,object	0	0.0000
+schemaorg	3	role(authorization)			1	1.0000
+provo	1	class(generate)	Activity	Activity	1	1.0000
+provo	1	class(send)	Activity	Activity	1	1.0000
+provo	1	class(receive)	Activity	Activity	1	1.0000
+provo	1	class(compare)	Activity	Activity	1	1.0000
+provo	1	class(review)	Activity	Activity	1	1.0000
+provo	1	class(approve)	Activity	Activity	1	1.0000
+provo	1	class(authorize)	Activity	Activity	1	1.0000
+provo	1	class(activate)	Activity	Activity	1	1.0000
+provo	1	role(agent)	wasAssociatedWith	wasAssociatedWith	1	1.0000
+provo	1	role(object)	used	used	1	1.0000
+provo	1	role(result)	generated	generated	1	1.0000
+provo	1	role(instrument)	used	used	1	1.0000
+provo	1	role(recipient)	wasAssociatedWith		0	0.0000
+provo	1	role(sender)	wasAssociatedWith		0	0.0000
+provo	1	role(input)	used	used	1	1.0000
+provo	1	role(reference)	used	used	1	1.0000
+provo	1	role(authorization)	wasInfluencedBy		0	0.0000
+provo	2	class(generate)	Activity	Activity	1	1.0000
+provo	2	class(send)	Activity	Activity	1	1.0000
+provo	2	class(receive)	Activity	Activity	1	1.0000
+provo	2	class(compare)	Activity	Activity	1	1.0000
+provo	2	class(review)	Activity	Activity	1	1.0000
+provo	2	class(approve)	Activity	Activity	1	1.0000
+provo	2	class(authorize)	Activity	Activity	1	1.0000
+provo	2	class(activate)	Activity	Activity	1	1.0000
+provo	2	role(agent)	wasAssociatedWith	wasAssociatedWith	1	1.0000
+provo	2	role(object)	used	used	1	1.0000
+provo	2	role(result)	generated	generated	1	1.0000
+provo	2	role(instrument)	used	used	1	1.0000
+provo	2	role(recipient)	wasAssociatedWith		0	0.0000
+provo	2	role(sender)	wasAssociatedWith		0	0.0000
+provo	2	role(input)	used	used	1	1.0000
+provo	2	role(reference)	used	used	1	1.0000
+provo	2	role(authorization)	wasAttributedTo,wasGeneratedBy		0	0.0000
+provo	3	class(generate)	Activity	Activity	1	1.0000
+provo	3	class(send)	Activity	Activity	1	1.0000
+provo	3	class(receive)	Activity	Activity	1	1.0000
+provo	3	class(compare)	Activity	Activity	1	1.0000
+provo	3	class(review)	Activity	Activity	1	1.0000
+provo	3	class(approve)	Activity	Activity	1	1.0000
+provo	3	class(authorize)	Activity	Activity	1	1.0000
+provo	3	class(activate)	Activity	Activity	1	1.0000
+provo	3	role(agent)	wasAssociatedWith	wasAssociatedWith	1	1.0000
+provo	3	role(object)	used	used	1	1.0000
+provo	3	role(result)	generated	generated	1	1.0000
+provo	3	role(instrument)	used	used	1	1.0000
+provo	3	role(recipient)	wasAssociatedWith		0	0.0000
+provo	3	role(sender)	wasAssociatedWith		0	0.0000
+provo	3	role(input)	used	used	1	1.0000
+provo	3	role(reference)	used	used	1	1.0000
+provo	3	role(authorization)	wasAttributedTo,wasGeneratedBy		0	0.0000
+pplan	1	class(generate)	Step	Activity	0	0.0000
+pplan	1	class(send)	Step	Activity	0	0.0000
+pplan	1	class(receive)	Step	Activity	0	0.0000
+pplan	1	class(compare)	Step	Activity	0	0.0000
+pplan	1	class(review)	Step	Activity	0	0.0000
+pplan	1	class(approve)	Step	Activity	0	0.0000
+pplan	1	class(authorize)	Step	Activity	0	0.0000
+pplan	1	class(activate)	Step	Activity	0	0.0000
+pplan	1	role(agent)	wasAssociatedWith	wasAssociatedWith	1	1.0000
+pplan	1	role(object)	used	used	1	1.0000
+pplan	1	role(result)	generated,hasOutputVar	generated	0	0.5000
+pplan	1	role(instrument)		used	0	0.0000
+pplan	1	role(recipient)	wasAttributedTo		0	0.0000
+pplan	1	role(sender)			1	1.0000
+pplan	1	role(input)	hasInputVar,used	used	0	0.5000
+pplan	1	role(reference)		used	0	0.0000
+pplan	1	role(authorization)	wasDerivedFrom		0	0.0000
+pplan	2	class(generate)	Step	Activity	0	0.0000
+pplan	2	class(send)	Step	Activity	0	0.0000
+pplan	2	class(receive)	Step	Activity	0	0.0000
+pplan	2	class(compare)	Step	Activity	0	0.0000
+pplan	2	class(review)	Step	Activity	0	0.0000
+pplan	2	class(approve)	Step	Activity	0	0.0000
+pplan	2	class(authorize)	Step	Activity	0	0.0000
+pplan	2	class(activate)	Step	Activity	0	0.0000
+pplan	2	role(agent)	wasAssociatedWith	wasAssociatedWith	1	1.0000
+pplan	2	role(object)	used	used	1	1.0000
+pplan	2	role(result)	generated	generated	1	1.0000
+pplan	2	role(instrument)	used	used	1	1.0000
+pplan	2	role(recipient)			1	1.0000
+pplan	2	role(sender)			1	1.0000
+pplan	2	role(input)	used	used	1	1.0000
+pplan	2	role(reference)	used	used	1	1.0000
+pplan	2	role(authorization)	wasInfluencedBy		0	0.0000
+pplan	3	class(generate)	Step	Activity	0	0.0000
+pplan	3	class(send)	Step	Activity	0	0.0000
+pplan	3	class(receive)	Step	Activity	0	0.0000
+pplan	3	class(compare)	Step	Activity	0	0.0000
+pplan	3	class(review)	Step	Activity	0	0.0000
+pplan	3	class(approve)	Step	Activity	0	0.0000
+pplan	3	class(authorize)	Step	Activity	0	0.0000
+pplan	3	class(activate)	Step	Activity	0	0.0000
+pplan	3	role(agent)	wasAssociatedWith	wasAssociatedWith	1	1.0000
+pplan	3	role(object)	hasInputVar,used	used	0	0.5000
+pplan	3	role(result)	generated,hasOutputVar	generated	0	0.5000
+pplan	3	role(instrument)	used	used	1	1.0000
+pplan	3	role(recipient)	wasAttributedTo		0	0.0000
+pplan	3	role(sender)	wasAttributedTo		0	0.0000
+pplan	3	role(input)	hasInputVar,used	used	0	0.5000
+pplan	3	role(reference)	used	used	1	1.0000
+pplan	3	role(authorization)	wasInformedBy		0	0.0000
+odrl	1	class(generate)	Action	Permission	0	0.0000
+odrl	1	class(send)	Action	Permission	0	0.0000
+odrl	1	class(receive)	Action	Permission	0	0.0000
+odrl	1	class(compare)	Action	Permission	0	0.0000
+odrl	1	class(review)	Action	Permission	0	0.0000
+odrl	1	class(approve)	Permission	Permission	1	1.0000
+odrl	1	class(authorize)	Permission	Permission	1	1.0000
+odrl	1	class(activate)	Action	Permission	0	0.0000
+odrl	1	role(agent)	assigner	assignee	0	0.0000
+odrl	1	role(object)	target	target	1	1.0000
+odrl	1	role(result)	output	output	1	1.0000
+odrl	1	role(instrument)			1	1.0000
+odrl	1	role(recipient)	assignee		0	0.0000
+odrl	1	role(sender)	assigner		0	0.0000
+odrl	1	role(input)		target	0	0.0000
+odrl	1	role(reference)		target	0	0.0000
+odrl	1	role(authorization)	hasPolicy	assigner	0	0.0000
+odrl	2	class(generate)	Action	Permission	0	0.0000
+odrl	2	class(send)	Action	Permission	0	0.0000
+odrl	2	class(receive)	Action	Permission	0	0.0000
+odrl	2	class(compare)	Action	Permission	0	0.0000
+odrl	2	class(review)	Action	Permission	0	0.0000
+odrl	2	class(approve)	Action	Permission	0	0.0000
+odrl	2	class(authorize)	Action	Permission	0	0.0000
+odrl	2	class(activate)	Action	Permission	0	0.0000
+odrl	2	role(agent)	assigner	assignee	0	0.0000
+odrl	2	role(object)	target	target	1	1.0000
+odrl	2	role(result)	output	output	1	1.0000
+odrl	2	role(instrument)			1	1.0000
+odrl	2	role(recipient)	assignee		0	0.0000
+odrl	2	role(sender)	assigner		0	0.0000
+odrl	2	role(input)		target	0	0.0000
+odrl	2	role(reference)		target	0	0.0000
+odrl	2	role(authorization)		assigner	0	0.0000
+odrl	3	class(generate)	Action	Permission	0	0.0000
+odrl	3	class(send)	Action	Permission	0	0.0000
+odrl	3	class(receive)	Action	Permission	0	0.0000
+odrl	3	class(compare)	Constraint	Permission	0	0.0000
+odrl	3	class(review)	Action	Permission	0	0.0000
+odrl	3	class(approve)	Permission	Permission	1	1.0000
+odrl	3	class(authorize)	Permission	Permission	1	1.0000
+odrl	3	class(activate)	Action	Permission	0	0.0000
+odrl	3	role(agent)		assignee	0	0.0000
+odrl	3	role(object)	target	target	1	1.0000
+odrl	3	role(result)	output	output	1	1.0000
+odrl	3	role(instrument)			1	1.0000
+odrl	3	role(recipient)	assignee		0	0.0000
+odrl	3	role(sender)	assigner		0	0.0000
+odrl	3	role(input)		target	0	0.0000
+odrl	3	role(reference)	rightOperand,rightOperandReference	target	0	0.0000
+odrl	3	role(authorization)		assigner	0	0.0000
+org	1	role(membership)	hasMember,hasMembership,member,memberOf,organization	hasMembership,memberOf	0	0.4000
+org	1	role(post)	hasPost,heldBy,holds,postIn	holds	0	0.2500
+org	1	role(reporting_line)	reportsTo	reportsTo	1	1.0000
+org	1	role(decision_authority)			1	1.0000
+org	2	role(membership)	hasMembership,memberOf	hasMembership,memberOf	1	1.0000
+org	2	role(post)	heldBy,holds	holds	0	0.5000
+org	2	role(reporting_line)	reportsTo	reportsTo	1	1.0000
+org	2	role(decision_authority)			1	1.0000
+org	3	role(membership)	hasMember,hasMembership,member,memberOf,organization	hasMembership,memberOf	0	0.4000
+org	3	role(post)	hasPost,heldBy,holds,postIn	holds	0	0.2500
+org	3	role(reporting_line)	reportsTo	reportsTo	1	1.0000
+org	3	role(decision_authority)			1	1.0000
+dpv	1	class(generate)	Generate	Generate	1	1.0000
+dpv	1	class(send)	Transmit	Transmit	1	1.0000
+dpv	1	class(receive)	Acquire	Acquire	1	1.0000
+dpv	1	class(compare)	Match	Match	1	1.0000
+dpv	1	class(review)	Assess	Assess	1	1.0000
+dpv	1	class(approve)		Processing	0	0.0000
+dpv	1	class(authorize)		Processing	0	0.0000
+dpv	1	class(activate)		Use	0	0.0000
+dpv	1	role(agent)	hasActiveEntity	hasActiveEntity,hasResponsibleEntity	0	0.5000
+dpv	1	role(object)	hasData	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.2500
+dpv	1	role(result)	hasOutcome	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.0000
+dpv	1	role(instrument)	isImplementedUsingTechnology	isImplementedUsingTechnology	1	1.0000
+dpv	1	role(recipient)	hasRecipient,hasRecipientDataController,hasRecipientThirdParty	hasDataImporter,hasDataProcessor,hasRecipient,hasRecipientDataController,hasRecipientThirdParty	0	0.6000
+dpv	1	role(sender)	hasDataSource	hasDataExporter	0	0.0000
+dpv	1	role(input)	hasData	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.2500
+dpv	1	role(reference)		hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.0000
+dpv	1	role(authorization)			1	1.0000
+dpv	2	class(generate)	Generate	Generate	1	1.0000
+dpv	2	class(send)	Transmit	Transmit	1	1.0000
+dpv	2	class(receive)	Acquire	Acquire	1	1.0000
+dpv	2	class(compare)	Match	Match	1	1.0000
+dpv	2	class(review)	Assess	Assess	1	1.0000
+dpv	2	class(approve)		Processing	0	0.0000
+dpv	2	class(authorize)		Processing	0	0.0000
+dpv	2	class(activate)		Use	0	0.0000
+dpv	2	role(agent)	hasActiveEntity	hasActiveEntity,hasResponsibleEntity	0	0.5000
+dpv	2	role(object)	hasData	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.2500
+dpv	2	role(result)	hasOutcome	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.0000
+dpv	2	role(instrument)	isImplementedUsingTechnology	isImplementedUsingTechnology	1	1.0000
+dpv	2	role(recipient)	hasRecipient,hasRecipientDataController,hasRecipientThirdParty	hasDataImporter,hasDataProcessor,hasRecipient,hasRecipientDataController,hasRecipientThirdParty	0	0.6000
+dpv	2	role(sender)	hasDataSource	hasDataExporter	0	0.0000
+dpv	2	role(input)	hasDataSource	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.0000
+dpv	2	role(reference)		hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.0000
+dpv	2	role(authorization)			1	1.0000
+dpv	3	class(generate)	Generate	Generate	1	1.0000
+dpv	3	class(send)	Transmit	Transmit	1	1.0000
+dpv	3	class(receive)	Acquire	Acquire	1	1.0000
+dpv	3	class(compare)	Match	Match	1	1.0000
+dpv	3	class(review)	Assess	Assess	1	1.0000
+dpv	3	class(approve)		Processing	0	0.0000
+dpv	3	class(authorize)		Processing	0	0.0000
+dpv	3	class(activate)		Use	0	0.0000
+dpv	3	role(agent)	hasActiveEntity	hasActiveEntity,hasResponsibleEntity	0	0.5000
+dpv	3	role(object)	hasData	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.2500
+dpv	3	role(result)	hasOutcome	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.0000
+dpv	3	role(instrument)	isImplementedUsingTechnology	isImplementedUsingTechnology	1	1.0000
+dpv	3	role(recipient)	hasRecipient,hasRecipientDataController,hasRecipientThirdParty	hasDataImporter,hasDataProcessor,hasRecipient,hasRecipientDataController,hasRecipientThirdParty	0	0.6000
+dpv	3	role(sender)	hasDataExporter	hasDataExporter	1	1.0000
+dpv	3	role(input)	hasDataSource	hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.0000
+dpv	3	role(reference)		hasData,hasPersonalData,hasUncategorisedData,hasUnstructuredData	0	0.0000
+dpv	3	role(authorization)			1	1.0000

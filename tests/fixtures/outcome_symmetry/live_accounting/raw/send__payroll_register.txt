@@ -1,0 +1,8 @@
+outcomes([
+  outcome(sent_to_wrong_recipient, recipient_address_incorrect, correct),
+  outcome(delayed_delivery, system_latency_exceeded, retry),
+  outcome(duplicate_sent, idempotency_check_failed, notify),
+  outcome(corrupted_register, file_integrity_check_failed, correct),
+  outcome(unauthorized_access, permission_misconfigured, escalate),
+  outcome(incomplete_register, data_validation_failed, abort)
+]).

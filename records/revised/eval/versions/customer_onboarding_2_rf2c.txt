@@ -1,0 +1,39 @@
+Process: customer onboarding
+
+1. The customer generates the customer application, using the ar system.
+2. The customer sends the customer application to the ar clerk, using the ar system.
+3. The ar clerk receives the customer application from the customer, using the ar system.
+4. The ar clerk sends the customer application to the compliance officer, using the ar system.
+5. The compliance officer receives the customer application from the ar clerk, using the ar system.
+6. The compliance officer generates the kyc check (based on the customer application), using the ar system.
+7. The compliance officer compares the kyc check (based on the customer application), using the ar system.
+8. The compliance officer approves the kyc check (based on the customer application), using the ar system.
+   - If returned for correction instead: the cfo sends the financial statement to the finance manager, using the gl system; then the finance department receives the expense claim from the manager, using the expense system; then the finance manager sends the purchase requisition to the cost center manager, using the erp system; then the customer receives the contract from the ar clerk, using the ar system; then the manager modifies the expense claim, using the expense system; then the manager sends the expense claim to the employee, using the expense system; then the accountant receives the financial statement from the finance manager, using the gl system; then the finance manager sends the three way match decline notice to the three way match, using the erp system; then the vendor receives the vendor application from the procurement officer, using the vendor portal; then the hr clerk modifies the timesheet, using the hr system; then it comes back to step 8 for a new decision.
+   - If declined instead: the payroll officer generates the journal entry, using the payroll system; then the payroll officer sends the payroll register to the payroll manager, using the payroll system; then the ar clerk receives the contract, using the ar system; the case ends here.
+9. The compliance officer sends the kyc check to the ar clerk, using the ar system.
+10. The ar clerk receives the kyc check from the compliance officer, using the ar system.
+11. The ar clerk generates the credit assessment (based on the customer application), using the ar system.
+12. The ar clerk compares the credit assessment (based on the customer application), using the ar system.
+13. The ar clerk sends the credit assessment to the credit analyst, using the ar system.
+14. The credit analyst receives the credit assessment from the ar clerk, using the ar system.
+15. The credit analyst approves the credit assessment (based on the customer application), using the ar system.
+   - If returned for correction instead: the finance clerk sends the expense report to the employee, using the erp system; then the ap clerk receives the three way match decline notice from the finance manager, using the ap system; then the procurement officer modifies the purchase requisition, using the procurement system; then the credit analyst sends the credit check decline notice to the credit check, using the erp system; then the finance manager receives the vendor master record from the vendor master analyst, using the erp system; then it comes back to step 15 for a new decision.
+   - If declined instead: the finance manager generates the vendor verification, using the erp system; then the finance manager sends the three way match to the ap clerk, using the erp system; then the treasury analyst receives the payment run, using the banking system; the case ends here.
+16. The credit analyst sends the credit assessment to the ar clerk, using the ar system.
+17. The ar clerk receives the credit assessment from the credit analyst, using the ar system.
+18. The ar clerk generates the customer verification (based on the customer application), using the ar system.
+19. The ar clerk compares the customer verification (based on the kyc check), using the ar system.
+20. The ar clerk compares the customer verification (based on the credit assessment), using the ar system.
+21. The ar clerk sends the customer verification to the finance manager, using the ar system.
+22. The finance manager receives the customer verification from the ar clerk, using the ar system.
+23. The finance manager approves the customer verification, using the ar system.
+   - If returned for correction instead: the ar clerk sends the customer receipt to the ar manager, using the erp system; then the treasurer receives the purchase requisition outcome notice from the procurement officer, using the ap system; then the reconciliation analyst modifies the reconciliation, using the ledger system; then the finance manager sends the payroll run to the payroll officer, using the payroll system; then the employee receives the expense report, using the portal; then it comes back to step 23 for a new decision.
+   - If declined instead: the manager generates the expense claim, using the expense system; then the employee sends the expense report to the finance clerk, using the portal; then the cost center manager receives the expense report from the finance clerk, using the erp system; the case ends here.
+24. The supervisor sends the timesheet to the employee, using the hr system.
+25. The sales clerk receives the sales order from the sales manager, using the crm.
+26. The operations officer generates the customer master record (based on the customer verification), using the ar system.
+27. The operations officer generates the credit limit (based on the customer master record), using the ar system.
+28. The operations officer activates the customer master record (based on the credit limit), using the ar system.
+29. The compliance officer generates the vendor application, using the erp system.
+30. The ar clerk sends the customer receipt decline notice to the ar manager, using the erp system.
+31. The employee receives the expense claim, using the expense system.

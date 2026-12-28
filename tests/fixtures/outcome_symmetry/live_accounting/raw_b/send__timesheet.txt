@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, wrong_officer_selected, correct),
+  outcome(rejected, invalid_timesheet_format, correct),
+  outcome(partially_sent, network_interruption, retry),
+  outcome(delayed, payroll_system_overload, notify),
+  outcome(unauthorized, missing_approval_signature, escalate),
+  outcome(corrupted, file_encoding_error, abort)
+])

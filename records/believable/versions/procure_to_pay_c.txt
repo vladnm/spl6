@@ -1,0 +1,76 @@
+Process: procure to pay
+
+1. The procurement officer generates the purchase requisition (based on the finance manager), using the procurement system.
+2. The procurement officer sends the purchase requisition to the finance manager, using the procurement system.
+   - Control on this step (by the procurement officer): debits equal credits. If the purchase requisition is received unbalanced instead, the purchase requisition is corrected and the step is repeated.
+3. The finance manager receives the purchase requisition from the procurement officer, using the erp system.
+   - Control on this step (by the finance manager): ar system available. If the purchase requisition is system rejected instead, the case is closed.
+4. The finance manager approves the purchase requisition (based on the procurement officer), using the erp system.
+   - Control on this step (by the finance manager): posting period open. If the purchase requisition is received wrong period instead, the purchase requisition is corrected and the step is repeated.
+5. The procurement officer generates the purchase order (based on the purchase requisition), using the procurement system.
+   - Control on this step (by the procurement officer): incomplete kyc fields. If the purchase order is partial match instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The procurement officer sends the purchase order to the ap clerk, using the procurement system.
+7. The ap clerk receives the purchase order from the procurement officer, using the ap system.
+   - Control on this step (by the ap clerk): trial balance not balanced. If the purchase order is generated unbalanced instead, the case is closed.
+   - Control on this step (by the ap clerk): quantity variance exceeds tolerance. If the purchase order is quantity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The vendor generates the vendor invoice.
+   - Control on this step (by the vendor): budget availability. If the vendor invoice is budget exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The vendor sends the vendor invoice to the ap clerk.
+10. The ap clerk receives the vendor invoice from the vendor, using the ap system.
+11. The receiving clerk generates the goods receipt (based on the vendor), using the erp system.
+12. The receiving clerk sends the goods receipt to the ap clerk, using the erp system.
+13. The ap clerk receives the goods receipt from the receiving clerk, using the ap system.
+   - Control on this step (by the ap clerk): within deadline. If the goods receipt is received late instead, the problem is recorded and the people concerned are notified; the case stops here.
+14. The ap clerk compares the purchase order (based on the goods receipt), using the ap system.
+   - Control on this step (by the ap clerk): match validation failed. If the purchase order is rejected by recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): balance check passed. If the purchase order is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+15. The ap clerk compares the vendor invoice (based on the purchase order), using the ap system.
+   - Control on this step (by the ap clerk): all accounts included. If the vendor invoice is incomplete coverage instead, the vendor invoice is corrected and the step is repeated.
+16. The ap clerk generates the three way match (based on the vendor invoice), using the ap system.
+   - Control on this step (by the ap clerk): accounting period closed. If the three way match is wrong period posted instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): account code valid. If the three way match is rejected by gl instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): fraud check flagged. If the three way match is locked for review instead, the case is escalated to a decision-maker and waits until it is resolved.
+17. The ap clerk sends the three way match to the finance manager, using the ap system.
+   - Control on this step (by the ap clerk): attachment missing. If the three way match is incomplete instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap clerk): auditor permissions insufficient. If the three way match is review blocked by access control instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): sender is authorized accountant. If the three way match is unauthorized source instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap clerk): erp system data not synced. If the three way match is stale finding data instead, the step is repeated.
+18. The finance manager receives the three way match from the ap clerk, using the erp system.
+   - Control on this step (by the finance manager): clerk has permission. If the three way match is generated unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): clerk permission level. If the three way match is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): idempotency check passed. If the three way match is duplicate posted instead, the three way match is corrected and the step is repeated.
+19. The finance manager approves the three way match (based on the ap system), using the erp system.
+   - Control on this step (by the finance manager): sender authorized. If the three way match is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): required fields present. If the three way match is received incomplete instead, the problem is recorded and the people concerned are notified; the case stops here.
+20. The finance manager sends the three way match to the ap system, using the erp system.
+   - Control on this step (by the finance manager): attachment missing. If the three way match is incomplete instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the finance manager): quantity variance exceeds tolerance. If the three way match is quantity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): data completeness. If the three way match is received incomplete instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the finance manager): access controls bypassed. If the three way match is unauthorized override instead, the case is closed.
+21. The ap system receives the three way match from the finance manager.
+   - Control on this step (by the ap system): debits equal credits. If the three way match is out of balance instead, the three way match is corrected and the step is repeated.
+   - Control on this step (by the ap system): quantity matches po. If the three way match is quantity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): system data outdated since review. If the three way match is stale review instead, the problem is recorded and the people concerned are notified; the case stops here.
+22. The ap system generates the payment (based on the three way match).
+   - Control on this step (by the ap system): po quantity equals invoice quantity. If the payment is quantity mismatch instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the ap system): recipient confirmation. If the payment is unacknowledged instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): requisition locked by other process. If the payment is approval blocked instead, the case is closed.
+   - Control on this step (by the ap system): source payment reference missing. If the payment is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+23. The ap system sends the payment to the vendor.
+   - Control on this step (by the ap system): vendor status active. If the payment is vendor on hold instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): quantity within tolerance. If the payment is quantity mismatch instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the ap system): finding complete. If the payment is incomplete finding instead, the payment is corrected and the step is repeated.
+   - Control on this step (by the ap system): customer record ambiguous. If the payment is duplicate identity instead, the case is escalated to a decision-maker and waits until it is resolved.
+24. The vendor receives the payment from the ap system.
+   - Control on this step (by the vendor): transaction atomicity maintained. If the payment is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the vendor): sender authorization. If the payment is received unauthorized instead, the case is closed.
+   - Control on this step (by the vendor): tolerance threshold exceeded. If the payment is approved with variance instead, the case is escalated to a decision-maker and waits until it is resolved.
+25. The ap system generates the journal entry (based on the payment).
+   - Control on this step (by the ap system): vendor master data incorrect. If the journal entry is wrong payee instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ap system): amount correct. If the journal entry is overpaid instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): permission valid. If the journal entry is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+26. The ap system sends the journal entry to the ledger system.
+   - Control on this step (by the ap system): correct account. If the journal entry is misapplied instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the ap system): expense within policy limits. If the journal entry is policy violation flagged instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): recipient address correct. If the journal entry is sent to wrong recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ap system): amount consistency. If the journal entry is received mismatched instead, the case is escalated to a decision-maker and waits until it is resolved.

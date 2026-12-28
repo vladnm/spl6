@@ -1,0 +1,1 @@
+chain([action(create_mc8_0,generate,ledger_system,gl_system,trial_balance,accountant,'trial_balance:generated')])

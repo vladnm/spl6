@@ -1,0 +1,1 @@
+chain([action(a1,generate,customer,web_browser,credit_info,at(customer,customer_device),'credit_info:generated'),action(a2,send,customer,web_browser,credit_info,at(retail_store,retail_store_office),'credit_info:sent')])

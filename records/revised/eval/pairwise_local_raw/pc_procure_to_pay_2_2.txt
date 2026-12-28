@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because its exception handling paths (returns and declines) logically involve the correct parties (e.g., the approver sending the item back to the creator for modification) and use relevant documents, whereas Description A contains nonsensical steps where unrelated roles (like a credit analyst or payroll officer) handle documents from completely different business processes (like timesheets or payroll runs) during a procurement approval.

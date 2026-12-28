@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misapplied, wrong_account_reference, correct),
+  outcome(partial_amount, insufficient_funds, notify),
+  outcome(delayed, bank_processing_delay, retry),
+  outcome(unmatched, missing_remittance_advice, correct),
+  outcome(rejected, invalid_account_details, correct),
+  outcome(flagged, suspicious_activity_review, escalate)
+])

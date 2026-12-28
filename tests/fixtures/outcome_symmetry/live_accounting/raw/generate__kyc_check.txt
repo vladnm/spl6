@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_check_generated, duplicate_detection_missing, correct),
+outcome(generated_with_stale_data, customer_application_outdated, notify),
+outcome(generated_incomplete, required_fields_missing, correct),
+outcome(generated_but_unverified, third_party_verification_unavailable, retry),
+outcome(generated_with_mismatched_identity, identity_data_mismatch, escalate),
+outcome(generation_blocked_by_sanction_hit, sanctions_list_match, escalate)
+])

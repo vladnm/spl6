@@ -1,0 +1,3 @@
+A
+
+Description A communicates the outcome of every approval (credit check, sales order, customer receipt, journal entry) with a formal decision notice, mirroring its decline paths, which better matches real organisations that document approval outcomes for audit and control.

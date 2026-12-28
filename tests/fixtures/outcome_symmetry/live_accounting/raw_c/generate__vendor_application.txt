@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, counterpart_valid, notify),
+outcome(incomplete, required_fields_complete, correct),
+outcome(unauthorized, vendor_permission_granted, escalate),
+outcome(stalled, erp_system_responsive, retry),
+outcome(orphaned, counterpart_exists, escalate),
+outcome(rejected, validation_rules_satisfied, correct)
+])

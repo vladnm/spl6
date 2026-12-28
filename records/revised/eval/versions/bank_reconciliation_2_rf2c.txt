@@ -1,0 +1,28 @@
+Process: bank reconciliation
+
+1. The banking system generates the bank statement.
+2. The banking system sends the bank statement to the reconciliation analyst.
+3. The reconciliation analyst receives the bank statement from the banking system, using the banking system.
+4. The ledger system generates the ledger record.
+5. The ledger system sends the ledger record to the reconciliation analyst.
+6. The reconciliation analyst receives the ledger record from the ledger system, using the ledger system.
+7. The reconciliation analyst compares the bank statement (based on the ledger record), using the ledger system.
+8. The reconciliation analyst detects the reconciling item (based on the bank statement), using the ledger system.
+9. The reconciliation analyst inspects the reconciling item (based on the ledger record), using the ledger system.
+10. The reconciliation analyst requests the reconciling item, using the ledger system.
+11. The reconciliation analyst resolves the reconciling item (based on the ledger record), using the ledger system.
+12. The reconciliation analyst records the reconciling item (based on the ledger record), using the ledger system.
+13. The reconciliation analyst generates the reconciliation (based on the reconciling item), using the ledger system.
+14. The reconciliation analyst sends the reconciliation to the treasurer, using the ledger system.
+15. The treasurer receives the reconciliation from the reconciliation analyst, using the ledger system.
+16. The treasurer reviews the reconciliation, using the ledger system.
+17. The treasurer sends the reconciliation to the controller, using the ledger system.
+18. The controller receives the reconciliation from the treasurer, using the ledger system.
+19. The controller reviews the reconciliation, using the ledger system.
+20. The controller approves the reconciliation, using the ledger system.
+   - If returned for correction instead: the customer sends the payment decline notice to the ar clerk, using the customer system; then the treasurer receives the payment run decline notice from the treasury analyst, using the banking system; then the cost center manager sends the purchase requisition to the finance manager, using the erp system; then the ar clerk receives the ar invoice from the customer, using the ar system; then the cost center manager modifies the expense claim (based on the finance department), using the expense system; then the procurement officer sends the vendor verification, using the erp system; then the customer receives the ar invoice from the ar clerk, using the customer system; then the customer sends the contract to the ar clerk, using the ar system; then the audit manager receives the audit report from the auditor, using the erp system; then it comes back to step 20 for a new decision.
+21. The controller sends the reconciliation to the treasurer, using the ledger system.
+22. The treasurer receives the reconciliation from the controller, using the ledger system.
+23. The treasurer sends the reconciliation to the reconciliation analyst, using the ledger system.
+24. The reconciliation analyst receives the reconciliation from the treasurer, using the ledger system.
+25. The reconciliation analyst archives the reconciliation, using the ledger system.

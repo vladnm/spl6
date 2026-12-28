@@ -1,0 +1,1 @@
+outcomes([outcome(misclassified, account_code_correct, correct), outcome(rejected, ledger_account_active, notify), outcome(held_for_review, amount_within_threshold, escalate), outcome(partially_matched, amounts_reconcile, correct), outcome(stale, ledger_balance_current, retry), outcome(unauthorized, user_has_posting_rights, escalate)]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_with_override, credit_limit_exceeded, escalate),
+  outcome(stale_check, credit_check_expired, retry),
+  outcome(manual_review_required, credit_score_borderline, escalate),
+  outcome(bureau_unavailable, credit_bureau_timeout, retry),
+  outcome(amount_mismatch, order_total_changed_since_check, correct),
+  outcome(customer_on_hold, credit_hold_flag_active, notify)
+]).

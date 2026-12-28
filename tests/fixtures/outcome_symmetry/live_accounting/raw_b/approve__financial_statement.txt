@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_errors, data_integrity_check_skipped, escalate),
+outcome(partially_approved, multi_period_statement_split, correct),
+outcome(approval_reversed, post_approval_adjustment_detected, abort),
+outcome(stale_approval, financial_period_already_closed, notify),
+outcome(locked_for_approval, concurrent_edit_in_progress, retry),
+outcome(approval_mismatch, accountant_data_not_synced, correct)
+]).

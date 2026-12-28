@@ -1,0 +1,6 @@
+% model: claude-sonnet-5  stop: end_turn  tokens_in: 3058  tokens_out: 302  prompt_sha1: aa894ea12816483438828c9c4b9e5b50c17f2179
+ROLE	membership	memberOf, hasMembership, hasMember, member, organization
+ROLE	post	holds, heldBy, hasPost, postIn
+ROLE	reporting_line	reportsTo
+ROLE	decision_authority	NONE
+END

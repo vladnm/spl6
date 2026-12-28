@@ -1,0 +1,1 @@
+chain([action(a1, compare, analogy_engine, analogy_method, pendulum, source_case, 'case:pendulum_source_case')])

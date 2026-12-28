@@ -1,0 +1,8 @@
+outcomes([
+  outcome(generated_unbalanced, trial_balance_not_balanced, abort),
+  outcome(generated_with_suspense_entries, unclassified_accounts_present, correct),
+  outcome(generated_wrong_period, period_mismatch, correct),
+  outcome(partially_generated, missing_account_mappings, correct),
+  outcome(duplicate_statement, prior_statement_already_exists, notify),
+  outcome(generated_pending_approval, prior_period_not_closed, escalate)
+]).

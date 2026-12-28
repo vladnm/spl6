@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it omits the redundant "decision notice" steps (14-16 and 21-23 in Description A) where managers generate and send separate notifications to intermediate roles, as real-world expense systems typically use the approval status change itself to trigger the next workflow stage without requiring explicit, separate notification documents to be routed through the chain.

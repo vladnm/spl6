@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_application, uniqueness_check, notify),
+outcome(incomplete_application, required_fields_filled, correct),
+outcome(unauthorized_request, customer_authenticated, abort),
+outcome(generation_timeout, system_responsive, retry),
+outcome(misrouted_application, correct_clerk_assigned, escalate),
+outcome(unsubmitted_application, submission_triggered, retry)
+]).

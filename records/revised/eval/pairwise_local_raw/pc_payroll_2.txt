@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because its exception handling loops involve the correct parties (e.g., the manager returning a timesheet to the employee, or the finance manager returning a payroll run to the payroll officer) and use the appropriate systems, whereas Description A contains nonsensical steps involving unrelated roles (like AR clerks and sales managers) and systems (like CRM and ERP) that have no place in a standard payroll workflow.

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(stale_data_used, customer_application_up_to_date, correct),
+  outcome(incomplete_assessment, required_fields_present, retry),
+  outcome(misassigned_application, correct_applicant_identity, escalate),
+  outcome(unauthorized_generation, clerk_has_permission, abort),
+  outcome(policy_violation, meets_regulatory_rules, escalate),
+  outcome(orphaned_assessment, linked_to_application_record, correct)
+])

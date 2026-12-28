@@ -1,0 +1,28 @@
+Process: customer onboarding
+
+1. The customer generates the customer application (based on the ar clerk), using the ar system.
+2. The customer sends the customer application to the ar clerk, using the ar system.
+   - Control on this step (by the customer): data integrity. If the customer application is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The ar clerk receives the customer application from the customer, using the ar system.
+4. The ar clerk generates the credit assessment (based on the customer application), using the ar system.
+   - Control on this step (by the ar clerk): clerk has permission. If the credit assessment is generated unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+5. The ar clerk compares the customer application (based on the credit assessment), using the ar system.
+   - Control on this step (by the ar clerk): clerk permission level. If the customer application is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): credit assessment currency. If the customer application is stale data instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The ar clerk sends the customer application to the finance manager, using the ar system.
+   - Control on this step (by the ar clerk): data integrity. If the customer application is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The finance manager receives the customer application from the ar clerk, using the ar system.
+8. The finance manager approves the customer application (based on the ar clerk), using the ar system.
+   - Control on this step (by the finance manager): credit limit exceeds policy. If the customer application is approved with conditions instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): conflicting approval detected. If the customer application is approval reversed instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The finance manager generates the customer master (based on the customer application), using the ar system.
+   - Control on this step (by the finance manager): approval not obtained. If the customer master is unauthorized generation instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): incomplete application data. If the customer master is partial generated instead, the customer master is corrected and the step is repeated.
+   - Control on this step (by the finance manager): system timeout. If the customer master is delayed generation instead, the step is repeated.
+10. The finance manager generates the credit limit (based on the customer master), using the ar system.
+   - Control on this step (by the finance manager): customer master mismatch. If the credit limit is generated for wrong customer instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): approval matrix not applied. If the credit limit is generated unauthorized value instead, the case is escalated to a decision-maker and waits until it is resolved.
+11. The finance manager activates the customer master (based on the credit limit), using the ar system.
+   - Control on this step (by the finance manager): invalid credit limit value. If the customer master is rejected instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): credit limit exceeds policy threshold. If the customer master is activated with warnings instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): incomplete credit limit data. If the customer master is partially activated instead, the customer master is corrected and the step is repeated.

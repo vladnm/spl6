@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete_record, missing_mandatory_fields, correct),
+  outcome(unauthorized_source, sender_not_verified, escalate),
+  outcome(mismatched_vendor_id, identifier_mismatch, correct),
+  outcome(outdated_data, data_not_current, retry),
+  outcome(format_incompatible, unsupported_file_format, correct),
+  outcome(compliance_flagged, missing_tax_identifier, escalate)
+])

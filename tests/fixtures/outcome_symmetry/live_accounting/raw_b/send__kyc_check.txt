@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, wrong_recipient_address, correct),
+  outcome(rejected, incomplete_data, correct),
+  outcome(delayed, system_congestion, retry),
+  outcome(corrupted, data_integrity_failure, retry),
+  outcome(flagged, compliance_review_triggered, escalate),
+  outcome(unauthorized_access, access_control_breach, escalate)
+])

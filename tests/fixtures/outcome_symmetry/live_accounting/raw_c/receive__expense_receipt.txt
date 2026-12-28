@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misattributed, employee_identity_mismatch, correct),
+  outcome(incomplete_data, required_fields_present, correct),
+  outcome(policy_violation, expense_limit_compliance, escalate),
+  outcome(illegible, scan_quality_sufficient, notify),
+  outcome(late_submission, deadline_compliance, escalate),
+  outcome(system_rejected, erp_system_available, retry)
+]).

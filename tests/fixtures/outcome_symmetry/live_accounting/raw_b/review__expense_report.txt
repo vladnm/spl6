@@ -1,0 +1,8 @@
+outcomes([
+  outcome(unsubstantiated, receipt_missing, correct),
+  outcome(mismatched, amount_discrepancy, correct),
+  outcome(policy_violation, expense_exceeds_limit, escalate),
+  outcome(unauthorized, insufficient_permissions, escalate),
+  outcome(locked, concurrent_edit, retry),
+  outcome(unavailable, system_unreachable, retry)
+])

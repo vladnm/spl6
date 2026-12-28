@@ -1,0 +1,1 @@
+chain([action(a1, compare, analogy_engine, tide_model, tide_source_case, unknown, 'relation:gravitational_pull_causes_tide'), action(a2, generate, analogy_engine, comparison_result, tide_source_case, a1, 'output:moon_pulls_ocean_like_magnet_pulls_metal')])

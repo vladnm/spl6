@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misclassified, gl_account_selected_incorrectly, correct),
+  outcome(miscoded_amount, invoice_total_mismatch, correct),
+  outcome(unmatched_po, po_reference_missing, escalate),
+  outcome(wrong_cost_center, cost_center_invalid, correct),
+  outcome(tax_code_incorrect, tax_code_mismatch, correct),
+  outcome(routed_to_wrong_approver, approval_hierarchy_misconfigured, escalate)
+])

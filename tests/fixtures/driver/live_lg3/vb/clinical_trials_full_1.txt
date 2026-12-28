@@ -1,0 +1,1 @@
+chain([action(a1, review, data_monitoring_committee, trial_management_system, interim_analysis_result, interim_dataset, 'interim_analysis:reviewed')], deltas([add(interim_analysis_result)]))

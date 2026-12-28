@@ -1,0 +1,1 @@
+chain([action(pendulum_m1,compare,pendulum_reasoner,pendulum_reasoner,pendulum_source_case,pendulum_target_case,'source_case:recalled')])

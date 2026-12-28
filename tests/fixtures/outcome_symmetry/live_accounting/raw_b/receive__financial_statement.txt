@@ -1,0 +1,8 @@
+outcomes([
+outcome(received_incomplete, completeness_verified, correct),
+outcome(wrong_period, period_matches, correct),
+outcome(unauthorized_sender, sender_authorized, escalate),
+outcome(format_invalid, format_compliant, retry),
+outcome(data_mismatched, figures_reconciled, notify),
+outcome(received_unapproved, approval_obtained, escalate)
+]).

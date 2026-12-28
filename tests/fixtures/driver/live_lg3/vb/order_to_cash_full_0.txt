@@ -1,0 +1,1 @@
+chain([action(oc16,generate,ar_clerk,ar_system,journal_entry,customer_receipt,'journal_entry:generated')]))

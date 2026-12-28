@@ -1,0 +1,1 @@
+chain([action(a1, compare, analyst, analogy_method, pendulum_source_case, none, 'result:source_case_identified')], deltas([]))

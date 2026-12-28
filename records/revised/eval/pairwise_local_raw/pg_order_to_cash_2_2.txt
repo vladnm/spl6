@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it avoids the redundant and inefficient "decision notice" steps found in Description B, where an approver generates and sends a separate notification document to the requester immediately after approving the item, which is not standard practice in typical Order-to-Cash workflows.

@@ -1,0 +1,2 @@
+A
+Description A closes the loop by having the CFO issue a decision notice back down the chain, and routes corrections through the finance manager so the reporting hierarchy is respected, whereas B ends abruptly at approval and lets the CFO bypass the finance manager.

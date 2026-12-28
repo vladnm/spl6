@@ -1,0 +1,17 @@
+Process: internal controls audit
+
+1. The erp system generates the control sample.
+2. The erp system sends the control sample to the auditor.
+3. The auditor receives the control sample from the erp system, using the erp system.
+4. The auditor generates the control test (based on the control sample), using the erp system.
+5. The auditor compares the control sample (based on the control test), using the erp system.
+6. The auditor generates the control finding (based on the control test), using the erp system.
+7. The auditor generates the audit report (based on the control finding), using the erp system.
+8. The auditor sends the audit report to the finance manager, using the erp system.
+9. The finance manager receives the audit report from the auditor, using the erp system.
+10. The finance manager reviews the audit report, using the erp system.
+11. The finance manager approves the audit report, using the erp system.
+   - If returned for correction instead: the finance manager sends the audit report to the auditor, using the erp system; then the auditor receives the audit report from the finance manager, using the erp system; then the auditor modifies the audit report, using the erp system; then the auditor sends the audit report to the finance manager, using the erp system; then the finance manager receives the audit report from the auditor, using the erp system; then it comes back to step 11 for a new decision.
+12. The finance manager generates the audit report outcome notice, using the erp system.
+13. The finance manager sends the audit report outcome notice to the auditor, using the erp system.
+14. The auditor receives the audit report outcome notice from the finance manager, using the erp system.

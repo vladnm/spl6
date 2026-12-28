@@ -1,0 +1,1 @@
+chain([action(a1, compare, analyzer, analogy_method, eclipse_case, none, 'slot:eclipse_source_case'), action(a2, generate, analyzer, analogy_method, eclipse_case, a1, 'slot:eclipse_source_case')])

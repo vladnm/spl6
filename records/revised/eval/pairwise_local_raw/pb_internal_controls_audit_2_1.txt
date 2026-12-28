@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it accurately depicts the standard linear workflow of an internal controls audit, whereas Description A includes an illogical and redundant "returned for correction" loop that bypasses the finance manager's review and implies the audit committee directly manages document revisions, which is not how formal governance processes typically operate.

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_generation, incomplete_payment_data, correct),
+  outcome(misclassified_entries, wrong_account_mapping, correct),
+  outcome(out_of_balance, debit_credit_mismatch, escalate),
+  outcome(stale_snapshot, outdated_payment_batch, retry),
+  outcome(unauthorized_generation, insufficient_permissions, abort),
+  outcome(delayed_posting, system_timeout, retry)
+])

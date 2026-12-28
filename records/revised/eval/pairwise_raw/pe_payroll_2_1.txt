@@ -1,0 +1,2 @@
+B
+Description B is more realistic because in real payroll workflows an approval recorded in the HR, payroll, banking or ledger system is itself visible to the next participant, so Description A's separate "decision notice" generated and sent after every approval is redundant.

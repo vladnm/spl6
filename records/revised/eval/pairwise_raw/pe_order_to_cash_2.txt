@@ -1,0 +1,2 @@
+A
+Description B adds a redundant step where the credit manager sends a separate "credit check decision notice" and then also returns the approved credit check itself, whereas real organisations typically just return the approved credit check, as in A.

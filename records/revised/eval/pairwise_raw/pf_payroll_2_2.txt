@@ -1,0 +1,2 @@
+B
+Description B is more realistic because it informs submitters of each approval decision, routes corrections back through the actual chain of handoffs, and keeps each role working in its own system (for example, the payroll officer edits in the payroll system rather than the banking system).

@@ -1,0 +1,1 @@
+outcomes([outcome(misdirected, recipient_correct, escalate), outcome(incomplete, fields_complete, correct), outcome(illegible, document_legible, notify), outcome(unauthorized, identity_verified, abort), outcome(delayed, within_deadline, notify), outcome(misfiled, correct_categorization, correct)])

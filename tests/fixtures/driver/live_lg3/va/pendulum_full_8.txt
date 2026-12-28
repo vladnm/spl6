@@ -1,0 +1,1 @@
+chain([action(pendulum_m1, generate, pendulum_reasoner, pendulum_reasoner, pendulum_source_case, pendulum_target_case, 'source_case:recalled')], deltas(['source_case:recalled']))

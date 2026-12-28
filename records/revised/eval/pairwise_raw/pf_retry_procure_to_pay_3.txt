@@ -1,0 +1,3 @@
+A
+
+Description A keeps each role on its own system throughout. In B, the procurement officer and AP clerk switch to the ERP system only in the rework loops, and the receiving clerk uses the AP system, which is inconsistent. A also sends a corrected three-way match back through the finance manager for re-approval before it returns to the treasurer, a control B skips.

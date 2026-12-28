@@ -1,0 +1,8 @@
+outcomes([
+outcome(generated_with_missing_receipts, receipt_attachments_complete, correct),
+outcome(generated_with_wrong_amounts, source_transaction_data_accurate, correct),
+outcome(duplicate_report_created, idempotency_check_passed, notify),
+outcome(generated_for_wrong_period, reporting_period_valid, correct),
+outcome(stuck_pending_approval_routing, finance_clerk_assignment_resolved, escalate),
+outcome(generated_but_not_delivered, portal_notification_service_available, retry)
+]).

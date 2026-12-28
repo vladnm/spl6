@@ -1,0 +1,8 @@
+outcomes([
+outcome(misidentified, customer_identity_verified, correct),
+outcome(illegible, receipt_legible, notify),
+outcome(incomplete, receipt_complete, correct),
+outcome(expired, receipt_within_validity_period, abort),
+outcome(mismatched, receipt_matches_order, escalate),
+outcome(forged, receipt_authentic, escalate)
+])

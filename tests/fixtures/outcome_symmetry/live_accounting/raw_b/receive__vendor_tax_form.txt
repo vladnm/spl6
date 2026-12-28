@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_form_type, form_type_matches, correct),
+  outcome(incomplete_form, all_fields_present, correct),
+  outcome(unsigned_form, signature_present, correct),
+  outcome(vendor_mismatch, vendor_id_matches, escalate),
+  outcome(expired_form, tax_year_current, correct),
+  outcome(illegible_form, form_readable, retry)
+])

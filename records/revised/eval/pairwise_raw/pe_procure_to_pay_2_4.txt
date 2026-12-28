@@ -1,0 +1,2 @@
+A
+Description A is leaner and more consistent: in B, each approval produces a separate "decision notice" that

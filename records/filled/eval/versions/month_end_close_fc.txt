@@ -1,0 +1,64 @@
+Process: month end close
+
+1. The ledger system generates the journal entry, using the gl system.
+2. The ledger system sends the journal entry to the accountant, using the gl system.
+   - Control on this step (by the ledger system): identity data mismatch. If the journal entry is generated with mismatched identity instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): receipt amount matches claim. If the journal entry is amount mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ledger system): sender authorization valid. If the journal entry is unauthorized submission instead, the case is closed.
+   - Control on this step (by the ledger system): vendor account valid. If the journal entry is misdirected instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The accountant receives the journal entry from the ledger system, using the gl system.
+   - Control on this step (by the accountant): stale report version. If the journal entry is version conflict instead, the case is closed.
+   - Control on this step (by the accountant): data integrity. If the journal entry is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): duplicate check failed. If the journal entry is duplicate vendor created instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): ar system available. If the journal entry is system rejected instead, the case is closed.
+   - Control on this step (by the accountant): sender is authorized accountant. If the journal entry is unauthorized source instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The ledger system generates the reconciliation, using the gl system.
+5. The ledger system sends the reconciliation to the accountant, using the gl system.
+   - Control on this step (by the ledger system): debits equal credits. If the reconciliation is received unbalanced instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the ledger system): insufficient permissions. If the reconciliation is access denied instead, the case is closed.
+   - Control on this step (by the ledger system): balance check passed. If the reconciliation is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The accountant receives the reconciliation from the ledger system, using the gl system.
+   - Control on this step (by the accountant): unit price mismatch. If the reconciliation is price discrepancy instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): account code valid. If the reconciliation is rejected by gl instead, the reconciliation is corrected and the step is repeated.
+   - Control on this step (by the accountant): insufficient permissions. If the reconciliation is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): invalid credit limit value. If the reconciliation is rejected instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): matching rule found. If the reconciliation is unmatched instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The accountant generates the trial balance (based on the journal entry), using the gl system.
+   - Control on this step (by the accountant): sender authorization valid. If the trial balance is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): compliance check failed. If the trial balance is flagged for review instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): po approved. If the trial balance is unauthorized po instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): duplicate processing. If the trial balance is already compared instead, the case is closed.
+   - Control on this step (by the accountant): insufficient permissions. If the trial balance is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The accountant compares the trial balance (based on the reconciliation), using the gl system.
+   - Control on this step (by the accountant): credit limit exceeds policy. If the trial balance is approved with conditions instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): record count consistency. If the trial balance is mismatched received instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): transaction atomicity maintained. If the trial balance is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): permission misconfigured. If the trial balance is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): sender authorized. If the trial balance is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The accountant generates the adjusting entry (based on the trial balance), using the gl system.
+   - Control on this step (by the accountant): non compliance with gaap. If the adjusting entry is rejected instead, the case is closed.
+10. The accountant compares the trial balance (based on the adjusting entry), using the gl system.
+   - Control on this step (by the accountant): payment run unchanged since creation. If the trial balance is stale data instead, the case is closed.
+   - Control on this step (by the accountant): data integrity check failed. If the trial balance is corrupted instead, the case is closed.
+   - Control on this step (by the accountant): period alignment. If the trial balance is received wrong period instead, the trial balance is corrected and the step is repeated.
+   - Control on this step (by the accountant): transaction atomicity maintained. If the trial balance is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the accountant): sender permissions invalid. If the trial balance is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+11. The accountant generates the financial statement (based on the trial balance), using the gl system.
+   - Control on this step (by the accountant): debit credit equality. If the financial statement is unbalanced instead, the financial statement is corrected and the step is repeated.
+   - Control on this step (by the accountant): correct period reference. If the financial statement is wrong period instead, the financial statement is corrected and the step is repeated.
+12. The accountant sends the financial statement to the finance manager, using the gl system.
+   - Control on this step (by the accountant): account code valid. If the financial statement is rejected by gl instead, the financial statement is corrected and the step is repeated.
+   - Control on this step (by the accountant): customer account unblocked. If the financial statement is blocked by credit hold instead, the case is escalated to a decision-maker and waits until it is resolved.
+13. The finance manager receives the financial statement from the accountant, using the gl system.
+   - Control on this step (by the finance manager): erp access permissions insufficient. If the financial statement is comparison blocked instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): all accounts included. If the financial statement is sent incomplete instead, the financial statement is corrected and the step is repeated.
+   - Control on this step (by the finance manager): no fraud indicators. If the financial statement is fraud suspected instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): format compliance. If the financial statement is invalid format instead, the financial statement is corrected and the step is repeated.
+14. The finance manager reviews the financial statement, using the gl system.
+   - Control on this step (by the finance manager): receipt data outdated. If the financial statement is stale comparison instead, the case is closed.
+   - Control on this step (by the finance manager): invoice price within tolerance. If the financial statement is price variance exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+15. The finance manager approves the financial statement, using the gl system.
+   - If declined instead: the finance manager generates the financial statement decline notice (based on the financial statement), using the gl system; then the finance manager sends the financial statement decline notice to the accountant, using the gl system; then the accountant receives the financial statement decline notice from the finance manager, using the gl system; the case ends here.
+16. The finance manager generates the financial statement outcome notice, using the gl system.
+17. The finance manager sends the financial statement outcome notice to the accountant, using the gl system.
+18. The accountant receives the financial statement outcome notice from the finance manager, using the gl system.

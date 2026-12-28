@@ -1,0 +1,8 @@
+outcomes([
+  outcome(false_duplicate_flagged, fuzzy_match_threshold_too_low, correct),
+  outcome(true_duplicate_missed, receipt_data_incomplete, escalate),
+  outcome(comparison_stalled, expense_report_locked, retry),
+  outcome(partial_match_unresolved, multiple_candidate_reports_found, notify),
+  outcome(check_skipped, receipt_already_marked_checked, abort),
+  outcome(mismatched_currency_units, expense_report_currency_mismatch, correct)
+])

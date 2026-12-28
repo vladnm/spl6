@@ -1,0 +1,8 @@
+outcomes([
+  outcome(wrong_item, order_match_verified, correct),
+  outcome(quantity_mismatch, quantity_verified, correct),
+  outcome(duplicate_receipt, order_not_already_received, abort),
+  outcome(unauthorized_order, customer_authorization_valid, escalate),
+  outcome(incomplete_documentation, required_documents_present, notify),
+  outcome(system_rejected, ar_system_available, retry)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete, mandatory_fields_populated, correct),
+  outcome(misclassified, customer_type_rules_applied, correct),
+  outcome(unauthorized, approval_obtained, escalate),
+  outcome(orphaned, application_reference_linked, correct),
+  outcome(delayed, system_response_time_acceptable, retry),
+  outcome(inconsistent, credit_data_synchronized, notify)
+]).

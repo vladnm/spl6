@@ -1,0 +1,8 @@
+outcomes([
+outcome(stalled, data_outdated, retry),
+outcome(blocked, authorization_invalid, escalate),
+outcome(incomplete, required_fields_missing, correct),
+outcome(mismatched, identity_mismatch, escalate),
+outcome(rejected, policy_violation, abort),
+outcome(delayed, system_unresponsive, retry)
+])

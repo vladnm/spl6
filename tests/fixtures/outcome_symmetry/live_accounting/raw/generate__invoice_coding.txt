@@ -1,0 +1,1 @@
+outcomes([outcome(miscoded, gl_mapping_incorrect, correct), outcome(duplicate_coding, duplicate_invoice_check_failed, notify), outcome(partial_coding, line_items_incomplete, correct), outcome(wrong_cost_center, cost_center_lookup_failed, correct), outcome(stale_vendor_data, vendor_master_outdated, escalate), outcome(coding_delayed, system_unavailable, retry)]).

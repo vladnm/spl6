@@ -1,0 +1,8 @@
+outcomes([
+  outcome(approved_without_budget_check, budget_validation_service_available, escalate),
+  outcome(approval_reversed, post_approval_audit_flag_raised, escalate),
+  outcome(stuck_in_workflow, workflow_engine_responsive, retry),
+  outcome(approved_not_synced, downstream_erp_sync_success, retry),
+  outcome(locked_for_editing, record_not_concurrently_locked, retry),
+  outcome(approved_wrong_po, correct_purchase_order_selected, correct)
+]).

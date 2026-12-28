@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misposted, account_mapping_valid, correct),
+  outcome(unbalanced, debits_equal_credits, correct),
+  outcome(incomplete, required_fields_present, retry),
+  outcome(unauthorized, accountant_has_permission, escalate),
+  outcome(misdated, period_open, correct),
+  outcome(delayed, ledger_system_responsive, retry)
+])

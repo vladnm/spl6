@@ -1,0 +1,41 @@
+Process: expense reimbursement
+
+1. The employee picks up the receipt from the vendor, using the receipt scanner.
+2. The employee generates the expense claim (based on the receipt), using the expense system.
+3. The employee sends the expense claim to the manager, using the expense system.
+4. The manager receives the expense claim from the employee, using the expense system.
+5. The manager reviews the expense claim, using the expense system.
+6. The manager approves the expense claim, using the expense system.
+   - If returned for correction instead: the manager sends the expense claim to the employee, using the expense system; then the employee receives the expense claim from the manager, using the expense system; then the employee modifies the expense claim, using the expense system; then the employee sends the expense claim to the manager, using the expense system; then the manager receives the expense claim from the employee, using the expense system; then it comes back to step 6 for a new decision.
+   - If declined instead: the manager generates the expense claim decline notice (based on the expense claim), using the expense system; then the manager sends the expense claim decline notice to the employee, using the expense system; then the employee receives the expense claim decline notice from the manager, using the expense system; the case ends here.
+7. The manager generates the expense claim decision notice (based on the expense claim), using the expense system.
+8. The manager sends the expense claim decision notice to the employee, using the expense system.
+9. The employee receives the expense claim decision notice from the manager, using the expense system.
+10. The manager notifies the expense claim to the employee, using the expense system.
+11. The manager sends the expense claim to the finance department, using the expense system.
+12. The finance department receives the expense claim from the manager, using the expense system.
+13. The finance department authorizes the expense claim, using the expense system.
+   - If returned for correction instead: the finance department sends the expense claim to the manager, using the expense system; then the manager receives the expense claim from the finance department, using the expense system; then the manager sends the expense claim to the employee, using the expense system; then the employee receives the expense claim from the manager, using the expense system; then the employee modifies the expense claim, using the expense system; then the employee sends the expense claim to the manager, using the expense system; then the manager receives the expense claim from the employee, using the expense system; then the manager sends the expense claim to the finance department, using the expense system; then the finance department receives the expense claim from the manager, using the expense system; then it comes back to step 13 for a new decision.
+   - If declined instead: the finance department generates the expense claim decline notice (based on the expense claim), using the expense system; then the finance department sends the expense claim decline notice to the employee, using the expense system; then the employee receives the expense claim decline notice from the finance department, using the expense system; the case ends here.
+14. The finance department generates the expense claim decision notice (based on the expense claim), using the expense system.
+15. The finance department sends the expense claim decision notice to the manager, using the expense system.
+16. The manager receives the expense claim decision notice from the finance department, using the expense system.
+17. The finance department sends the expense claim to the cost center manager, using the expense system.
+18. The cost center manager receives the expense claim from the finance department, using the expense system.
+19. The cost center manager generates the expense report (based on the expense claim), using the expense system.
+20. The cost center manager approves the expense report (based on the expense claim), using the expense system.
+   - If returned for correction instead: the cost center manager sends the expense claim to the finance department, using the expense system; then the finance department receives the expense claim from the cost center manager, using the expense system; then the finance department sends the expense claim to the manager, using the expense system; then the manager receives the expense claim from the finance department, using the expense system; then the manager sends the expense claim to the employee, using the expense system; then the employee receives the expense claim from the manager, using the expense system; then the employee modifies the expense claim, using the expense system; then the employee sends the expense claim to the manager, using the expense system; then the manager receives the expense claim from the employee, using the expense system; then the manager sends the expense claim to the finance department, using the expense system; then the finance department receives the expense claim from the manager, using the expense system; then the finance department sends the expense claim to the cost center manager, using the expense system; then the cost center manager receives the expense claim from the finance department, using the expense system; then the cost center manager modifies the expense report (based on the expense claim), using the expense system; then it comes back to step 20 for a new decision.
+   - If declined instead: the cost center manager generates the expense report decline notice (based on the expense report), using the expense system; then the cost center manager sends the expense report decline notice to the employee, using the expense system; then the employee receives the expense report decline notice from the cost center manager, using the expense system; the case ends here.
+21. The cost center manager sends the expense report to the finance department, using the expense system.
+22. The finance department receives the expense report from the cost center manager, using the expense system.
+23. The finance department generates the expense payment (based on the expense claim), using the expense system.
+24. The finance department sends the expense payment to the bank system, using the payment system.
+25. The bank system receives the expense payment from the finance department, using the payment system.
+26. The bank system pays the expense payment to the employee, using the payment system.
+27. The bank system sends the expense payment to the employee, using the payment system.
+28. The employee receives the expense payment from the bank system, using the payment system.
+29. The finance department generates the journal entry (based on the expense payment), using the expense system.
+30. The finance department sends the journal entry to the ledger system, using the expense system.
+31. The ledger system receives the journal entry from the finance department.
+32. The ledger system records the journal entry.
+33. The finance department archives the expense claim, using the expense system.

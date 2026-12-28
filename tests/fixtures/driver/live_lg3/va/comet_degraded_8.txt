@@ -1,0 +1,1 @@
+chain([action(a1, compare, reasoner, analogy, comet, unknown, 'task:find_source_case'), action(a2, select, reasoner, analogy, source_domain, comet, 'candidate:dirty_snowball'), action(a3, generate, reasoner, analogy, comet_source_case, source_domain, 'result:comet_source_case')])

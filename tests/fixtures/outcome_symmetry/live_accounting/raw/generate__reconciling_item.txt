@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicated, uniqueness_check_passed, correct),
+  outcome(unmatched, matching_rule_found, escalate),
+  outcome(stale_data, bank_statement_current, retry),
+  outcome(orphaned, ledger_account_exists, correct),
+  outcome(misclassified, category_mapping_valid, correct),
+  outcome(pending_review, auto_approval_threshold_met, notify)
+])

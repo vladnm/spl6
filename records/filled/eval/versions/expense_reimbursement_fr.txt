@@ -1,0 +1,18 @@
+Process: expense reimbursement
+
+1. The employee generates the expense claim, using the expense system.
+2. The employee sends the expense claim to the expense system, using the expense system.
+3. The expense system receives the expense claim from the employee.
+4. The expense system sends the expense claim to the cost center manager.
+5. The cost center manager receives the expense claim from the expense system, using the expense system.
+6. The cost center manager generates the expense report (based on the expense claim), using the expense system.
+7. The cost center manager approves the expense report (based on the expense claim), using the expense system.
+   - If returned for correction instead: the cost center manager sends the expense claim to the employee, using the expense system; then the employee receives the expense claim from the cost center manager, using the expense system; then the employee modifies the expense claim, using the expense system; then the employee sends the expense claim to the cost center manager, using the expense system; then the cost center manager receives the expense claim from the employee, using the expense system; then the cost center manager modifies the expense report (based on the expense claim), using the expense system; then it comes back to step 7 for a new decision.
+   - If declined instead: the cost center manager generates the expense report decline notice (based on the expense report), using the expense system; then the cost center manager sends the expense report decline notice to the employee, using the expense system; then the employee receives the expense report decline notice from the cost center manager, using the expense system; the case ends here.
+8. The cost center manager sends the expense report to the expense system, using the expense system.
+9. The expense system receives the expense report from the cost center manager.
+10. The expense system generates the expense payment (based on the expense claim).
+11. The expense system sends the expense payment to the employee.
+12. The employee receives the expense payment from the expense system, using the expense system.
+13. The expense system generates the journal entry (based on the expense payment).
+14. The expense system sends the journal entry to the ledger system.

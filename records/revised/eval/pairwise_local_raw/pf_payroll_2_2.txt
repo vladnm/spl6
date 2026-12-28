@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it depicts a direct workflow where the HR manager sends the approved timesheet to the payroll officer, whereas Description B includes unnecessary "decision notice" artifacts and convoluted return paths (such as the HR manager sending a timesheet back to the HR clerk to be routed to the supervisor) that do not reflect standard payroll operations.

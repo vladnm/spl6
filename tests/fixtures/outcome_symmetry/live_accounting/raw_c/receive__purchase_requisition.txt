@@ -1,0 +1,1 @@
+outcomes([outcome(wrong_requisition, wrong_item_match, correct), outcome(misrouted, routing_correct, escalate), outcome(incomplete_data, data_completeness, correct), outcome(unauthorized_submission, sender_authorized, abort), outcome(budget_code_invalid, budget_code_valid, correct), outcome(pending_approval, approval_status, notify)])

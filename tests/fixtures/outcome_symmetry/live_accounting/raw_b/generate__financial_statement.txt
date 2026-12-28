@@ -1,0 +1,8 @@
+outcomes([
+outcome(unbalanced, trial_balance_balanced, correct),
+outcome(incomplete, subledgers_closed, retry),
+outcome(misclassified, account_mapping_complete, correct),
+outcome(wrong_period, period_selection_correct, abort),
+outcome(currency_mismatch, exchange_rates_available, notify),
+outcome(stale_data, adjustments_posted, retry)
+])

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_vendor_created, vendor_uniqueness_check_failed, correct),
+  outcome(activated_with_incomplete_data, mandatory_fields_validated, correct),
+  outcome(partially_activated, multi_step_workflow_incomplete, escalate),
+  outcome(activated_wrong_vendor, vendor_application_match_verified, correct),
+  outcome(activation_delayed_pending_approval, approval_hierarchy_satisfied, notify),
+  outcome(activated_with_stale_data, vendor_application_data_synced, retry)
+]).

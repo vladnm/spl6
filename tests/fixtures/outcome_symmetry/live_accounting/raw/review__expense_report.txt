@@ -1,0 +1,8 @@
+outcomes([
+outcome(mismatched_receipt, receipt_matches_report, correct),
+outcome(flagged_duplicate, report_unique, escalate),
+outcome(review_stalled, erp_system_available, retry),
+outcome(misclassified, policy_rules_current, correct),
+outcome(partially_checked, all_line_items_reviewed, retry),
+outcome(fraud_suspected, no_fraud_indicators, escalate)
+]).

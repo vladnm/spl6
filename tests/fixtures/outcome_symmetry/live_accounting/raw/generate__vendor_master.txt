@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_vendor_created, duplicate_check_failed, correct),
+  outcome(incomplete_master_data, mandatory_fields_missing, correct),
+  outcome(unverified_vendor_created, tax_id_not_validated, escalate),
+  outcome(compliance_hold_triggered, sanctions_list_match, escalate),
+  outcome(orphaned_vendor_record, application_link_missing, correct),
+  outcome(pending_approval_not_triggered, workflow_not_invoked, retry)
+]).

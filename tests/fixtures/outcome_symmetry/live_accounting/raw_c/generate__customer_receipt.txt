@@ -1,0 +1,8 @@
+outcomes([
+outcome(mismatched, invoice_amount_matches, correct),
+outcome(rejected, invoice_outstanding_balance, abort),
+outcome(misattributed, correct_customer_linked, correct),
+outcome(delayed, system_responsive, retry),
+outcome(incomplete, required_fields_present, correct),
+outcome(unauthorized, actor_has_permission, escalate)
+]).

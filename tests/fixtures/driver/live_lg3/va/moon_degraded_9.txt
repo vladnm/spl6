@@ -1,0 +1,1 @@
+chain([action(a1, compare, analogist, analogy_method, moon_source_case, unknown, 'slot:source_domain=moon_phases'), action(a2, generate, analogist, analogy_method, moon_source_case, derived, 'slot:result=moon_source_case_generated')])

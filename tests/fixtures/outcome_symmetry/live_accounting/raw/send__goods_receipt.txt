@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, wrong_recipient_selected, correct),
+  outcome(duplicate_sent, idempotency_check_failed, notify),
+  outcome(data_mismatch, goods_receipt_matches_po, correct),
+  outcome(rejected, ap_clerk_validation_failed, notify),
+  outcome(delayed, erp_system_queue_backlog, retry),
+  outcome(unauthorized, ap_clerk_access_rights, escalate)
+])

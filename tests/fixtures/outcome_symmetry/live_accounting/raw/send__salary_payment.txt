@@ -1,0 +1,1 @@
+outcomes([outcome(duplicate_payment, idempotency_violated, correct), outcome(wrong_amount, amount_verified, correct), outcome(wrong_recipient, account_number_valid, escalate), outcome(delayed, processing_window_met, retry), outcome(held_for_review, compliance_check_passed, escalate), outcome(rejected_by_bank, account_active, notify)])

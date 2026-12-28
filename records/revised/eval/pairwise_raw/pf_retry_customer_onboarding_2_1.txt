@@ -1,0 +1,3 @@
+A
+
+Description A sends the credit and finance approval outcomes back to the AR clerk, who submitted each item, which closes the loop as real teams do; B instead has the finance manager send an unexplained "kyc check outcome notice" to the compliance officer, who made that KYC decision.

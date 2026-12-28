@@ -1,0 +1,2 @@
+B
+Description B keeps each role on its own system and routes corrections through the procurement officer. Description A has the vendor using the ERP system and the procurement officer editing contracts in the vendor portal, and it ends illogically with the vendor sending a "verification outcome notice" to compliance.

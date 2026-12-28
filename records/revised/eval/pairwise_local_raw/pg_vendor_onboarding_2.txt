@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly models the workflow where the vendor master is generated and sent to the procurement officer immediately after the finance manager's approval, allowing the contract to be created based on that master, whereas Description B introduces illogical "decision notice" artifacts and delays the creation of the vendor master until after the contract is confirmed.

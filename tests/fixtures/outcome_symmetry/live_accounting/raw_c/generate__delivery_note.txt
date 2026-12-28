@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_generated, stock_availability, correct),
+outcome(blocked, credit_hold_cleared, escalate),
+outcome(pending_approval, approval_required, notify),
+outcome(mismatched, delivery_terms_matched, correct),
+outcome(unlinked, sales_order_reference_valid, correct),
+outcome(wrong_quantity, quantity_matches_order, correct)
+]).

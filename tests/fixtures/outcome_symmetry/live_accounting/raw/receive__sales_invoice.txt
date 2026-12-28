@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_invoice, invoice_already_received, notify),
+outcome(mismatched_amount, amount_matches_po, escalate),
+outcome(wrong_customer, correct_recipient, correct),
+outcome(late_receipt, received_within_terms, notify),
+outcome(unreadable_format, valid_file_format, retry),
+outcome(missing_attachment, attachment_present, correct)
+])

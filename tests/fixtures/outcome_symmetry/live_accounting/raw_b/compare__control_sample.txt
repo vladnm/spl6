@@ -1,0 +1,8 @@
+outcomes([
+outcome(mismatched_population, sample_not_aligned_to_test_set, correct),
+outcome(partial_comparison, incomplete_data_extraction, retry),
+outcome(access_denied, insufficient_erp_permissions, escalate),
+outcome(stale_data_used, control_test_not_refreshed, retry),
+outcome(silent_override, manual_adjustment_without_approval, escalate),
+outcome(integration_failure, erp_interface_timeout, abort)
+]).

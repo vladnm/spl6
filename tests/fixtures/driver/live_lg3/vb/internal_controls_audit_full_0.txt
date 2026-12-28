@@ -1,0 +1,1 @@
+chain([action(ia1,generate,auditor,erp_system,control_sample,unknown,'control_sample:generated')])

@@ -1,0 +1,1 @@
+outcomes([outcome(fraudulently_substituted,vendor_identity_unverified,escalate),outcome(incomplete,mandatory_fields_missing,correct),outcome(mismatched,vendor_master_match_failed,correct),outcome(unauthorized,sender_authorization_failed,escalate),outcome(corrupted,file_encoding_invalid,retry),outcome(outdated,submission_timeliness_failed,notify)])

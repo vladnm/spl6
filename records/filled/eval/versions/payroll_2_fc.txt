@@ -1,0 +1,79 @@
+Process: payroll
+
+1. The employee generates the timesheet, using the hr system.
+2. The employee sends the timesheet to the hr clerk, using the hr system.
+3. The hr clerk receives the timesheet from the employee, using the hr system.
+   - Control on this step (by the hr clerk): insufficient permissions. If the timesheet is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the hr clerk): permission validation failed. If the timesheet is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The hr clerk reviews the timesheet, using the hr system.
+5. The hr clerk sends the timesheet to the hr manager, using the hr system.
+6. The hr manager receives the timesheet from the hr clerk, using the hr system.
+   - Control on this step (by the hr manager): balance check passed. If the timesheet is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the hr manager): balance check passed. If the timesheet is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The hr manager approves the timesheet, using the hr system.
+   - Control on this step (by the hr manager): required fields present. If the timesheet is received incomplete instead, the problem is recorded and the people concerned are notified; the case stops here.
+   - If declined instead: the hr manager generates the timesheet decline notice (based on the timesheet), using the hr system; then the hr manager sends the timesheet decline notice to the employee, using the hr system; then the employee receives the timesheet decline notice from the hr manager, using the hr system; the case ends here.
+8. The hr manager sends the timesheet to the payroll officer, using the hr system.
+9. The payroll officer receives the timesheet from the hr manager, using the payroll system.
+   - Control on this step (by the payroll officer): expense exceeds policy limit. If the timesheet is policy violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll officer): compliance check failed. If the timesheet is activation rejected instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The payroll officer generates the payroll register (based on the timesheet), using the payroll system.
+11. The payroll officer compares the payroll register (based on the timesheet), using the payroll system.
+   - Control on this step (by the payroll officer): account code valid. If the payroll register is rejected by gl instead, the payroll register is corrected and the step is repeated.
+12. The payroll officer sends the payroll register to the finance manager, using the payroll system.
+   - Control on this step (by the payroll officer): analyst has permission. If the payroll register is access denied instead, the case is closed.
+   - Control on this step (by the payroll officer): period alignment. If the payroll register is received wrong period instead, the payroll register is corrected and the step is repeated.
+13. The finance manager receives the payroll register from the payroll officer, using the payroll system.
+   - Control on this step (by the finance manager): treasurer has permission. If the payroll register is unauthorized actor instead, the case is escalated to a decision-maker and waits until it is resolved.
+14. The finance manager approves the payroll register, using the payroll system.
+   - Control on this step (by the finance manager): correct period matched. If the payroll register is received wrong period instead, the payroll register is corrected and the step is repeated.
+   - If declined instead: the finance manager generates the payroll register decline notice (based on the payroll register), using the payroll system; then the finance manager sends the payroll register decline notice to the payroll officer, using the payroll system; then the payroll officer receives the payroll register decline notice from the finance manager, using the payroll system; the case ends here.
+15. The payroll officer generates the payroll run (based on the payroll register), using the payroll system.
+   - Control on this step (by the payroll officer): idempotency check passed. If the payroll run is duplicate posted instead, the payroll run is corrected and the step is repeated.
+   - Control on this step (by the payroll officer): unit price within tolerance. If the payroll run is price mismatch instead, the payroll run is corrected and the step is repeated.
+16. The payroll officer sends the payroll run to the treasurer, using the payroll system.
+   - Control on this step (by the payroll officer): not already approved. If the payroll run is duplicate approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll officer): sender authorized. If the payroll run is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+17. The treasurer receives the payroll run from the payroll officer, using the banking system.
+   - Control on this step (by the treasurer): approver authorized. If the payroll run is unauthorized approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): approval workflow required. If the payroll run is pending approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+18. The treasurer authorizes the payroll run, using the banking system.
+   - Control on this step (by the treasurer): system timeout. If the payroll run is delayed generation instead, the step is repeated.
+   - If declined instead: the treasurer generates the payroll run decline notice (based on the payroll run), using the banking system; then the treasurer sends the payroll run decline notice to the payroll officer, using the banking system; then the payroll officer receives the payroll run decline notice from the treasurer, using the banking system; the case ends here.
+19. The treasurer sends the payroll run to the treasury analyst, using the banking system.
+   - Control on this step (by the treasurer): match validation failed. If the payroll run is rejected by recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasurer): balance check passed. If the payroll run is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+20. The treasury analyst receives the payroll run from the treasurer, using the banking system.
+   - Control on this step (by the treasury analyst): recipient acceptance. If the payroll run is rejected by treasurer instead, the payroll run is corrected and the step is repeated.
+   - Control on this step (by the treasury analyst): actor has permission. If the payroll run is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+21. The treasury analyst generates the salary payment (based on the payroll run), using the banking system.
+   - Control on this step (by the treasury analyst): debit credit mismatch. If the salary payment is unbalanced entry instead, the salary payment is corrected and the step is repeated.
+22. The treasury analyst sends the salary payment to the employee, using the banking system.
+   - Control on this step (by the treasury analyst): submission deadline met. If the salary payment is received late instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the treasury analyst): format compatible. If the salary payment is received wrong format instead, the salary payment is corrected and the step is repeated.
+23. The employee receives the salary payment from the treasury analyst, using the banking system.
+   - Control on this step (by the employee): severity mapping incorrect. If the salary payment is misclassified instead, the salary payment is corrected and the step is repeated.
+   - Control on this step (by the employee): cost center budget available. If the salary payment is budget exceeded flag instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): sender authorized. If the salary payment is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+24. The payroll officer generates the journal entry (based on the salary payment), using the ledger system.
+25. The payroll officer sends the journal entry to the controller, using the ledger system.
+   - Control on this step (by the payroll officer): correct fiscal period. If the journal entry is wrong period posting instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll officer): ar system available. If the journal entry is system rejected instead, the case is closed.
+   - Control on this step (by the payroll officer): correct period reference. If the journal entry is wrong period instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the payroll officer): entity identity verified. If the journal entry is mismatched entity instead, the case is escalated to a decision-maker and waits until it is resolved.
+26. The controller receives the journal entry from the payroll officer, using the ledger system.
+   - Control on this step (by the controller): vendor registered. If the journal entry is vendor unverified instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): source documents outdated. If the journal entry is stale data sent instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the controller): data completeness. If the journal entry is received incomplete instead, the journal entry is corrected and the step is repeated.
+27. The controller reviews the journal entry, using the ledger system.
+28. The controller sends the journal entry to the ledger system, using the ledger system.
+   - Control on this step (by the controller): amount calculation correct. If the journal entry is overpaid instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): quantity matches po. If the journal entry is quantity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): erp system responsive. If the journal entry is approval timeout instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the controller): clerk permission valid. If the journal entry is unauthorized generated instead, the case is closed.
+29. The treasurer generates the payroll register outcome notice, using the banking system.
+30. The treasurer sends the payroll register outcome notice to the payroll officer, using the banking system.
+31. The payroll officer receives the payroll register outcome notice from the treasurer, using the banking system.
+32. The treasurer generates the salary payment outcome notice, using the banking system.
+33. The treasurer sends the salary payment outcome notice to the treasury analyst, using the banking system.
+34. The treasury analyst receives the salary payment outcome notice from the treasurer, using the banking system.

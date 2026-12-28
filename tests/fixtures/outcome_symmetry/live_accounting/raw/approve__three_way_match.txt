@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_variance, tolerance_threshold_exceeded, escalate),
+outcome(partial_match_only, quantity_mismatch, correct),
+outcome(duplicate_payment_flagged, duplicate_invoice_detected, escalate),
+outcome(stuck_in_queue, erp_system_timeout, retry),
+outcome(data_sync_failed, ap_system_unreachable, retry),
+outcome(approval_reversed, po_cancelled_after_approval, notify)
+]).

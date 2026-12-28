@@ -1,0 +1,1 @@
+outcomes([outcome(misdirected,wrong_account_number,correct),outcome(delayed,processing_backlog,notify),outcome(partial_amount,insufficient_funds,notify),outcome(duplicated,duplicate_submission,correct),outcome(misapplied,incorrect_reference_code,escalate),outcome(held_for_review,compliance_flag,escalate)]).

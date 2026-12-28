@@ -1,0 +1,2 @@
+A
+Description A closes the loop: the treasurer sends a decision notice back to the accountant, so the person who prepared the reconciliation learns the outcome and can finalise or file it, which is how real approval workflows typically end.

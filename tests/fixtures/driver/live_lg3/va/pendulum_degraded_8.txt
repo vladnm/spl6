@@ -1,0 +1,1 @@
+chain([action(a1, compare, reasoner, analogy, pendulum, source_case, 'source:unknown'), action(a2, generate, reasoner, analogy, pendulum_source_case, a1, 'result:pendulum_source_case')])

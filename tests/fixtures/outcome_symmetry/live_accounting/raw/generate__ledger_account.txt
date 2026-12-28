@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_account, unique_account_code, correct),
+outcome(unbalanced_entry, journal_entry_balanced, abort),
+outcome(misclassified_account, correct_account_classification, correct),
+outcome(orphaned_account, parent_account_exists, correct),
+outcome(pending_approval, approval_obtained, notify),
+outcome(wrong_period_posting, correct_fiscal_period, escalate)
+])

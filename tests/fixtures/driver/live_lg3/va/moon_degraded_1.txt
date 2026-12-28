@@ -1,0 +1,1 @@
+chain([action(a1, compare, researcher, analogy_method, moon_case, source_case, 'result:similarity_found'), action(a2, generate, researcher, analogy_method, moon_source_case, moon_case, 'output:explanation')])

@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly routes the "returned for correction" feedback through the AR clerk (the process owner/coordinator) to the customer, rather than having the compliance officer communicate directly with the customer as seen in Description A.

@@ -1,0 +1,3 @@
+A
+
+Description A routes the finance manager's corrections back through the audit manager and records formal decision notices at each approval, which reflects the review hierarchy and documentation trail real audit functions keep, whereas B lets a modified report bypass the audit manager's re-review.

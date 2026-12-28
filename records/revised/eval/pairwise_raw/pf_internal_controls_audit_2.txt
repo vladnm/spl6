@@ -1,0 +1,2 @@
+B
+Description B keeps the audit manager in the loop when the finance manager returns the report and issues formal decision notices at each approval stage, which matches the hierarchical reporting and documentation trail real audit functions maintain.

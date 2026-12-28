@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_wrong_customer, identity_mismatch_undetected, escalate),
+outcome(stale_approval, verification_data_outdated, correct),
+outcome(duplicate_approval, concurrent_approval_conflict, notify),
+outcome(system_timeout, ar_system_unavailable, retry),
+outcome(unauthorized_approval, insufficient_approval_rights, abort),
+outcome(approval_reversed, post_approval_audit_flag, escalate)
+])

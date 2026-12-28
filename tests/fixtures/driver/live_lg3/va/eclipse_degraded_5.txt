@@ -1,0 +1,1 @@
+chain([action(a1, compare, analogy_engine, analogy_method, eclipse_case, prior_knowledge, 'slot:eclipse_source_case'), action(a2, generate, analogy_engine, analogy_method, eclipse_source_case, eclipse_case, 'slot:lunar_phase_analogy')])

@@ -1,0 +1,19 @@
+% model: claude-sonnet-5  stop: end_turn  tokens_in: 7083  tokens_out: 2614  prompt_sha1: d193db3c86e1a3b2f7c86fd3c7c8843372d137f3
+CLASS	generate	Generate
+CLASS	send	Transmit
+CLASS	receive	Acquire
+CLASS	compare	Match
+CLASS	review	Assess
+CLASS	approve	NONE
+CLASS	authorize	NONE
+CLASS	activate	NONE
+ROLE	agent	hasActiveEntity
+ROLE	object	hasData
+ROLE	result	hasOutcome
+ROLE	instrument	isImplementedUsingTechnology
+ROLE	recipient	hasRecipient, hasRecipientDataController, hasRecipientThirdParty
+ROLE	sender	hasDataSource
+ROLE	input	hasData
+ROLE	reference	NONE
+ROLE	authorization	NONE
+END

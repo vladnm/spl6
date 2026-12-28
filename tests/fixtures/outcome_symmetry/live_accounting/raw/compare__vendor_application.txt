@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_verified, incomplete_vendor_data, correct),
+  outcome(mismatched, data_inconsistency_between_sources, escalate),
+  outcome(stale_verification, outdated_vendor_records, retry),
+  outcome(duplicate_detected, existing_vendor_record_conflict, notify),
+  outcome(blocked, vendor_flagged_in_compliance_list, abort),
+  outcome(delayed, erp_system_timeout, retry)
+])

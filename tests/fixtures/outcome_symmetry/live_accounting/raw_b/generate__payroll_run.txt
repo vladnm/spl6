@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_generated, timesheet_data_incomplete, correct),
+  outcome(incorrect_amounts, pay_rate_mismatch, correct),
+  outcome(stalled, system_timeout, retry),
+  outcome(pending_approval, approval_required, notify),
+  outcome(blocked, timesheet_not_submitted, escalate),
+  outcome(compliance_violation, tax_rules_outdated, abort)
+]).

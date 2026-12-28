@@ -1,0 +1,1 @@
+outcomes([outcome(stale_data, data_freshness_violated, retry), outcome(partial_match, identity_fields_incomplete, correct), outcome(sanctions_hit, watchlist_screening_triggered, escalate), outcome(system_timeout, ar_system_unavailable, retry), outcome(unauthorized_access, actor_permissions_invalid, abort), outcome(false_positive, matching_threshold_miscalibrated, notify)])

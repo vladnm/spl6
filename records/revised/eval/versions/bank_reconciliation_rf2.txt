@@ -1,0 +1,13 @@
+Process: bank reconciliation
+
+1. The banking system generates the bank statement.
+2. The banking system sends the bank statement to the accountant.
+3. The accountant receives the bank statement from the banking system, using the banking system.
+4. The accountant generates the ledger record, using the ledger system.
+5. The accountant compares the bank statement (based on the ledger record), using the ledger system.
+6. The accountant generates the reconciliation (based on the bank statement), using the ledger system.
+7. The accountant sends the reconciliation to the treasurer, using the ledger system.
+8. The treasurer receives the reconciliation from the accountant, using the ledger system.
+9. The treasurer reviews the reconciliation, using the ledger system.
+10. The treasurer approves the reconciliation, using the ledger system.
+   - If returned for correction instead: the treasurer sends the reconciliation to the accountant, using the ledger system; then the accountant receives the reconciliation from the treasurer, using the ledger system; then the accountant modifies the reconciliation, using the ledger system; then the accountant sends the reconciliation to the treasurer, using the ledger system; then the treasurer receives the reconciliation from the accountant, using the ledger system; then it comes back to step 10 for a new decision.

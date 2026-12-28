@@ -1,0 +1,1 @@
+outcomes([outcome(misrouted, recipient_correct, correct), outcome(incomplete_package, all_documents_attached, correct), outcome(rejected, data_format_valid, retry), outcome(stale_data_sent, data_current, correct), outcome(unauthorized_send, clerk_authorized, abort), outcome(recipient_unavailable, recipient_active, notify)])

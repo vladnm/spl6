@@ -1,0 +1,1 @@
+outcomes([outcome(unauthorized,approval_missing,escalate),outcome(misrouted,wrong_recipient_selected,correct),outcome(incomplete,mandatory_fields_missing,retry),outcome(unverified,verification_step_skipped,notify),outcome(exposed,encryption_not_applied,abort),outcome(mismatched,currency_country_mismatch,correct)])

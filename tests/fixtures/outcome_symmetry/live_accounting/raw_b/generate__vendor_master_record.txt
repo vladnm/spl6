@@ -1,0 +1,1 @@
+outcomes([outcome(incomplete,mandatory_fields_missing,correct),outcome(blocked_for_payment,bank_data_invalid,correct),outcome(pending_approval,approval_workflow_required,escalate),outcome(flagged_for_compliance,sanction_list_match,escalate),outcome(misclassified,wrong_account_group_selected,correct),outcome(partially_created,organizational_data_incomplete,correct)])

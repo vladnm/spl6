@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_matched, incomplete_transaction_data, correct),
+  outcome(duplicated, existing_reconciliation_not_checked, abort),
+  outcome(outdated, bank_statement_not_current, retry),
+  outcome(flagged_for_review, discrepancy_threshold_exceeded, escalate),
+  outcome(incomplete_period, date_range_mismatch, correct),
+  outcome(unauthorized, insufficient_permissions, abort)
+])

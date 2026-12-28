@@ -1,0 +1,52 @@
+Process: internal controls audit
+
+1. The erp system generates the control sample (based on the auditor).
+2. The erp system sends the control sample to the auditor.
+   - Control on this step (by the erp system): required fields missing. If the control sample is incomplete instead, the control sample is corrected and the step is repeated.
+3. The auditor receives the control sample from the erp system, using the erp system.
+   - Control on this step (by the auditor): required fields missing. If the control sample is incomplete instead, the control sample is corrected and the step is repeated.
+4. The auditor generates the control test (based on the control sample), using the erp system.
+   - Control on this step (by the auditor): invoice price within tolerance. If the control test is price variance exceeded instead, the case is escalated to a decision-maker and waits until it is resolved.
+5. The auditor compares the control sample (based on the control test), using the erp system.
+   - Control on this step (by the auditor): insufficient permissions. If the control sample is access denied instead, the case is closed.
+   - Control on this step (by the auditor): transaction atomicity maintained. If the control sample is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The auditor generates the control finding (based on the control test), using the erp system.
+   - Control on this step (by the auditor): incomplete credit limit data. If the control finding is partially activated instead, the control finding is corrected and the step is repeated.
+   - Control on this step (by the auditor): balance check passed. If the control finding is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): correct fiscal period. If the control finding is wrong period posting instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): officer has permission. If the control finding is unauthorized run instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The auditor sends the control finding to the audit manager, using the erp system.
+   - Control on this step (by the auditor): format compatible. If the control finding is received wrong format instead, the control finding is corrected and the step is repeated.
+   - Control on this step (by the auditor): recipient address correct. If the control finding is delivered to wrong recipient instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): sender authorization. If the control finding is received unauthorized instead, the case is closed.
+8. The audit manager receives the control finding from the auditor, using the erp system.
+   - Control on this step (by the audit manager): receipt amount matches claim. If the control finding is amount mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the audit manager): transaction atomicity maintained. If the control finding is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the audit manager): all items valid. If the control finding is partially sent instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the audit manager): sender authorization. If the control finding is received unauthorized instead, the case is closed.
+9. The audit manager reviews the control finding (based on the auditor), using the erp system.
+   - Control on this step (by the audit manager): po match failure. If the control finding is coding blocked instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the audit manager): trial balance not balanced. If the control finding is generated unbalanced instead, the case is closed.
+   - Control on this step (by the audit manager): sender permissions invalid. If the control finding is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The audit manager sends the control finding to the auditor, using the erp system.
+   - Control on this step (by the audit manager): sender authorized. If the control finding is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the audit manager): access permission. If the control finding is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the audit manager): source payment reference missing. If the control finding is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+11. The auditor receives the control finding from the audit manager, using the erp system.
+   - Control on this step (by the auditor): sender permissions invalid. If the control finding is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the auditor): system data outdated since review. If the control finding is stale review instead, the problem is recorded and the people concerned are notified; the case stops here.
+   - Control on this step (by the auditor): timely delivery. If the control finding is delayed instead, the step is repeated.
+   - Control on this step (by the auditor): payment authorized. If the control finding is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+12. The auditor generates the audit report (based on the control finding), using the erp system.
+   - Control on this step (by the auditor): compliance check failed. If the audit report is activation rejected instead, the case is escalated to a decision-maker and waits until it is resolved.
+13. The auditor sends the audit report to the finance manager, using the erp system.
+   - Control on this step (by the auditor): sender authorized. If the audit report is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+14. The finance manager receives the audit report from the auditor, using the erp system.
+   - Control on this step (by the finance manager): employee identity verified. If the audit report is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+15. The finance manager reviews the audit report (based on the auditor), using the erp system.
+   - Control on this step (by the finance manager): downstream payroll validation failed. If the audit report is approval reverted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): format compliance. If the audit report is invalid format instead, the audit report is corrected and the step is repeated.
+16. The finance manager sends the audit report to the audit committee, using the erp system.
+   - Control on this step (by the finance manager): format valid. If the audit report is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+17. The audit committee receives the audit report from the finance manager, using the erp system.
+18. The audit committee approves the audit report (based on the finance manager), using the erp system.

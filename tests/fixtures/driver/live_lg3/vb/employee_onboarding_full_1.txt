@@ -1,0 +1,1 @@
+chain([action(eo10,activate,hr_manager,hr_system,employee_master,employee_application,'employee_master:activated')])

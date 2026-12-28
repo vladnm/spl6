@@ -1,0 +1,8 @@
+outcomes([
+  outcome(false_positive_match, fuzzy_matching_threshold_miscalibrated, escalate),
+  outcome(false_negative_match, vendor_data_incomplete, correct),
+  outcome(stale_watchlist_data, sanctions_list_update_overdue, notify),
+  outcome(duplicate_screening, prior_screening_record_exists, abort),
+  outcome(partial_screening, vendor_application_fields_missing, correct),
+  outcome(delayed_generation, external_watchlist_service_timeout, retry)
+]).

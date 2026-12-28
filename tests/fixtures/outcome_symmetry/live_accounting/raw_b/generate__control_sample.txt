@@ -1,0 +1,8 @@
+outcomes([
+outcome(biased_sample, sampling_criteria_mismatch, correct),
+outcome(undersized_sample, sample_size_parameter_invalid, correct),
+outcome(stale_sample, data_snapshot_outdated, retry),
+outcome(incomplete_population, population_scope_incomplete, escalate),
+outcome(untraceable_sample, audit_trail_missing, notify),
+outcome(non_random_sample, selection_method_invalid, abort)
+])

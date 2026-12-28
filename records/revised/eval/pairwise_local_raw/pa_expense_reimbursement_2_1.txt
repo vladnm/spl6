@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly depicts the employee receiving a pre-existing receipt from a vendor rather than generating it themselves, and it includes the standard financial controls of budget inspection by a manager and the archiving of records, whereas Description B contains logical errors such as an employee generating their own receipt and a controller sending a journal entry to the system they are already using.

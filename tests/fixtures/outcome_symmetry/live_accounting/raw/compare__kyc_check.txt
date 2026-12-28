@@ -1,0 +1,8 @@
+outcomes([
+outcome(false_positive_match, fuzzy_matching_overmatch, correct),
+outcome(false_negative_match, watchlist_data_outdated, escalate),
+outcome(partial_match, identity_fields_incomplete, retry),
+outcome(screening_timeout, external_database_unavailable, retry),
+outcome(duplicate_result, application_already_screened, notify),
+outcome(unauthorized_override, access_controls_bypassed, abort)
+])

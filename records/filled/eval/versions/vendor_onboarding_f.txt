@@ -1,0 +1,22 @@
+Process: vendor onboarding
+
+1. The vendor generates the vendor application, using the erp system.
+2. The vendor sends the vendor application to the procurement officer, using the erp system.
+3. The procurement officer receives the vendor application from the vendor, using the erp system.
+4. The procurement officer sends the vendor application to the compliance officer, using the erp system.
+5. The compliance officer receives the vendor application from the procurement officer, using the erp system.
+6. The compliance officer generates the sanctions screening (based on the vendor application), using the erp system.
+7. The compliance officer approves the sanctions screening (based on the vendor application), using the erp system.
+   - If declined instead: the compliance officer generates the sanctions screening decline notice (based on the sanctions screening), using the erp system; then the compliance officer sends the sanctions screening decline notice to the vendor, using the erp system; then the vendor receives the sanctions screening decline notice from the compliance officer, using the erp system; the case ends here.
+8. The compliance officer sends the sanctions screening to the procurement officer, using the erp system.
+9. The procurement officer receives the sanctions screening from the compliance officer, using the erp system.
+10. The procurement officer generates the vendor verification (based on the vendor application), using the erp system.
+11. The procurement officer compares the vendor application (based on the vendor verification), using the erp system.
+12. The procurement officer sends the vendor application to the finance manager, using the erp system.
+13. The finance manager receives the vendor application from the procurement officer, using the erp system.
+14. The finance manager approves the vendor application, using the erp system.
+   - If declined instead: the finance manager generates the vendor application decline notice (based on the vendor application), using the erp system; then the finance manager sends the vendor application decline notice to the vendor, using the erp system; then the vendor receives the vendor application decline notice from the finance manager, using the erp system; the case ends here.
+15. The finance manager sends the vendor application to the master data steward, using the erp system.
+16. The master data steward receives the vendor application from the finance manager, using the erp system.
+17. The master data steward generates the vendor master (based on the vendor application), using the erp system.
+18. The master data steward activates the vendor master (based on the vendor application), using the erp system.

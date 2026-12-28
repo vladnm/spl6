@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_generated, three_way_match_incomplete_for_some_invoices, correct),
+  outcome(held_for_review, match_exception_detected, escalate),
+  outcome(excluded_invoices, tolerance_threshold_exceeded, notify),
+  outcome(stale_data_used, invoice_or_receipt_updated_after_match, retry),
+  outcome(currency_mismatch, invoice_and_po_currency_differ, correct),
+  outcome(generation_blocked, vendor_master_data_incomplete, abort)
+]).

@@ -1,0 +1,1 @@
+outcomes([outcome(misrouted,recipient_correct,correct),outcome(rejected_invalid_format,format_valid,correct),outcome(partially_sent,attachment_complete,retry),outcome(sent_unencrypted,encryption_enabled,escalate),outcome(flagged_duplicate_entry,unique_reference,notify),outcome(sent_wrong_version,latest_version_selected,abort)]).

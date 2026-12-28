@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_vendor_activated, duplicate_vendor_check_failed, escalate),
+outcome(partially_activated, incomplete_vendor_master_fields, correct),
+outcome(activated_with_wrong_bank_details, bank_account_validation_skipped, correct),
+outcome(activation_rejected, compliance_screening_failed, escalate),
+outcome(delayed_activation, approval_workflow_pending, retry),
+outcome(activated_in_error, wrong_vendor_record_selected, abort)
+]).

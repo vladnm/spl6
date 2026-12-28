@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misapplied_cash, wrong_account_matched, correct),
+  outcome(unidentified_receipt, remitter_unmatched, escalate),
+  outcome(partial_application, amount_mismatch, correct),
+  outcome(stale_review, receipt_aging_exceeded, escalate),
+  outcome(system_lockout, erp_session_timeout, retry),
+  outcome(unauthorized_override, approval_limit_exceeded, abort)
+])

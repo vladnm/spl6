@@ -1,0 +1,8 @@
+outcomes([
+outcome(duplicate_receipt, idempotency_check, abort),
+outcome(partial_received, completeness_check, correct),
+outcome(unauthorized_sender, sender_authorization, escalate),
+outcome(mismatched_batch, batch_integrity, escalate),
+outcome(stale_payment_run, validity_window, notify),
+outcome(invalid_format, format_compliance, correct)
+])

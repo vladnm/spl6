@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicated, idempotency_check, correct),
+  outcome(partial, stock_availability, escalate),
+  outcome(mismatched, data_consistency, correct),
+  outcome(unlinked, reference_integrity, correct),
+  outcome(pending_approval, approval_required, notify),
+  outcome(rejected, order_open_status, abort)
+])

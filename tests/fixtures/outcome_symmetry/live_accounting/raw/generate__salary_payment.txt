@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicated, idempotency_check, correct),
+  outcome(partially_generated, payroll_run_completeness, escalate),
+  outcome(miscalculated, salary_rules_version_match, correct),
+  outcome(stuck_pending, downstream_system_availability, retry),
+  outcome(unauthorized, approval_workflow_complete, abort),
+  outcome(delayed, processing_deadline_met, notify)
+]).

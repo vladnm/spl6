@@ -1,0 +1,8 @@
+outcomes([
+  outcome(locked_for_edit, entry_not_locked, retry),
+  outcome(already_posted, entry_in_editable_state, abort),
+  outcome(missing_support_docs, documentation_attached, notify),
+  outcome(period_closed, accounting_period_open, escalate),
+  outcome(segregation_violation, reviewer_independent, escalate),
+  outcome(access_denied, controller_has_permission, correct)
+])

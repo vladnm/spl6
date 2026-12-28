@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_matched, incomplete_entry_set, correct),
+  outcome(timing_mismatched, period_cutoff_misaligned, retry),
+  outcome(currency_mismatched, fx_rate_unresolved, correct),
+  outcome(account_locked, ledger_period_closed, escalate),
+  outcome(stale_data_compared, ledger_not_refreshed, retry),
+  outcome(unauthorized_access, insufficient_permissions, abort)
+])

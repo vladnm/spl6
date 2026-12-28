@@ -1,0 +1,28 @@
+Process: procure to pay
+
+1. The procurement officer generates the purchase requisition (based on the finance manager), using the procurement system.
+2. The procurement officer sends the purchase requisition to the finance manager, using the procurement system.
+3. The finance manager receives the purchase requisition from the procurement officer, using the erp system.
+4. The finance manager approves the purchase requisition (based on the procurement officer), using the erp system.
+5. The procurement officer generates the purchase order (based on the purchase requisition), using the procurement system.
+6. The procurement officer sends the purchase order to the ap clerk, using the procurement system.
+7. The ap clerk receives the purchase order from the procurement officer, using the ap system.
+8. The vendor generates the vendor invoice.
+9. The vendor sends the vendor invoice to the ap clerk.
+10. The ap clerk receives the vendor invoice from the vendor, using the ap system.
+11. The receiving clerk generates the goods receipt (based on the vendor), using the erp system.
+12. The receiving clerk sends the goods receipt to the ap clerk, using the erp system.
+13. The ap clerk receives the goods receipt from the receiving clerk, using the ap system.
+14. The ap clerk compares the purchase order (based on the goods receipt), using the ap system.
+15. The ap clerk compares the vendor invoice (based on the purchase order), using the ap system.
+16. The ap clerk generates the three way match (based on the vendor invoice), using the ap system.
+17. The ap clerk sends the three way match to the finance manager, using the ap system.
+18. The finance manager receives the three way match from the ap clerk, using the erp system.
+19. The finance manager approves the three way match (based on the ap system), using the erp system.
+20. The finance manager sends the three way match to the ap system, using the erp system.
+21. The ap system receives the three way match from the finance manager.
+22. The ap system generates the payment (based on the three way match).
+23. The ap system sends the payment to the vendor.
+24. The vendor receives the payment from the ap system.
+25. The ap system generates the journal entry (based on the payment).
+26. The ap system sends the journal entry to the ledger system.

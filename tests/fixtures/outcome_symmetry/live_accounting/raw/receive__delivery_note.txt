@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_received, quantity_match, correct),
+  outcome(wrong_item, item_match, correct),
+  outcome(duplicate_received, idempotency_check, notify),
+  outcome(late_received, delivery_deadline, notify),
+  outcome(unauthorized_receipt, recipient_authorized, escalate),
+  outcome(recording_failed, system_available, retry)
+])

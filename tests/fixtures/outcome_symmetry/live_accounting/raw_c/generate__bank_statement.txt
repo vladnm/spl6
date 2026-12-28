@@ -1,0 +1,8 @@
+outcomes([
+  outcome(delayed, processing_timeout, retry),
+  outcome(incomplete, missing_transaction_data, correct),
+  outcome(wrong_period, incorrect_date_range, correct),
+  outcome(access_denied, accountant_authorization_missing, escalate),
+  outcome(stale_data, account_balance_not_synced, retry),
+  outcome(misrouted, wrong_recipient_account, notify)
+])

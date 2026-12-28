@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_matched, receipt_missing, notify),
+outcome(currency_mismatch_detected, currency_mismatch, correct),
+outcome(policy_violation_flagged, policy_limit_exceeded, escalate),
+outcome(comparison_failed, system_unavailable, retry),
+outcome(unreadable_receipt, ocr_failure, correct),
+outcome(flagged_for_fraud, suspicious_pattern_detected, escalate)
+])

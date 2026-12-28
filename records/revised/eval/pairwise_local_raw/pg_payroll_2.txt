@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes the generation and distribution of decision notices (such as timesheet and payroll run approvals) to the relevant parties, which is a standard requirement for audit trails and employee communication in actual payroll processes.

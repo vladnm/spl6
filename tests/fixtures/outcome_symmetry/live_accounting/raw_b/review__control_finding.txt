@@ -1,0 +1,8 @@
+outcomes([
+  outcome(review_blocked_insufficient_access, auditor_permissions_valid, escalate),
+  outcome(finding_locked_by_other_user, record_lock_available, retry),
+  outcome(stale_data_loaded, finding_version_current, correct),
+  outcome(review_timed_out, session_active, retry),
+  outcome(evidence_attachment_missing, supporting_documents_linked, notify),
+  outcome(review_overridden_by_policy_conflict, control_framework_mapping_consistent, abort)
+]).

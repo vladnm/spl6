@@ -1,0 +1,1 @@
+outcomes([outcome(wrong_amount,incorrect_salary_calculation,correct),outcome(partial_generation,incomplete_employee_data,correct),outcome(delayed,processing_timeout,retry),outcome(unauthorized,approval_missing,escalate),outcome(misrouted,incorrect_bank_details,notify),outcome(compliance_violation,tax_rules_outdated,abort)]).

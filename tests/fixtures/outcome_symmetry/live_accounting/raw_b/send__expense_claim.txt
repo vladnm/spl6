@@ -1,0 +1,8 @@
+outcomes([
+outcome(misrouted, correct_approver_assigned, correct),
+outcome(rejected_policy, policy_compliant, correct),
+outcome(incomplete_data, required_fields_complete, correct),
+outcome(period_closed, accounting_period_open, escalate),
+outcome(currency_mismatch, currency_valid, correct),
+outcome(attachment_missing, receipts_attached, notify)
+])

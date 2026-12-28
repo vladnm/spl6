@@ -1,0 +1,8 @@
+outcomes([
+  outcome(intercepted_fraudulently, secure_channel_used, escalate),
+  outcome(misdirected, recipient_identity_verified, correct),
+  outcome(corrupted_data, data_integrity_check_passed, retry),
+  outcome(partially_sent, attachment_completeness_verified, correct),
+  outcome(unauthorized_disclosure, recipient_authorization_checked, escalate),
+  outcome(rejected_by_recipient, details_format_valid, correct)
+])

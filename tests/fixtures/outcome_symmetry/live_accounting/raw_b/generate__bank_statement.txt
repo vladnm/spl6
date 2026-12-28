@@ -1,0 +1,8 @@
+outcomes([
+  outcome(incomplete_data, missing_transactions, correct),
+  outcome(delayed, system_overload, retry),
+  outcome(mismatched_balance, ledger_sync_failure, escalate),
+  outcome(unauthorized_access, insufficient_permissions, abort),
+  outcome(wrong_account, account_mismatch, notify),
+  outcome(outdated_period, incorrect_date_range, correct)
+])

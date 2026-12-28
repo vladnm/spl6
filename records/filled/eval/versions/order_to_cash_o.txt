@@ -1,0 +1,19 @@
+Process: order to cash
+
+1. The customer generates the sales order, using the ar system.
+2. The customer sends the sales order to the ar clerk, using the ar system.
+3. The ar clerk receives the sales order from the customer, using the ar system.
+4. The ar clerk generates the credit check (based on the sales order), using the ar system.
+5. The ar clerk approves the sales order (based on the credit check), using the ar system.
+6. The ar clerk generates the delivery note (based on the sales order), using the ar system.
+7. The ar clerk sends the delivery note to the customer, using the ar system.
+8. The customer receives the delivery note from the ar clerk, using the ar system.
+9. The ar clerk generates the ar invoice (based on the sales order), using the ar system.
+10. The ar clerk sends the ar invoice to the customer, using the ar system.
+11. The customer receives the ar invoice from the ar clerk, using the ar system.
+12. The customer generates the customer receipt (based on the ar invoice), using the ar system.
+13. The customer sends the customer receipt to the ar clerk, using the ar system.
+14. The ar clerk receives the customer receipt from the customer, using the ar system.
+15. The ar clerk compares the customer receipt (based on the sales order), using the ar system.
+16. The ar clerk generates the journal entry (based on the customer receipt), using the ar system.
+17. The ar clerk sends the journal entry to the ledger system, using the ar system.

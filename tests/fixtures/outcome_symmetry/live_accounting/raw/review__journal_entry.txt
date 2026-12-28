@@ -1,0 +1,8 @@
+outcomes([
+  outcome(stalled_review, ledger_system_unavailable, retry),
+  outcome(incomplete_review, missing_supporting_documents, correct),
+  outcome(misassigned_review, wrong_approver_role, escalate),
+  outcome(duplicate_review, entry_already_reviewed, notify),
+  outcome(rejected_entry, policy_violation_detected, correct),
+  outcome(flagged_for_escalation, approval_threshold_exceeded, escalate)
+]).

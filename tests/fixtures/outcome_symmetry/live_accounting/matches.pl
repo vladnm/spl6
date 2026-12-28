@@ -1,0 +1,10 @@
+match_oracle_response(match(send,expense_payment,paid_twice),duplicate_payment).
+match_oracle_response(match(send,expense_payment,held_up_at_gateway),delayed_payment).
+match_oracle_response(match(send,expense_payment,painted_blue),none).
+match_oracle_response(match(send,expense_payment,customer_happy),none).
+match_oracle_response(match(send,expense_payment,only_half_paid),partial_payment).
+match_oracle_response(match(generate,journal_entry,debits_not_equal_credits),unbalanced_entry).
+match_oracle_response(match(generate,journal_entry,weather_changed),none).
+match_oracle_response(match(generate,journal_entry,recorded_twice),duplicate_entry).
+match_oracle_response(match(generate,journal_entry,coffee_spilled),none).
+match_oracle_response(match(generate,journal_entry,exchange_rate_missing),currency_conversion_error).

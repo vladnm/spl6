@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it presents the standard linear workflow of a month-end close without including the specific, non-standard exception handling loop (the "returned for correction" scenario) that is explicitly detailed in Description A.

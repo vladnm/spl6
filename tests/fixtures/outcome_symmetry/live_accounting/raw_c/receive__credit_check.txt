@@ -1,0 +1,1 @@
+outcomes([outcome(wrong_customer,customer_record_mismatch,correct),outcome(incomplete_data,missing_required_fields,notify),outcome(received_late,submission_deadline_missed,escalate),outcome(misrouted,department_assignment_incorrect,correct),outcome(received_unauthorized,sender_authorization_invalid,abort),outcome(system_rejected,erp_validation_failure,retry)]).

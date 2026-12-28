@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial, incomplete_application_data, correct),
+  outcome(delayed, system_timeout, retry),
+  outcome(misrouted, incorrect_customer_link, correct),
+  outcome(stale, outdated_application_snapshot, retry),
+  outcome(unauthorized, insufficient_clerk_permissions, escalate),
+  outcome(mismatched, inconsistent_identity_fields, notify)
+])

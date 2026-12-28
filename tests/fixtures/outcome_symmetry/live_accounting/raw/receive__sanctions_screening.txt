@@ -1,0 +1,8 @@
+outcomes([
+  outcome(mismatched_entity, entity_identity_verified, correct),
+  outcome(received_late, within_sla_timeframe, notify),
+  outcome(flagged_match_unresolved, screening_result_clear, escalate),
+  outcome(duplicate_received, deduplication_check_passed, correct),
+  outcome(incomplete_data, completeness_verified, correct),
+  outcome(format_incompatible, format_valid_for_erp, abort)
+])

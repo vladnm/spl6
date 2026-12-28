@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_payment, idempotency_check_failed, escalate),
+  outcome(wrong_amount_sent, amount_validation_failed, correct),
+  outcome(sent_to_wrong_account, bank_details_accuracy, correct),
+  outcome(payment_rejected, recipient_account_invalid, correct),
+  outcome(delayed_payment, payment_gateway_timeout, retry),
+  outcome(partial_payment, insufficient_funds, escalate)
+]).

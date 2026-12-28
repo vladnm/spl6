@@ -1,0 +1,42 @@
+Process: payroll
+
+1. The employee generates the timesheet (based on the payroll officer), using the payroll system.
+2. The employee sends the timesheet to the payroll officer, using the payroll system.
+3. The payroll officer receives the timesheet from the employee, using the payroll system.
+   - Control on this step (by the payroll officer): submission deadline met. If the timesheet is received late instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll officer): employee identity verified. If the timesheet is received unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+4. The payroll officer generates the payroll run (based on the timesheet), using the payroll system.
+   - Control on this step (by the payroll officer): tax rules current. If the payroll run is compliance violation instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll officer): officer has permission. If the payroll run is unauthorized run instead, the case is escalated to a decision-maker and waits until it is resolved.
+5. The payroll officer sends the payroll run to the finance manager, using the payroll system.
+   - Control on this step (by the payroll officer): data integrity check failed. If the payroll run is corrupted instead, the case is closed.
+   - Control on this step (by the payroll officer): sender permissions invalid. If the payroll run is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+6. The finance manager receives the payroll run from the payroll officer, using the payroll system.
+   - Control on this step (by the finance manager): record count consistency. If the payroll run is mismatched received instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): sender authorization valid. If the payroll run is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The finance manager approves the payroll run, using the payroll system.
+   - Control on this step (by the finance manager): payroll data validation incomplete. If the payroll run is approved with errors instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): approver permission expired. If the payroll run is unauthorized approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+8. The finance manager sends the payroll run to the payroll system, using the payroll system.
+   - Control on this step (by the finance manager): data integrity check failed. If the payroll run is corrupted instead, the case is closed.
+   - Control on this step (by the finance manager): sender permissions invalid. If the payroll run is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+9. The payroll system receives the payroll run from the finance manager.
+   - Control on this step (by the payroll system): record count consistency. If the payroll run is mismatched received instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): sender authorization valid. If the payroll run is unauthorized received instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The payroll system generates the salary payment (based on the payroll run).
+   - Control on this step (by the payroll system): approval workflow complete. If the salary payment is unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+11. The payroll system sends the salary payment to the employee.
+   - Control on this step (by the payroll system): amount verified. If the salary payment is wrong amount instead, the salary payment is corrected and the step is repeated.
+12. The employee receives the salary payment from the payroll system, using the payroll system.
+   - Control on this step (by the employee): currency configuration correct. If the salary payment is currency mismatch instead, the salary payment is corrected and the step is repeated.
+   - Control on this step (by the employee): amount calculation correct. If the salary payment is overpaid instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the employee): amount calculation correct. If the salary payment is underpaid instead, the salary payment is corrected and the step is repeated.
+13. The payroll system generates the journal entry (based on the salary payment).
+   - Control on this step (by the payroll system): source payment reference missing. If the journal entry is orphaned entry instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): debit credit mismatch. If the journal entry is unbalanced entry instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the payroll system): accounting period closed. If the journal entry is wrong period posted instead, the journal entry is corrected and the step is repeated.
+14. The payroll system sends the journal entry to the ledger system.
+   - Control on this step (by the payroll system): balance check passed. If the journal entry is mismatched totals instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): transaction atomicity maintained. If the journal entry is partially posted instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the payroll system): idempotency check passed. If the journal entry is duplicate posted instead, the journal entry is corrected and the step is repeated.
+   - Control on this step (by the payroll system): account code valid. If the journal entry is rejected by gl instead, the journal entry is corrected and the step is repeated.

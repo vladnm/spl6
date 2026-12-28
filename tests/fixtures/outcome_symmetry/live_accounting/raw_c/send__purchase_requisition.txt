@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misrouted, correct_recipient_configured, correct),
+  outcome(rejected_invalid_format, schema_valid, correct),
+  outcome(stuck_pending_approval, finance_manager_available, escalate),
+  outcome(partially_sent, attachments_complete, retry),
+  outcome(blocked_by_budget_hold, budget_check_passed, escalate),
+  outcome(sent_without_authorization, officer_authorized, abort)
+])

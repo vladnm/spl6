@@ -1,0 +1,1 @@
+chain([action(a1, compare, system, analogy, pendulum_source_case, pendulum, 'slot:mapping'), action(a2, generate, system, analogy, pendulum_source_case, a1, 'slot:explanation')])

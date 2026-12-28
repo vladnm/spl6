@@ -1,0 +1,1 @@
+chain([action(a1, compare, analyst, analogy, tide, moon_gravity, 'relation:tide_is_like_magnet_pulling_water'), action(a2, generate, analyst, analogy, tide_source_case, a1, 'result:tide_source_case=gravitational_pull_analogy')])

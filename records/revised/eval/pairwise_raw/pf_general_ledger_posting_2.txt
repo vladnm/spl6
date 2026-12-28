@@ -1,0 +1,2 @@
+A
+Description A closes the loop: the finance manager sends a trial balance outcome notice back to the accountant, which reflects how real review-and-approval processes communicate results to drive corrections or the period close.

@@ -1,0 +1,1 @@
+outcomes([outcome(approval_timed_out, erp_system_unavailable, retry), outcome(duplicate_approval, already_approved, notify), outcome(stale_data_conflict, concurrent_modification, retry), outcome(insufficient_authority, approver_lacks_authorization, escalate), outcome(data_mismatch, customer_data_inconsistent, correct), outcome(request_expired, credit_check_expired, abort)]).

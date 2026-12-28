@@ -1,0 +1,8 @@
+outcomes([
+  outcome(duplicate_submission, already_sent, abort),
+  outcome(rejected_authoriser_invalid, treasurer_authorised, correct),
+  outcome(blocked_limit_exceeded, within_approval_limit, escalate),
+  outcome(wrong_recipient, correct_treasurer_selected, correct),
+  outcome(stale_data, payment_run_unchanged_since_creation, retry),
+  outcome(partially_sent, all_items_valid, correct)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(misallocated, invoice_reference_mismatch, correct),
+outcome(underfunded, insufficient_account_balance, notify),
+outcome(misdirected, incorrect_beneficiary_account, escalate),
+outcome(delayed, bank_processing_backlog, retry),
+outcome(partial, invoice_amount_mismatch, correct),
+outcome(unmatched, invoice_not_found, notify)
+])

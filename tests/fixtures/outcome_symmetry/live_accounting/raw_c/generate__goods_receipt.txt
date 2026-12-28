@@ -1,0 +1,8 @@
+outcomes([
+outcome(mismatched_quantity, po_quantity_matches, correct),
+outcome(wrong_vendor_linked, vendor_reference_valid, correct),
+outcome(unposted, purchase_order_exists, escalate),
+outcome(partial_receipt, full_quantity_received, notify),
+outcome(misrouted_warehouse, warehouse_code_valid, correct),
+outcome(incorrect_valuation, price_matches_po, correct)
+])

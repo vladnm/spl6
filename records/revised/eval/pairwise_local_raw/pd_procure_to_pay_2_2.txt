@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly assigns the receipt of the final outcome notice to the ERP system (the system of record for the vendor master record) rather than the banking system, and it omits the illogical step of the Treasurer sending outcome notices for internal documents like purchase requisitions and goods receipts to their respective owners.

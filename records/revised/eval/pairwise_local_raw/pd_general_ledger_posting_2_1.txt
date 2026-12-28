@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it includes the final administrative steps of generating and communicating an outcome notice to the preparer, which is a standard part of closing the loop in financial processes, whereas Description A ends abruptly after the CFO sends the trial balance back to the GL accountant without documenting the final status or closure.

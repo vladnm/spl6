@@ -1,0 +1,1 @@
+chain([action(vo10,generate,finance_manager,erp_system,vendor_master,vendor_application,'vendor_master:generated'),action(vo11,activate,finance_manager,erp_system,vendor_master,vendor_application,'vendor_master:activated')])

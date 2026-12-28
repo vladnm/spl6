@@ -1,0 +1,8 @@
+outcomes([
+outcome(sent_to_wrong_recipient, recipient_mismatch, escalate),
+outcome(misrouted_for_qa, qa_routing_rule_invalid, correct),
+outcome(sent_with_incomplete_data, finding_fields_complete, correct),
+outcome(blocked_by_permissions, auditor_authorization_valid, escalate),
+outcome(sent_but_unacknowledged, audit_manager_availability, notify),
+outcome(sent_with_stale_version, control_finding_current_version, retry)
+]).

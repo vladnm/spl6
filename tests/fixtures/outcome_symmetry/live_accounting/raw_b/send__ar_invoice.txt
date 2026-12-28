@@ -1,0 +1,8 @@
+outcomes([
+outcome(sent_wrong_address, recipient_contact_valid, correct),
+outcome(sent_duplicate_amount, invoice_data_accurate, correct),
+outcome(sent_unauthorized, approval_completed, escalate),
+outcome(sent_wrong_customer, counterpart_matches_invoice, abort),
+outcome(sent_illegible, document_format_valid, retry),
+outcome(sent_unconfirmed, delivery_acknowledged, notify)
+]).

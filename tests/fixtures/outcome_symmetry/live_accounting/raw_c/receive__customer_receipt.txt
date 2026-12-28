@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misidentified, customer_identity_verified, correct),
+  outcome(illegible, document_readable, retry),
+  outcome(incomplete, required_fields_present, correct),
+  outcome(misrouted, correct_recipient, escalate),
+  outcome(expired, within_validity_period, abort),
+  outcome(unauthorized, sender_authorized, notify)
+])

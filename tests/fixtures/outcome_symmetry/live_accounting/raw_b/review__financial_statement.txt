@@ -1,0 +1,8 @@
+outcomes([
+outcome(stalled, gl_system_unavailable, retry),
+outcome(incomplete, missing_source_data, correct),
+outcome(flagged, material_misstatement_detected, escalate),
+outcome(rejected, insufficient_permissions, abort),
+outcome(timed_out, review_timeout, retry),
+outcome(out_of_balance, ledger_mismatch, correct)
+])

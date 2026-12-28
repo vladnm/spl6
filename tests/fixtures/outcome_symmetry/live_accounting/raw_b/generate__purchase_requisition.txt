@@ -1,0 +1,8 @@
+outcomes([
+  outcome(generated_with_wrong_budget_code, budget_code_valid, correct),
+  outcome(generated_unauthorized, approval_authority_verified, escalate),
+  outcome(generated_incomplete, required_fields_complete, correct),
+  outcome(generated_not_submitted, submission_triggered, retry),
+  outcome(generated_against_wrong_vendor, vendor_record_matched, correct),
+  outcome(generated_exceeding_budget, budget_availability_checked, notify)
+])

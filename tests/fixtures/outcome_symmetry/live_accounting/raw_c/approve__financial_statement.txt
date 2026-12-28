@@ -1,0 +1,8 @@
+outcomes([
+outcome(approved_with_exceptions, immaterial_misstatement_detected, notify),
+outcome(locked_for_period, period_already_closed, escalate),
+outcome(stale_data_approved, source_ledger_changed_after_review, correct),
+outcome(approval_blocked, segregation_of_duties_violation, abort),
+outcome(partial_approval, multi_entity_consolidation_incomplete, retry),
+outcome(approval_timeout, gl_system_unavailable, retry)
+])

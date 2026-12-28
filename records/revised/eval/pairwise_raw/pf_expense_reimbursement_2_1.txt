@@ -1,0 +1,3 @@
+A
+
+Description A keeps the employee consistently on the portal and routes corrections back through the same chain the report came in on, whereas B has employees suddenly working in the ERP system and ends with an out-of-place "payment outcome notice" sent after the journal entry is already archived.

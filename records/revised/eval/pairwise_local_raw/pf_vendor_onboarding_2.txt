@@ -1,0 +1,3 @@
+B
+
+Description B is more realistic because it correctly models the procurement officer as the necessary intermediary for the "returned for correction" loop (since the vendor cannot directly access the ERP system to modify the application) and includes the standard administrative step of sending a formal decision notice to the procurement officer after the finance manager's approval.

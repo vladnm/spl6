@@ -1,0 +1,149 @@
+vocab	term	types	label	definition
+odrl	#actionConcepts	Collection		
+odrl	#actions	Collection		
+odrl	#actionsCommon	Collection		
+odrl	#assetConcepts	Collection		
+odrl	#assetParty	Collection		
+odrl	#assetRelations	Collection		
+odrl	#assetRelationsCommon	Collection		
+odrl	#conflictConcepts	Collection		
+odrl	#constraintLeftOperandCommon	Collection		
+odrl	#constraintLogicalOperands	Collection		
+odrl	#constraintRelationalOperators	Collection		
+odrl	#constraintRightOpCommon	Collection		
+odrl	#constraints	Collection		
+odrl	#deprecatedTerms	Collection		
+odrl	#duties	Collection		
+odrl	#logicalConstraints	Collection		
+odrl	#partyConcepts	Collection		
+odrl	#partyRoles	Collection		
+odrl	#partyRolesCommon	Collection		
+odrl	#permissions	Collection		
+odrl	#policyConcepts	Collection		
+odrl	#policySubClasses	Collection		
+odrl	#policySubClassesCommon	Collection		
+odrl	#prohibitions	Collection		
+odrl	#ruleConcepts	Collection		
+odrl	All	Concept,NamedIndividual,PartyScope	All	Specifies that the scope of the relationship is all of the collective individuals within a context.
+odrl	All2ndConnections	Concept,NamedIndividual,PartyScope	All Second-level Connections	Specifies that the scope of the relationship is all of the second-level connections to the Party.
+odrl	AllConnections	Concept,NamedIndividual,PartyScope	All First-Level Connections	Specifies that the scope of the relationship is all of the first-level connections of the Party.
+odrl	AllGroups	Concept,NamedIndividual,PartyScope	All Group Connections	Specifies that the scope of the relationship is all of the group connections of the Party.
+odrl	Group	Concept,NamedIndividual,PartyScope	Group	Specifies that the scope of the relationship is the defined group with multiple individual members.
+odrl	Individual	Concept,NamedIndividual,PartyScope	Individual	Specifies that the scope of the relationship is the single Party individual.
+odrl	absolutePosition	Concept,LeftOperand,NamedIndividual	Absolute Asset Position	A point in space or time defined with absolute coordinates for the positioning of the target Asset.
+odrl	absoluteSize	Concept,LeftOperand,NamedIndividual	Absolute Asset Size	Measure(s) of one or two axes for 2D-objects or measure(s) of one to tree axes for 3D-objects of the target Asset.
+odrl	absoluteSpatialPosition	Concept,LeftOperand,NamedIndividual	Absolute Spatial Asset Position	The absolute spatial positions of four corners of a rectangle on a 2D-canvas or the eight corners of a cuboid in a 3D-space for the target Asset to fit.
+odrl	absoluteTemporalPosition	Concept,LeftOperand,NamedIndividual	Absolute Temporal Asset Position	The absolute temporal positions in a media stream the target Asset has to fit.
+odrl	acceptTracking	Action,Concept	Accept Tracking	To accept that the use of the Asset may be tracked.
+odrl	adHocShare	Action,Concept	Ad-hoc sharing	The act of sharing the asset to parties in close proximity to the owner.
+odrl	aggregate	Action,Concept	Aggregate	To use the Asset or parts of it as part of a composite collection.
+odrl	annotate	Action,Concept	Annotate	To add explanatory notations/commentaries to the Asset without modifying the Asset in any other way.
+odrl	anonymize	Action,Concept	Anonymize	To anonymize all or parts of the Asset.
+odrl	append	Action,Concept	Append	The act of adding to the end of an asset.
+odrl	appendTo	Action,Concept	Append To	The act of appending data to the Asset without modifying the Asset in any other way.
+odrl	archive	Action,Concept	Archive	To store the Asset (in a non-transient form).
+odrl	attachPolicy	Action,Concept	Attach policy	The act of keeping the policy notice with the asset.
+odrl	attachSource	Action,Concept	Attach source	The act of attaching the source of the asset and its derivatives.
+odrl	attribute	Action,Concept	Attribute	To attribute the use of the Asset.
+odrl	commercialize	Action,Concept	Commercialize	The act of using the asset in a business environment.
+odrl	compensate	Action,Concept	Compensate	To compensate by transfer of some amount of value, if defined, for using or selling the Asset.
+odrl	concurrentUse	Action,Concept	Concurrent Use	To create multiple copies of the Asset that are being concurrently used.
+odrl	copy	Action,Concept	Copy	The act of making an exact reproduction of the asset.
+odrl	core	Concept,Thing	ODRL Core Profile	Identifier for the ODRL Core Profile
+odrl	count	Concept,LeftOperand,NamedIndividual	Count	Numeric count of executions of the action of the Rule.
+odrl	dateTime	Concept,LeftOperand,NamedIndividual	Datetime	The date (and optional time and timezone) of exercising the action of the Rule. Right operand value MUST be an xsd:date or xsd:dateTime as defined by [[xmlschema11-2]].
+odrl	delayPeriod	Concept,LeftOperand,NamedIndividual	Delay Period	A time delay period prior to exercising the action of the Rule. The point in time triggering this period MAY be defined by another temporal Constraint combined by a Logical Constraint (utilising the odrl:andSequence operand). Right operand value MUST be an xsd:duration as defined by [[xmlschema11-2]].
+odrl	delete	Action,Concept	Delete	To permanently remove all copies of the Asset after it has been used.
+odrl	deliveryChannel	Concept,LeftOperand,NamedIndividual	Delivery Channel	The delivery channel used for exercising the action of the Rule.
+odrl	derive	Action,Concept	Derive	To create a new derivative Asset from this Asset and to edit or modify the derivative.
+odrl	device	Concept,LeftOperand,NamedIndividual	Device	An identified device used for exercising the action of the Rule.
+odrl	digitize	Action,Concept	Digitize	To produce a digital copy of (or otherwise digitize) the Asset from its analogue form.
+odrl	display	Action,Concept	Display	To create a static and transient rendition of an Asset.
+odrl	distribute	Action,Concept	Distribute	To supply the Asset to third-parties.
+odrl	elapsedTime	Concept,LeftOperand,NamedIndividual	Elapsed Time	A continuous elapsed time period which may be used for exercising of the action of the Rule. Right operand value MUST be an xsd:duration as defined by [[xmlschema11-2]].
+odrl	ensureExclusivity	Action,Concept	Ensure Exclusivity	To ensure that the Rule on the Asset is exclusive.
+odrl	eq	Concept,NamedIndividual,Operator	Equal to	Indicating that a given value equals the right operand of the Constraint.
+odrl	event	Concept,LeftOperand,NamedIndividual	Event	An identified event setting a context for exercising the action of the Rule.
+odrl	execute	Action,Concept	Execute	To run the computer program Asset.
+odrl	export	Action,Concept	Export	The act of transforming the asset into a new form.
+odrl	extract	Action,Concept	Extract	To extract parts of the Asset and to use it as a new Asset.
+odrl	extractChar	Action,Concept	Extract character	The act of extracting (replicating) unchanged characters from the asset.
+odrl	extractPage	Action,Concept	Extract page	The act of extracting (replicating) unchanged pages from the asset.
+odrl	extractWord	Action,Concept	Extract word	The act of extracting (replicating) unchanged words from the asset.
+odrl	fileFormat	Concept,LeftOperand,NamedIndividual	File Format	A transformed file format of the target Asset.
+odrl	give	Action,Concept	Give	To transfer the ownership of the Asset to a third party without compensation and while deleting the original asset.
+odrl	grantUse	Action,Concept	Grant Use	To grant the use of the Asset to third parties.
+odrl	gt	Concept,NamedIndividual,Operator	Greater than	Indicating that a given value is greater than the right operand of the Constraint.
+odrl	gteq	Concept,NamedIndividual,Operator	Greater than or equal to	Indicating that a given value is greater than or equal to the right operand of the Constraint.
+odrl	hasPart	Concept,NamedIndividual,Operator	Has part	A set-based operator indicating that a given value contains the right operand of the Constraint.
+odrl	ignore	Concept,NamedIndividual,UndefinedTerm	Ignore Undefined Actions	The Action is to be ignored and is not part of the policy – and the policy remains valid.
+odrl	include	Action,Concept	Include	To include other related assets in the Asset.
+odrl	index	Action,Concept	Index	To record the Asset in an index.
+odrl	industry	Concept,LeftOperand,NamedIndividual	Industry Context	A defined industry sector setting a context for exercising the action of the Rule.
+odrl	inform	Action,Concept	Inform	To inform that an action has been performed on or in relation to the Asset.
+odrl	install	Action,Concept	Install	To load the computer program Asset onto a storage device which allows operating or running the Asset.
+odrl	invalid	Concept,ConflictTerm,NamedIndividual	Void Policy	The policy is void.
+odrl	isA	Concept,NamedIndividual,Operator	Is a	A set-based operator indicating that a given value is an instance of the right operand of the Constraint.
+odrl	isAllOf	Concept,NamedIndividual,Operator	Is all of	A set-based operator indicating that a given value is all of the right operand of the Constraint.
+odrl	isAnyOf	Concept,NamedIndividual,Operator	Is any of	A set-based operator indicating that a given value is any of the right operand of the Constraint.
+odrl	isNoneOf	Concept,NamedIndividual,Operator	Is none of	A set-based operator indicating that a given value is none of the right operand of the Constraint.
+odrl	isPartOf	Concept,NamedIndividual,Operator	Is part of	A set-based operator indicating that a given value is contained by the right operand of the Constraint.
+odrl	language	Concept,LeftOperand,NamedIndividual	Language	A natural language used by the target Asset.
+odrl	lease	Action,Concept	Lease	The act of making available the asset to a third-party for a fixed period of time with exchange of value.
+odrl	lend	Action,Concept	Lend	The act of making available the asset to a third-party for a fixed period of time without exchange of value.
+odrl	license	Action,Concept	License	The act of granting the right to use the asset to a third-party.
+odrl	lt	Concept,NamedIndividual,Operator	Less than	Indicating that a given value is less than the right operand of the Constraint.
+odrl	lteq	Concept,NamedIndividual,Operator	Less than or equal to	Indicating that a given value is less than or equal to the right operand of the Constraint.
+odrl	media	Concept,LeftOperand,NamedIndividual	Media Context	Category of a media asset setting a context for exercising the action of the Rule.
+odrl	meteredTime	Concept,LeftOperand,NamedIndividual	Metered Time	An accumulated amount of one to many metered time periods which were used for exercising the action of the Rule. Right operand value MUST be an xsd:duration as defined by [[xmlschema11-2]].
+odrl	modify	Action,Concept	Modify	To change existing content of the Asset. A new asset is not created by this action.
+odrl	move	Action,Concept	Move	To move the Asset from one digital location to another including deleting the original copy.
+odrl	neq	Concept,NamedIndividual,Operator	Not equal to	Indicating that a given value is not equal to the right operand of the Constraint.
+odrl	nextPolicy	Action,Concept	Next Policy	To grant the specified Policy to a third party for their use of the Asset.
+odrl	obtainConsent	Action,Concept	Obtain Consent	To obtain verifiable consent to perform the requested action in relation to the Asset.
+odrl	pay	Action,Concept	Pay	The act of paying a financial amount to a party for use of the asset.
+odrl	payAmount	Concept,LeftOperand,NamedIndividual	Payment Amount	The amount of a financial payment. Right operand value MUST be an xsd:decimal.
+odrl	percentage	Concept,LeftOperand,NamedIndividual	Asset Percentage	A percentage amount of the target Asset relevant for exercising the action of the Rule. Right operand value MUST be an xsd:decimal from 0 to 100.
+odrl	perm	Concept,ConflictTerm,NamedIndividual	Prefer Permissions	Permissions take preference over prohibitions.
+odrl	play	Action,Concept	Play	To create a sequential and transient rendition of an Asset.
+odrl	policyUsage	Concept,NamedIndividual,RightOperand	Policy Rule Usage	Indicates the actual datetime the action of the Rule was exercised.
+odrl	present	Action,Concept	Present	To publicly perform the Asset.
+odrl	preview	Action,Concept	Preview	The act of providing a short preview of the asset.
+odrl	print	Action,Concept	Print	To create a tangible and permanent rendition of an Asset.
+odrl	product	Concept,LeftOperand,NamedIndividual	Product Context	Category of product or service setting a context for exercising the action of the Rule.
+odrl	prohibit	Concept,ConflictTerm,NamedIndividual	Prefer Prohibitions	Prohibitions take preference over permissions.
+odrl	purpose	Concept,LeftOperand,NamedIndividual	Purpose	A defined purpose for exercising the action of the Rule.
+odrl	read	Action,Concept	Read	To obtain data from the Asset.
+odrl	recipient	Concept,LeftOperand,NamedIndividual	Recipient	The party receiving the result/outcome of exercising the action of the Rule.
+odrl	relativePosition	Concept,LeftOperand,NamedIndividual	Relative Asset Position	A point in space or time defined with coordinates relative to full measures the positioning of the target Asset.
+odrl	relativeSize	Concept,LeftOperand,NamedIndividual	Relative Asset Size	Measure(s) of one or two axes for 2D-objects or measure(s) of one to tree axes for 3D-objects - expressed as percentages of full values - of the target Asset.
+odrl	relativeSpatialPosition	Concept,LeftOperand,NamedIndividual	Relative Spatial Asset Position	The relative spatial positions - expressed as percentages of full values - of four corners of a rectangle on a 2D-canvas or the eight corners of a cuboid in a 3D-space of the target Asset.
+odrl	relativeTemporalPosition	Concept,LeftOperand,NamedIndividual	Relative Temporal Asset Position	A point in space or time defined with coordinates relative to full measures the positioning of the target Asset.
+odrl	reproduce	Action,Concept	Reproduce	To make duplicate copies the Asset in any material form.
+odrl	resolution	Concept,LeftOperand,NamedIndividual	Rendition Resolution	Resolution of the rendition of the target Asset.
+odrl	reviewPolicy	Action,Concept	Review Policy	To review the Policy applicable to the Asset.
+odrl	secondaryUse	Action,Concept	Secondary Use	The act of using the asset for a purpose other than the purpose it was intended for.
+odrl	sell	Action,Concept	Sell	To transfer the ownership of the Asset to a third party with compensation and while deleting the original asset.
+odrl	share	Action,Concept	Share	The act of the non-commercial reproduction and distribution of the asset to third-parties.
+odrl	shareAlike	Action,Concept	Share-alike	The act of distributing any derivative asset under the same terms as the original asset.
+odrl	spatial	Concept,LeftOperand,NamedIndividual	Geospatial Named Area	A named and identified geospatial area with defined borders which is used for exercising the action of the Rule. An IRI MUST be used to represent this value.
+odrl	spatialCoordinates	Concept,LeftOperand,NamedIndividual	Geospatial Coordinates	A set of coordinates setting the borders of a geospatial area used for exercising the action of the Rule. The coordinates MUST include longitude and latitude, they MAY include altitude and the geodetic datum.
+odrl	stream	Action,Concept	Stream	To deliver the Asset in real-time.
+odrl	support	Concept,NamedIndividual,UndefinedTerm	Support Undefined Actions	The Action is to be supported as part of the policy – and the policy remains valid.
+odrl	synchronize	Action,Concept	Synchronize	To use the Asset in timed relations with media (audio/visual) elements of another Asset.
+odrl	system	Concept,LeftOperand,NamedIndividual	System	An identified computing system used for exercising the action of the Rule.
+odrl	systemDevice	Concept,LeftOperand,NamedIndividual	System Device	An identified computing system or computing device used for exercising the action of the Rule.
+odrl	textToSpeech	Action,Concept	Text-to-speech	To have a text Asset read out loud.
+odrl	timeInterval	Concept,LeftOperand,NamedIndividual	Recurring Time Interval	A recurring period of time before the next execution of the action of the Rule. Right operand value MUST be an xsd:duration as defined by [[xmlschema11-2]].
+odrl	transfer	Action,Concept	Transfer Ownership	To transfer the ownership of the Asset in perpetuity.
+odrl	transform	Action,Concept	Transform	To convert the Asset into a different format.
+odrl	translate	Action,Concept	Translate	To translate the original natural language of an Asset into another natural language.
+odrl	uninstall	Action,Concept	Uninstall	To unload and delete the computer program Asset from a storage device and disable its readiness for operation.
+odrl	unitOfCount	Concept,LeftOperand,NamedIndividual	Unit Of Count	The unit of measure used for counting the executions of the action of the Rule.
+odrl	use	Action,Concept	Use	To use the Asset
+odrl	version	Concept,LeftOperand,NamedIndividual	Version	The version of the target Asset.
+odrl	virtualLocation	Concept,LeftOperand,NamedIndividual	Virtual IT Communication Location	An identified location of the IT communication space which is relevant for exercising the action of the Rule.
+odrl	watermark	Action,Concept	Watermark	To apply a watermark to the Asset.
+odrl	write	Action,Concept	Write	The act of writing to the Asset.
+odrl	writeTo	Action,Concept	Write to	The act of adding data to the Asset.
+org	Head	Role	head	A role corresponding to the `org:headOf` property

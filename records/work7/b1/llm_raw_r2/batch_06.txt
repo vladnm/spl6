@@ -1,0 +1,33 @@
+% model: claude-sonnet-5  stop: end_turn  tokens_in: 4228  tokens_out: 4941  prompt_sha1: b5c15229a80f2e0dd5ea7a3b95a5794e8b34bcf3
+```
+provo	Association	out
+provo	Attribution	out
+provo	Bundle	out
+provo	Collection	partial:part_whole/hasPart
+provo	Communication	out
+provo	Delegation	out
+provo	Derivation	out
+provo	EmptyCollection	out
+provo	End	out
+provo	Entity	out
+provo	EntityInfluence	out
+provo	Generation	out
+provo	Influence	out
+provo	InstantaneousEvent	out
+provo	Invalidation	out
+provo	Location	out
+provo	Organization	covered:agent_class/organization
+provo	Person	covered:agent_class/individual_person
+provo	Plan	partial:process_model/declared_process
+provo	PrimarySource	out
+provo	Quotation	out
+provo	Revision	out
+provo	Role	partial:role/agent
+provo	SoftwareAgent	covered:agent_class/system_component
+provo	Start	out
+provo	Usage	out
+provo	actedOnBehalfOf	candidate:delegation
+provo	activity	out
+provo	agent	out
+provo	alternateOf	out
+```

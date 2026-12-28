@@ -1,0 +1,2 @@
+A
+Description A skips the redundant "decision notice" hand-offs in B, where the finance manager and customer each send a separate notice right before sending the customer master or contract itself, which already conveys the decision.

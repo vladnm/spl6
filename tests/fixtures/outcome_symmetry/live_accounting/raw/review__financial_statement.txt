@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partially_reviewed, interrupted_session, retry),
+  outcome(materially_misstated, underlying_data_error, correct),
+  outcome(delayed, accountant_unavailable, notify),
+  outcome(flagged_for_fraud, suspicious_entries_detected, escalate),
+  outcome(locked_for_editing, concurrent_access_conflict, retry),
+  outcome(rejected, non_compliance_with_gaap, abort)
+])

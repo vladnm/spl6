@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it correctly assigns the creation of the final approval notification (Step 17) to the Finance Manager, who is the decision-maker, whereas Description B omits this step entirely and instead includes a nonsensical final step where the vendor generates a "verification outcome notice" to the compliance officer after the vendor has already been fully onboarded and activated.

@@ -1,0 +1,8 @@
+outcomes([
+outcome(misclassified, correct_gl_mapping_available, correct),
+outcome(incomplete_coding, cost_center_identified, correct),
+outcome(mismatched_invoice, invoice_matched_correctly, correct),
+outcome(budget_exceeded, budget_available, escalate),
+outcome(tax_miscalculated, tax_rules_applied_correctly, correct),
+outcome(stale_invoice, invoice_still_open, abort)
+]).

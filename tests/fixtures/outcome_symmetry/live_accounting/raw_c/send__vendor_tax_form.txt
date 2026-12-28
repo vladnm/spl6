@@ -1,0 +1,1 @@
+outcomes([outcome(misdirected,wrong_recipient_address,correct),outcome(corrupted,file_integrity_check,retry),outcome(rejected_invalid_format,format_compliance,correct),outcome(incomplete_data,mandatory_fields_populated,correct),outcome(unauthorized_access,recipient_authentication,escalate),outcome(delayed,network_availability,retry)])

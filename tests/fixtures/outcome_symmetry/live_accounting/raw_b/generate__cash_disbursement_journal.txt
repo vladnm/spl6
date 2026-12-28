@@ -1,0 +1,8 @@
+outcomes([
+outcome(partially_generated, payment_batch_incomplete, correct),
+outcome(mismatched_totals, payment_amount_reconciliation_failed, escalate),
+outcome(stale_data_used, source_payment_not_synced, retry),
+outcome(unauthorized_generation, user_permission_insufficient, abort),
+outcome(missing_entries, payment_records_excluded, correct),
+outcome(generation_delayed, system_resource_unavailable, retry)
+])

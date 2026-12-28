@@ -1,0 +1,1 @@
+chain([action(a1, select, earth, analogy, earth_source_case, none, 'case:earth_source_case'), action(a2, compare, earth, analogy, earth_source_case, a1, 'method:analogy'), action(a3, generate, earth, analogy, explanation, a2, 'result:unknown'), action(a4, confirm, earth, analogy, explanation, a3, 'status:generated')])

@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it includes the generation and distribution of a formal decision notice to the AR clerk (steps 22-24) before the customer master is created, which is a standard control step in financial processes to ensure the approval is documented and communicated internally before the account is activated.

@@ -1,0 +1,8 @@
+outcomes([
+outcome(misaddressed, correct_recipient_selected, correct),
+outcome(delayed, timely_dispatch, notify),
+outcome(incomplete_data, all_fields_populated, correct),
+outcome(rejected_by_recipient, recipient_accepts_delivery, escalate),
+outcome(format_corrupted, valid_file_format, retry),
+outcome(unauthorized_disclosure, access_controls_enforced, abort)
+])

@@ -1,0 +1,8 @@
+outcomes([
+outcome(incomplete, mandatory_fields_missing, correct),
+outcome(stale_result, external_data_source_outdated, retry),
+outcome(identity_mismatch, identity_verification_mismatch, escalate),
+outcome(flagged_for_review, sanctions_screening_hit, escalate),
+outcome(pending_external_verification, third_party_service_timeout, retry),
+outcome(misrouted, wrong_customer_linked, correct)
+]).

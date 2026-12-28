@@ -1,0 +1,3 @@
+B
+
+Real organisations typically send approval notices back to the upstream party, such as the cost center manager informing the finance clerk and the finance manager informing the cost center manager. That kind of redundant status feedback is common in practice, even though A's leaner flow is equally plausible on paper.

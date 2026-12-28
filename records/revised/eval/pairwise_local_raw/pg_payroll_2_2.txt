@@ -1,0 +1,3 @@
+A
+
+Description A is more realistic because it omits the redundant "decision notice" steps found in Description B, as real-world HR and payroll systems typically update the status of the existing document (e.g., marking a timesheet as "Approved") rather than generating and sending a separate notification artifact for every approval.

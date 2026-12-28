@@ -1,0 +1,8 @@
+outcomes([
+  outcome(stale_data, data_not_refreshed, retry),
+  outcome(mismatched_customer, customer_id_mismatch, correct),
+  outcome(timed_out, erp_system_unresponsive, retry),
+  outcome(incomplete, missing_customer_data, notify),
+  outcome(blocked, insufficient_permissions, escalate),
+  outcome(flagged_for_review, risk_threshold_exceeded, escalate)
+])

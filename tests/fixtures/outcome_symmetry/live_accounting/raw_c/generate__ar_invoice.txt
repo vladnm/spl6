@@ -1,0 +1,8 @@
+outcomes([
+outcome(blocked, sales_order_approved, escalate),
+outcome(mispriced, pricing_master_current, correct),
+outcome(tax_incomplete, customer_tax_profile_exists, correct),
+outcome(partial, sales_order_fully_fulfilled, retry),
+outcome(unposted, accounting_period_open, escalate),
+outcome(incomplete, required_references_present, correct)
+]).

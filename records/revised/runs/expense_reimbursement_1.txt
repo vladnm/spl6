@@ -1,0 +1,37 @@
+```prolog
+chain([
+  action(ex1,pick_up,employee,employee,receipt,vendor,'receipt:picked_up'),
+  action(ex2,generate,employee,expense_system,expense_claim,receipt,'expense_claim:generated'),
+  action(ex3,send,employee,expense_system,expense_claim,manager,'expense_claim:sent'),
+  action(ex4,receive,manager,expense_system,expense_claim,employee,'expense_claim:received'),
+  action(ex5,review,manager,expense_system,expense_claim,employee,'expense_claim:reviewed'),
+  action(ex6,approve,manager,expense_system,expense_claim,employee,'expense_claim:approved'),
+  action(ex7,send,manager,expense_system,expense_claim,finance_dept,'expense_claim:sent'),
+  action(ex8,receive,finance_dept,expense_system,expense_claim,manager,'expense_claim:received'),
+  action(ex9,inspect,finance_dept,expense_system,expense_claim,manager,'expense_claim:inspected'),
+  action(ex10,authorize,finance_dept,expense_system,expense_claim,manager,'expense_claim:authorized'),
+  action(ex11,generate,finance_dept,expense_system,expense_payment,expense_claim,'expense_payment:generated'),
+  action(ex12,send,finance_dept,payment_system,expense_payment,payment_system,'expense_payment:sent'),
+  action(ex13,receive,payment_system,payment_system,expense_payment,finance_dept,'expense_payment:received'),
+  action(ex14,transfer,payment_system,payment_system,expense_payment,employee,'expense_payment:transferred'),
+  action(ex15,receive,employee,bank_account,expense_payment,payment_system,'expense_payment:received'),
+  action(ex16,generate,finance_dept,expense_system,journal_entry,expense_payment,'journal_entry:generated'),
+  action(ex17,send,finance_dept,expense_system,journal_entry,ledger_system,'journal_entry:sent'),
+  action(ex18,receive,ledger_system,ledger_system,journal_entry,finance_dept,'journal_entry:received'),
+  action(ex19,record,ledger_system,ledger_system,journal_entry,finance_dept,'journal_entry:recorded')
+]).
+entities([
+  employee-individual_person,
+  manager-individual_person,
+  finance_dept-organization,
+  vendor-organization,
+  expense_system-system_component,
+  payment_system-system_component,
+  ledger_system-system_component,
+  receipt-artifact,
+  expense_claim-artifact,
+  expense_payment-artifact,
+  journal_entry-artifact,
+  bank_account-artifact
+]).
+```

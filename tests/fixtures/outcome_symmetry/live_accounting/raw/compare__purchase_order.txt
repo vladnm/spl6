@@ -1,0 +1,8 @@
+outcomes([
+  outcome(quantity_mismatch, partial_quantity_received, notify),
+  outcome(price_discrepancy, unit_price_mismatch, notify),
+  outcome(comparison_blocked, missing_receipt_data, correct),
+  outcome(no_match_found, receipt_not_linked, escalate),
+  outcome(already_compared, duplicate_processing, abort),
+  outcome(comparison_failed, tool_unavailable, retry)
+])

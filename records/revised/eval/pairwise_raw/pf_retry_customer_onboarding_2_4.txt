@@ -1,0 +1,2 @@
+A
+Description A keeps the process lean and consistent: the compliance officer deals with the customer directly for both corrections and declines, and the KYC loop is closed with an outcome notice. B adds redundant approval notices alongside the very documents being returned, and routes corrections through the AR clerk while declines still go directly to the customer.

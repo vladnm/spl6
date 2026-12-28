@@ -1,0 +1,19 @@
+% model: claude-sonnet-5  stop: end_turn  tokens_in: 9820  tokens_out: 1713  prompt_sha1: ddd54ab22038230258aeaf6e23e5ea263aa945b9
+CLASS	generate	CreateAction
+CLASS	send	SendAction
+CLASS	receive	ReceiveAction
+CLASS	compare	CheckAction
+CLASS	review	ReviewAction
+CLASS	approve	EndorseAction
+CLASS	authorize	AuthorizeAction
+CLASS	activate	ActivateAction
+ROLE	agent	agent
+ROLE	object	object
+ROLE	result	result
+ROLE	instrument	instrument
+ROLE	recipient	recipient, participant
+ROLE	sender	sender
+ROLE	input	object
+ROLE	reference	NONE
+ROLE	authorization	NONE
+END

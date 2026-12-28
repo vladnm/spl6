@@ -1,0 +1,3 @@
+domain	step	depends_on	kind
+clinical_trials	ct34	continuation_notice	input
+clinical_trials	ct7	irb_approval	input

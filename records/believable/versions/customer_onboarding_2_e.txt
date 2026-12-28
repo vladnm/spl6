@@ -1,0 +1,64 @@
+Process: customer onboarding
+
+1. The customer generates the customer application (based on the ar clerk), using the ar system.
+2. The customer sends the customer application to the ar clerk, using the ar system.
+   - Control on this step (by the customer): data integrity. If the customer application is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+3. The ar clerk receives the customer application from the customer, using the ar system.
+4. The ar clerk sends the customer application to the compliance officer, using the ar system.
+   - Control on this step (by the ar clerk): data integrity. If the customer application is corrupted instead, the case is escalated to a decision-maker and waits until it is resolved.
+5. The compliance officer receives the customer application from the ar clerk, using the ar system.
+6. The compliance officer generates the kyc check (based on the customer application), using the ar system.
+   - Control on this step (by the compliance officer): identity data mismatch. If the kyc check is generated with mismatched identity instead, the case is escalated to a decision-maker and waits until it is resolved.
+7. The compliance officer compares the kyc check (based on the customer application), using the ar system.
+   - Control on this step (by the compliance officer): fuzzy matching overmatch. If the kyc check is false positive match instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the compliance officer): access controls bypassed. If the kyc check is unauthorized override instead, the case is closed.
+8. The compliance officer approves the kyc check (based on the customer application), using the ar system.
+   - Control on this step (by the compliance officer): idempotency check failed. If the kyc check is duplicate approval instead, the case is closed.
+   - Control on this step (by the compliance officer): wrong customer record. If the kyc check is misapplied approval instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the compliance officer): audit log write failed. If the kyc check is unlogged approval instead, the case is closed.
+9. The compliance officer sends the kyc check to the ar clerk, using the ar system.
+   - Control on this step (by the compliance officer): file integrity check failed. If the kyc check is corrupted instead, the case is closed.
+   - Control on this step (by the compliance officer): recipient not authorized. If the kyc check is rejected instead, the case is escalated to a decision-maker and waits until it is resolved.
+10. The ar clerk receives the kyc check from the compliance officer, using the ar system.
+   - Control on this step (by the ar clerk): sender authorized. If the kyc check is received unauthorized sender instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): within deadline. If the kyc check is received late instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): identity verifiable. If the kyc check is received unverifiable instead, the case is closed.
+11. The ar clerk generates the credit assessment (based on the customer application), using the ar system.
+   - Control on this step (by the ar clerk): clerk has permission. If the credit assessment is generated unauthorized instead, the case is escalated to a decision-maker and waits until it is resolved.
+12. The ar clerk compares the credit assessment (based on the customer application), using the ar system.
+   - Control on this step (by the ar clerk): applicant identity unverified. If the credit assessment is identity mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): clerk authorization invalid. If the credit assessment is access denied instead, the case is escalated to a decision-maker and waits until it is resolved.
+13. The ar clerk sends the credit assessment to the credit analyst, using the ar system.
+14. The credit analyst receives the credit assessment from the ar clerk, using the ar system.
+   - Control on this step (by the credit analyst): sender authenticity verified. If the credit assessment is unauthorized sender instead, the case is closed.
+15. The credit analyst approves the credit assessment (based on the customer application), using the ar system.
+16. The credit analyst sends the credit assessment to the ar clerk, using the ar system.
+17. The ar clerk receives the credit assessment from the credit analyst, using the ar system.
+   - Control on this step (by the ar clerk): sender authenticity verified. If the credit assessment is unauthorized sender instead, the case is closed.
+18. The ar clerk generates the customer verification (based on the customer application), using the ar system.
+   - Control on this step (by the ar clerk): clerk permission valid. If the customer verification is unauthorized generated instead, the case is closed.
+   - Control on this step (by the ar clerk): application identity consistency. If the customer verification is mismatched generated instead, the case is escalated to a decision-maker and waits until it is resolved.
+19. The ar clerk compares the customer verification (based on the kyc check), using the ar system.
+   - Control on this step (by the ar clerk): source data inconsistent. If the customer verification is data mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): customer record ambiguous. If the customer verification is duplicate identity instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): incomplete kyc fields. If the customer verification is partial match instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): clerk permissions invalid. If the customer verification is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+20. The ar clerk compares the customer verification (based on the credit assessment), using the ar system.
+   - Control on this step (by the ar clerk): source data inconsistent. If the customer verification is data mismatch instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): customer record ambiguous. If the customer verification is duplicate identity instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): incomplete kyc fields. If the customer verification is partial match instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): clerk permissions invalid. If the customer verification is unauthorized access instead, the case is escalated to a decision-maker and waits until it is resolved.
+21. The ar clerk sends the customer verification to the finance manager, using the ar system.
+   - Control on this step (by the ar clerk): compliance check. If the customer verification is blocked compliance instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the ar clerk): idempotency check. If the customer verification is duplicated instead, the case is closed.
+   - Control on this step (by the ar clerk): sender authorization. If the customer verification is unauthorized send instead, the case is escalated to a decision-maker and waits until it is resolved.
+22. The finance manager receives the customer verification from the ar clerk, using the ar system.
+   - Control on this step (by the finance manager): sender authorization. If the customer verification is unauthorized sender instead, the case is escalated to a decision-maker and waits until it is resolved.
+   - Control on this step (by the finance manager): validity period. If the customer verification is expired verification instead, the case is closed.
+23. The finance manager approves the customer verification (based on the ar clerk), using the ar system.
+   - Control on this step (by the finance manager): post approval audit flag. If the customer verification is approval reversed instead, the case is escalated to a decision-maker and waits until it is resolved.
+24. The finance manager generates the customer master record (based on the customer verification), using the ar system.
+   - Control on this step (by the finance manager): actor authorization valid. If the customer master record is unauthorized record generated instead, the case is escalated to a decision-maker and waits until it is resolved.
+25. The finance manager generates the credit limit (based on the customer master record), using the ar system.
+26. The finance manager activates the customer master record (based on the credit limit), using the ar system.
+   - Control on this step (by the finance manager): unique customer key enforced. If the customer master record is duplicate record created instead, the case is closed.

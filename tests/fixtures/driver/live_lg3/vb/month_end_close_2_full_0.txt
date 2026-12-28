@@ -1,0 +1,1 @@
+chain([action(r1,compare,accountant,gl_system,trial_balance,reconciliation,'trial_balance:tied_out')])

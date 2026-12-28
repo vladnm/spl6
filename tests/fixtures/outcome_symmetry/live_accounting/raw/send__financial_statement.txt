@@ -1,0 +1,1 @@
+outcomes([outcome(misdirected,recipient_address_incorrect,correct),outcome(corrupted,data_integrity_check_failed,retry),outcome(incomplete,attachment_missing,correct),outcome(duplicate_sent,idempotency_check_failed,notify),outcome(unauthorized_access,permission_validation_failed,escalate),outcome(delayed,system_latency_exceeded,retry)]).

@@ -1,0 +1,2 @@
+A
+Description A is more realistic because in an HR or payroll system the approval is recorded on the item itself as it moves forward, so B's separately generated "decision notices" after each approval add redundant paperwork (and B even applies them inconsistently, skipping one for the finance manager).

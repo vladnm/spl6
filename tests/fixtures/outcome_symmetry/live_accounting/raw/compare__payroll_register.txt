@@ -1,0 +1,1 @@
+outcomes([outcome(partially_reconciled, timesheet_incomplete, correct), outcome(delayed, system_timeout, retry), outcome(duplicate_entries_detected, timesheet_duplicated, correct), outcome(mismatched_periods, pay_period_misaligned, correct), outcome(locked_for_review, discrepancy_threshold_exceeded, escalate), outcome(data_corrupted, file_format_invalid, abort)]).

@@ -1,0 +1,8 @@
+outcomes([
+  outcome(misdirected, recipient_details_incorrect, correct),
+  outcome(incomplete, payment_data_incomplete, correct),
+  outcome(mismatched, amount_currency_mismatch, escalate),
+  outcome(unlinked, payment_reference_missing, correct),
+  outcome(delayed, generation_timeout, retry),
+  outcome(unauthorized, approval_missing, escalate)
+])

@@ -1,0 +1,35 @@
+Process: payroll
+
+1. The employee generates the timesheet, using the payroll system.
+2. The employee sends the timesheet to the manager, using the payroll system.
+3. The manager receives the timesheet from the employee, using the payroll system.
+4. The manager reviews the timesheet, using the payroll system.
+5. The manager approves the timesheet, using the payroll system.
+   - If returned for correction instead: the ar clerk sends the journal entry decline notice to the controller, using the erp system; then the controller receives the journal entry decline notice from the ar clerk, using the ledger system; then the ar clerk modifies the journal entry, using the erp system; then the sales manager sends the sales order to the sales clerk, using the crm; then the treasury analyst receives the payment run decline notice from the treasurer, using the banking system; then it comes back to step 5 for a new decision.
+6. The manager sends the timesheet to the payroll officer, using the payroll system.
+7. The payroll officer receives the timesheet from the manager, using the payroll system.
+8. The payroll officer reviews the timesheet, using the payroll system.
+9. The payroll officer generates the payroll run (based on the timesheet), using the payroll system.
+10. The payroll officer sends the payroll run to the finance manager, using the payroll system.
+11. The finance manager receives the payroll run from the payroll officer, using the payroll system.
+12. The finance manager reviews the payroll run, using the payroll system.
+13. The finance manager approves the payroll run, using the payroll system.
+   - If returned for correction instead: the supervisor sends the timesheet to the hr clerk, using the hr system; then the employee receives the expense report decline notice from the finance manager, using the portal; then the finance manager modifies the vendor verification decline notice (based on the procurement officer), using the erp system; then the payroll manager sends the payroll register to the payroll officer, using the payroll system; then the finance manager receives the audit report from the auditor, using the erp system; then it comes back to step 13 for a new decision.
+14. The finance manager sends the payroll run to the payroll system, using the payroll system.
+15. The payroll system receives the payroll run from the finance manager.
+16. The payroll system generates the salary payment (based on the payroll run).
+17. The payroll system sends the salary payment to the bank.
+18. The bank receives the salary payment from the payroll system, using the banking system.
+19. The bank authorizes the salary payment, using the banking system.
+   - If returned for correction instead: the ar clerk sends the journal entry to the controller, using the erp system; then the audit committee receives the audit report from the finance manager, using the erp system; then the employee modifies the timesheet, using the hr system; then the ar clerk sends the contract to the customer, using the ar system; then the hr manager receives the timesheet from the hr clerk, using the hr system; then it comes back to step 19 for a new decision.
+20. The bank transfers the salary payment to the employee, using the banking system.
+21. The bank generates the payment confirmation (based on the salary payment), using the banking system.
+22. The bank sends the payment confirmation to the payroll system, using the banking system.
+23. The payroll system receives the payment confirmation from the bank.
+24. The payroll system sends the salary payment to the employee.
+25. The employee receives the salary payment from the payroll system, using the payroll system.
+26. The payroll system generates the journal entry (based on the salary payment).
+27. The payroll system sends the journal entry to the ledger system.
+28. The ledger system receives the journal entry from the payroll system.
+29. The ledger system records the journal entry.
+30. The payroll officer archives the payroll run, using the payroll system.

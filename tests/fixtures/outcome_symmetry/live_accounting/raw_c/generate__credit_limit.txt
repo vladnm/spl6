@@ -1,0 +1,8 @@
+outcomes([
+  outcome(generated_incorrect_amount, customer_master_data_stale, correct),
+  outcome(generated_for_wrong_customer, customer_identifier_mismatch, escalate),
+  outcome(partially_generated, batch_process_interrupted, retry),
+  outcome(generated_exceeding_policy_limit, risk_threshold_not_enforced, escalate),
+  outcome(generated_with_missing_approval, approval_workflow_bypassed, abort),
+  outcome(generated_but_not_synced, downstream_system_unreachable, notify)
+])

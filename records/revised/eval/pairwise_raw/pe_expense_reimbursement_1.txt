@@ -1,0 +1,2 @@
+B
+Description B is more realistic because Description A adds redundant steps: it has the manager both send a formal decision notice and separately notify the employee of the same approval, and has finance send an extra decision notice back to the manager, whereas real expense systems usually notify each party once automatically.

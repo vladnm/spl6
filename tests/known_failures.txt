@@ -1,0 +1,4 @@
+# Suites that fail for a known, recorded reason. tests/run_all.sh reports them as
+# KNOWN instead of FAIL, and fails if one of them starts passing (so the entry is
+# removed, not forgotten). One suite per line: <suite> | <date> | <reason>.
+live_generator_eval | 2026-11-08 | frozen LG-3 held-out set is stale: 4 of 29 cases (customer_onboarding_2 co18, month_end_close mc4, order_to_cash_2 ot25, product_recall pr51) no longer satisfy the dropout-eligibility rule after later corpus changes; re-freezing needs new live calls (a human decision)

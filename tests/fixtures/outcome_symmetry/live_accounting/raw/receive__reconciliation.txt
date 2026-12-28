@@ -1,0 +1,8 @@
+outcomes([
+  outcome(received_incomplete, data_completeness, correct),
+  outcome(received_mismatched, amount_consistency, escalate),
+  outcome(received_duplicate, uniqueness_check, notify),
+  outcome(received_late, timeliness, notify),
+  outcome(received_wrong_period, period_alignment, correct),
+  outcome(received_unauthorized, sender_authorization, abort)
+])

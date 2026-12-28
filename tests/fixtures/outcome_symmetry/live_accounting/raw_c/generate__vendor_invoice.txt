@@ -1,0 +1,1 @@
+outcomes([outcome(misrouted, recipient_incorrect, correct), outcome(incomplete, line_items_missing, correct), outcome(mismatched, purchase_order_match_failed, escalate), outcome(miscalculated, tax_calculation_correct, correct), outcome(delayed, generation_timely, retry), outcome(unauthorized, approval_obtained, escalate)]).

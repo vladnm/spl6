@@ -1,0 +1,8 @@
+outcomes([
+  outcome(partial_record, mandatory_fields_missing, correct),
+  outcome(misrouted, incorrect_recipient_mapping, escalate),
+  outcome(rejected_validation, data_format_invalid, correct),
+  outcome(unauthorized, approval_missing, escalate),
+  outcome(delayed, sla_breach, notify),
+  outcome(unreadable, encoding_corrupted, retry)
+])

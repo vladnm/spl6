@@ -1,0 +1,3 @@
+B
+
+Description B represents a standard, linear workflow where the finance manager sends the approved financial statement to the accountant for archiving, whereas Description A includes a redundant and logically confusing "return for correction" loop that duplicates the approval and sending steps already present in the main sequence.

@@ -1,0 +1,8 @@
+outcomes([
+outcome(misclassified, account_coding_valid, correct),
+outcome(unauthorized, approval_obtained, escalate),
+outcome(incomplete_documentation, supporting_docs_attached, notify),
+outcome(period_closed, posting_period_open, correct),
+outcome(amount_mismatch, amount_matches_source, correct),
+outcome(wrong_entity, cost_center_valid, notify)
+])
