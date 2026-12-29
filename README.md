@@ -100,7 +100,7 @@ The pre-registrations and the log of each run, with the runs that were flawed an
 - **Two files** named a folder on the author's computer; the path is shortened
   (`src/kernel/process_model/knowledge_trace.pl`, `tests/test_process_visualizer.pl`).
 - **Automatic check:** the GitHub workflow no longer stops at the registry audit (see above).
-- **Added:** this README, `LICENSE`, `CITATION.cff`, and a new `.gitignore`.
+- **Added:** this README, `LICENSE`, `CITATION.cff`, `data/external/LICENSES.md`, and a new `.gitignore`.
 
 Nothing else is changed.
 
@@ -128,5 +128,5 @@ here.
 ## Licence
 
 The code and the process models are under the MIT licence (`LICENSE`). The external vocabularies
-keep their own licences (`data/external/SOURCES.md`). Nothing here grants rights in the WAND
+keep their own licences (`data/external/LICENSES.md`). Nothing here grants rights in the WAND
 Taxonomies. If you use this material, please cite the paper (`CITATION.cff`).
