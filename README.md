@@ -4,6 +4,9 @@ This repository holds the reproduction materials for the working paper:
 
 > Mikhailov, V. (2026). *What the Vocabulary Cannot Say: Process-Derived, Two-Route-Verified
 > Checking of Public Vocabularies and of a Semantic Layer's Own Declarations.* Working paper.
+> Zenodo. <https://doi.org/10.5281/zenodo.25735475>
+
+This repository is archived on Zenodo: <https://doi.org/10.5281/zenodo.25735123> (version 1.0.0).
 
 It is the SEMPL engine at the end of the work the paper reports (sempl commit `1d61133`, tag
 `work7-merged`, 2026-11-17), with the process library, the six public vocabularies, the
